@@ -1,6 +1,6 @@
 # nex11
 
-## Deploy X111 to Cloudflare Workers
+## Deploy X111 to Cloudflare Workers..
 
 Connect the X111 repository and set the Worker name to `x111`, the production branch to `main`, and the root directory to `/`. Use `npm run cloudflare:build` as the build command and `npm run cloudflare:deploy` as the deploy command.
 
