@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "version": 2,
+  "checkedAt": "2026-10-29T15:58:21.291Z",
+  "files": 74,
+  "bytes": 35656502,
+  "sha256": "7e81e796341598258842316dfb1a6a3c9ff395bba7cba5c9c97973c2b1c1f8bc",
+  "distinctLoadingAndPromotionPaths": true,
+  "originalRebuildInputsIncluded": true
+}

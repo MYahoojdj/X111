@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "fixtureOwners": [
+    "0ed6ca8a-c374-4dd8-8128-ec37f0319175",
+    "d4990d8e-032b-434e-8424-aca3c9c2c289"
+  ],
+  "checks": [
+    "runtime input validation",
+    "parallel preparation/start retries create one round and debit",
+    "saved request receipt recovery",
+    "parallel build retries advance exactly once",
+    "safe retries are deterministic, forged progress rejected, safe steps do not update history",
+    "single terminal payout, exact ledger and counters",
+    "replayed older start returns latest round state",
+    "completed-round proofs reproduce from revealed seed",
+    "cross-owner state, action and proof isolation",
+    "concurrent build/collect has one winner",
+    "active tower takes precedence over an old saved result; active proof stays private",
+    "maximum-floor auto-collect settles once",
+    "different concurrent starts cannot open two active towers",
+    "first-build probability gate and immediate loss settlement",
+    "database decimal balances survive beyond floating-point cent precision",
+    "locked and insufficient wallets reject before debit",
+    "expired preparation cannot debit"
+  ],
+  "cleanup": true
+}

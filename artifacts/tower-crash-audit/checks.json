@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-30",
+  "build": {
+    "passed": true,
+    "command": "next build --webpack",
+    "buildId": "vbm7XbxdUIWewvoa8CyfB",
+    "warnings": "Existing ambiguous Tailwind utility warnings"
+  },
+  "typecheck": true,
+  "targetedLint": true,
+  "runtimeSourceChecks": 8,
+  "databaseGroups": 20,
+  "fixtureCleanup": true,
+  "securityTablesVerified": 4,
+  "assetZipFiles": 74,
+  "localPreview": {
+    "url": "http://localhost:3000/?game=tower-crash",
+    "mode": "local production build",
+    "processId": 11516
+  },
+  "sources": [
+    {
+      "path": "components/games/tower-crash/tower-crash-game.tsx",
+      "sha256": "DD76A7476C3B208BF9A17E49743E7A64ED3F6F9C68AD0F96FBF28D4574ADDB67"
+    },
+    {
+      "path": "components/games/tower-crash/tower-scene.tsx",
+      "sha256": "C17CF80C32B57776264D2A0A9AFA91AC281664FD8CBC090D2DBFC64D10FFDDE9"
+    },
+    {
+      "path": "components/games/tower-crash/tower-crash.css",
+      "sha256": "E973D1188B547BB339F2323B1C8EC257AEE916C5E832A3CA7CDDDB7F673B9916"
+    },
+    {
+      "path": "lib/actions/tower-crash.ts",
+      "sha256": "CA73B57B2B75AD35676BC4769D75EB31F682AB9F256C5A78FE264BB2A7E06FBF"
+    }
+  ]
+}

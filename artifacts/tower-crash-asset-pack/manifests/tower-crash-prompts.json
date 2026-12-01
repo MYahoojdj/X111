@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "generatedWith": "OpenAI built-in image generation",
+  "styleReference": "art-src/tower-crash/style-frame.png",
+  "master": "Original premium mobile arcade illustration for Nex11 Tower Crash: softly bevelled forms, clean bold silhouettes, rich painted detail, restrained glossy highlights, cornflower-blue sky, mint-to-olive hills, cool blue city, warm ochre earth, upper-left daylight and shallow near-front perspective. No text, logos, UI, currency, people, faces, watermark or photorealism.",
+  "assets": {
+    "F00": "Portrait 9:16 style frame: central reinforced hazard-edged foundation, side-weighted yard props and red/blue containers, hills and hazy city, four blocks ordered green/charcoal/yellow/red, suspended green module under striped pulley and steel hook, quiet HUD/control zones.",
+    "BG01": "Three separate painted daylight cloud clusters on genuine transparent alpha: large broad, medium flat and tiny wispy; horizontal row, generous padding, white tops and cool blue undersides.",
+    "BG02": "Transparent panoramic distant city only, cool low-contrast mid-rises, slim skyscrapers and tiny cranes; lower centre behind playfield and taller side thirds.",
+    "BG03": "Transparent panoramic rolling green hills, low centre valley, side-weighted trees and gold-green highlights, overlap-friendly base.",
+    "BG04": "Transparent shallow construction perimeter: low fence, sand, red far-left container, blue far-right container, side pallet/wheelbarrow and quiet centre 45 percent.",
+    "TX01": "Seamless low-contrast square warm ochre construction soil albedo with fine grains, restrained wheel wear and tiny stones under uniform light.",
+    "TX02": "Seamless neutral pale brushed steel albedo, subtle horizontal grain, restrained wear and no geometry or directional glare.",
+    "TX03": "Straight-on golden inset panel with luminous centre, amber perimeter, subtle brushed detail and gentle upper-left highlight; no bolts or frame.",
+    "MK01": "Portrait 9:16 lobby cover with central colourful tower, suspended red module, fresh landing dust/glints, quiet top 18 percent and bottom 15 percent.",
+    "MK02": "Portrait 9:16 loading art with tall central stack and suspended block; sparse low-contrast top 20 percent and bottom 24 percent.",
+    "MK03": "Wide 3:1 promo: calm navy negative space left 50 percent, colourful tower, hook and landing dust on right 45 percent.",
+    "MK04": "Square icon with green/yellow/red three-block stack, gold centres, tiny striped pulley and hook, blue sky, white puffs, no border mask."
+  }
+}

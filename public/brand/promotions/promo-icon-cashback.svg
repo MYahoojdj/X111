@@ -1,0 +1,39 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#121a2f" stop-opacity="0.9"/><stop offset="100%" stop-color="#0a1530" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="55%" stop-color="#2b8cff" stop-opacity="0"/><stop offset="78%" stop-color="#2b8cff" stop-opacity="0.55"/><stop offset="100%" stop-color="#2b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coinFace" cx="36%" cy="28%" r="82%">
+      <stop offset="0%" stop-color="#dde9ff"/><stop offset="18%" stop-color="#8fb7ff"/>
+      <stop offset="46%" stop-color="#4a94fd"/><stop offset="74%" stop-color="#2b8cff"/><stop offset="100%" stop-color="#065494"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="sq"><rect width="200" height="200" rx="40"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="200" height="200" fill="#0a1530"/>
+    <rect width="200" height="200" fill="url(#bgGlow)"/>
+    <circle cx="100" cy="100" r="74" fill="url(#halo)"/>
+    <!-- coin body -->
+    <circle cx="100" cy="100" r="58" fill="#065494"/>
+    <circle cx="100" cy="100" r="58" fill="url(#coinFace)"/>
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#04315c" stroke-width="2"/>
+    <circle cx="100" cy="100" r="46" fill="none" stroke="#0c5fb9" stroke-width="2.4" opacity="0.6"/>
+    <!-- embossed refresh arrow (circular, darker gold) -->
+    <g fill="none" stroke="#065da8" stroke-width="9" stroke-linecap="round" opacity="0.9">
+      <path d="M100,66 A34,34 0 1,1 66,100"/>
+    </g>
+    <!-- arrowhead -->
+    <path d="M100,52 L100,80 L114,66 Z" fill="#065da8" opacity="0.9"/>
+    <!-- inner emboss highlight on arrow -->
+    <g fill="none" stroke="#6eaaff" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+      <path d="M100,69 A31,31 0 1,1 69,100"/>
+    </g>
+    <!-- specular highlight top-left -->
+    <ellipse cx="78" cy="74" rx="20" ry="13" fill="#f0f6ff" opacity="0.7" filter="url(#soft)"/>
+    <circle cx="72" cy="68" r="5" fill="#ffffff" opacity="0.95"/>
+  </g>
+</svg>

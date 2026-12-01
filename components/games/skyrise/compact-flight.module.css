@@ -1,0 +1,241 @@
+.viewport {
+  min-height: 100dvh;
+  background: #0a1325 url("/games/nex11/skyrise-night.webp") center bottom / cover no-repeat;
+}
+
+.compact {
+  display: grid;
+  gap: 6px;
+  padding: 0 6px max(10px, env(safe-area-inset-bottom));
+  color: #eff5ff;
+}
+
+.history {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 1px 0;
+  color: #a1acc2;
+  font-size: 11px;
+}
+
+.resultStrip {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.result {
+  flex: none;
+  border: 1px solid #2f4056;
+  border-radius: 8px;
+  background: #142032;
+  color: #8fe2c1;
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.result[data-tier="mid"] { color: #8cbcff; }
+.result[data-tier="high"] { color: #ff9ab1; }
+
+.historyDetails summary {
+  display: grid;
+  width: 30px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid #30425c;
+  border-radius: 7px;
+  background: #182538;
+  color: #a8c9ee;
+  list-style: none;
+  cursor: pointer;
+}
+
+.historyDetails summary::-webkit-details-marker { display: none; }
+.historyDetails[open] summary svg { rotate: 180deg; }
+
+.historyPopover {
+  position: absolute;
+  inset: 100% 0 auto;
+  margin-top: 5px;
+  border: 1px solid #354760;
+  border-radius: 10px;
+  padding: 10px;
+  background: #121d2d;
+  box-shadow: 0 10px 32px #0008;
+}
+
+.historyPopover h2 { margin-bottom: 8px; color: #e5edfc; font-weight: 700; }
+.historyPopover > div { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.chart {
+  position: relative;
+  isolation: isolate;
+  height: 218px;
+  overflow: hidden;
+  border: 1px solid #27394f;
+  border-radius: 12px;
+  background:
+    repeating-conic-gradient(from 8deg at 7.5% 89%, #6d88b014 0deg 5deg, transparent 5deg 15deg),
+    radial-gradient(ellipse at 50% 50%, #164248 0%, #111e2b 44%, #090f19 87%);
+}
+
+.chart[data-phase="betting"], .chart[data-phase="loading"] {
+  background:
+    repeating-conic-gradient(from 8deg at 7.5% 89%, #6d88b01a 0deg 5deg, transparent 5deg 15deg),
+    radial-gradient(ellipse at 52% 50%, #20283d 0%, #080e19 82%);
+}
+
+.chart[data-phase="crash"], .chart[data-phase="post"] {
+  background:
+    repeating-conic-gradient(from 8deg at 7.5% 89%, #6d88b01a 0deg 5deg, transparent 5deg 15deg),
+    radial-gradient(ellipse at 68% 58%, #40243d 0%, #141729 49%, #080e19 88%);
+}
+
+.plot { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.aircraftTrack {
+  position: absolute;
+  width: min(24%, 80px);
+  translate: -6% -89.1892%;
+}
+
+.aircraftTrack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: -10deg;
+  transform-origin: 6% 89.1892%;
+  filter: drop-shadow(0 0 8px #ed235d40);
+}
+
+.chart[data-phase="crash"] .aircraftMotion { animation: departure 480ms ease-in both; }
+@keyframes departure { to { transform: translate(145%, -75%); opacity: 0; } }
+
+.chartHeader {
+  position: absolute;
+  inset: 10px 12px auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a5b7d0;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.chartHeader span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.chartHeader i { width: 6px; height: 6px; border-radius: 50%; background: #94b5dc; }
+.chart[data-phase="flight"] .chartHeader i { background: #5fe4ad; box-shadow: 0 0 8px #5fe4ad88; }
+.chart[data-phase="crash"] .chartHeader i, .chart[data-phase="post"] .chartHeader i { background: #ff718c; }
+
+.multiplier {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  color: #f8fbff;
+  font-size: 48px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 12px #080e1b, 0 0 24px #86bffa36;
+}
+
+.multiplier span { margin-left: 3px; font-size: .8em; }
+.chart[data-phase="crash"] .multiplier, .chart[data-phase="post"] .multiplier { color: #ff8fa7; }
+
+.boarding {
+  position: absolute;
+  inset: 47px 20px auto;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  color: #e8effc;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.boarding svg { color: #ff698a; }
+.countdown { width: 104px; height: 3px; border-radius: 3px; background: #3d3850; overflow: hidden; }
+.countdown > div { height: 100%; background: #ff587d; }
+.chartError { position: absolute; inset: auto 9px 8px; z-index: 2; border-radius: 6px; padding: 4px 6px; background: #4a2033; color: #ffe1e8; font-size: 11px; }
+
+.betCards { display: grid; gap: 6px; }
+
+.betCard {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  border: 1px solid #293951;
+  border-radius: 10px;
+  background: #161e2c;
+  padding: 6px 9px 7px;
+}
+
+.betMode { position: relative; display: grid; justify-items: center; }
+.betMode > div:first-child { display: grid; grid-template-columns: 1fr 1fr; width: 166px; margin: 0; border-radius: 10px; padding: 2px; background: #0d1623; }
+.betMode > div:first-child button { min-height: 22px; border-radius: 8px; padding: 2px 10px; font-weight: 650; line-height: 16px; }
+.betMode > div:first-child button[aria-pressed="true"] { background: #30415b; color: #eff5ff; }
+.betMode > div:first-child button[aria-pressed="false"] { color: #aebcd0; }
+
+.betControls { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); align-items: stretch; gap: 10px; }
+.betAmounts { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 4px; }
+.betAmounts > div:first-child { padding: 2px 3px; border: 1px solid #29384e; border-radius: 8px; background: #0e1727; }
+.betAmounts input { width: 0; padding: 1px 0; background: transparent; font: inherit; font-size: 15px; font-weight: 750; line-height: 20px; }
+.betAmounts > div:last-child { gap: 4px; }
+.betAmounts > div:last-child button { min-height: 21px; padding: 1px 4px; border-radius: 6px; font: inherit; font-size: 11px; color: #c1cde1; }
+.betAmounts > div:last-child button[aria-pressed="true"] { border-color: #53708e; background: #293b51; color: #f3f7ff; }
+.betOptions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding-top: 7px; }
+
+.betCard [data-bet-action] {
+  align-self: center;
+  height: auto;
+  min-height: 62px;
+  border: 1px solid #46546b;
+  border-radius: 8px;
+  padding: 6px 5px;
+  box-shadow: none;
+  background-image: none;
+}
+
+.betCard [data-bet-action] > span { margin: 0; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.betCard [data-bet-action] > span:last-child span { font-family: inherit; font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.betCard [data-bet-action="bet"] { background-color: #087e59; border-color: #25ad7a; color: #fff; }
+.betCard [data-bet-action="bet"]:enabled:hover { background-color: #0a9067; }
+.betCard [data-bet-action="cancel"] { background-color: #973650; border-color: #de6482; }
+.betCard [data-bet-action="cashout"] { background-color: #e4ad53; border-color: #f8cb83; }
+
+.liveBets { min-width: 0; border: 1px solid #293951; border-radius: 10px; background: #131d2d; overflow: hidden; }
+.betViews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 7px 8px; border-bottom: 1px solid #2c3b52; }
+.betViews button { padding: 5px 4px 7px; border-bottom: 2px solid transparent; color: #a8b7cc; font-size: 11px; font-weight: 650; }
+.betViews button[aria-pressed="true"] { border-color: #f96487; color: #fff2f6; }
+.betSummary { display: flex; justify-content: space-between; padding: 2px 10px 7px; color: #c5d1e4; font-size: 11px; }
+.betSummary strong { color: #f4f8ff; font-variant-numeric: tabular-nums; }
+.betTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; font-variant-numeric: tabular-nums; }
+.betTable :is(th, td) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 5px; text-align: right; }
+.betTable th:first-child { width: 34%; padding-left: 10px; text-align: left; }
+.betTable :is(th, td):last-child { width: 24%; padding-right: 10px; }
+.betTable thead th { border-block: 1px solid #26354a; color: #a5b4cb; font-weight: 650; }
+.betTable tbody tr:nth-child(even) { background: #0e1726; }
+.betTable tbody th { font-weight: 550; color: #e0eaf9; }
+.betTable tbody td { color: #adbad1; }
+.betTable tbody tr[data-cashed="true"] td:nth-last-child(-n + 2) { color: #84dcb8; }
+.emptyBets { border-top: 1px solid #26354a; padding: 12px 10px; color: #a9bbd3; font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chart[data-phase="crash"] .aircraftMotion { animation: none; visibility: hidden; }
+}

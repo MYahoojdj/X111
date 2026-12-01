@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --background: 215 38% 10%;
+    --foreground: 210 20% 95%;
+    --card: 216 37% 14%;
+    --card-foreground: 210 20% 95%;
+    --popover: 216 37% 14%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 216 92% 49%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 34% 18%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 215 34% 18%;
+    --muted-foreground: 215 19% 65%;
+    --accent: 215 35% 24%;
+    --accent-foreground: 210 20% 95%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 30% 25%;
+    --input: 215 34% 18%;
+    --ring: 216 92% 49%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    overscroll-behavior: none;
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: #263448;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    height: 100%;
+  }
+
+  .nex11-app-frame {
+    position: relative;
+    --app-frame-width: 600px;
+    --player-nav-height: 80px;
+    width: min(100%, var(--app-frame-width));
+    min-height: 100dvh;
+    margin-inline: auto;
+    overflow-x: clip;
+    background: hsl(var(--background));
+    box-shadow: 0 0 80px rgba(5, 11, 22, 0.42);
+  }
+
+  .nex11-app-frame:has(.x111-player-layout) {
+    --app-frame-width: 486px;
+  }
+
+  @media (min-width: 768px) {
+    .nex11-app-frame:has([data-app-width="wide"]) {
+      width: 100%;
+      max-width: none;
+      box-shadow: none;
+    }
+  }
+}
+
+
+
+/* width scroll bar */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+@layer components {
+  .x111-primary {
+    @apply rounded-lg border border-[#3270cc] bg-[#075bd7] text-white transition-colors hover:bg-[#0865ed] active:bg-[#0751bf];
+  }
+
+  .x111-secondary {
+    @apply rounded-lg border border-[#38516f] bg-[#1a2a40] text-sky-100 transition-colors hover:bg-[#223856];
+  }
+
+  .x111-dialog-panel {
+    @apply rounded-xl border border-[#2b3a50] bg-[#141d29] font-bp-ui text-bp-text shadow-[0_12px_38px_rgba(3,8,17,.54)];
+  }
+
+  .x111-auth-field {
+    --auth-field-surface: #141d29;
+    background: var(--auth-field-surface);
+  }
+
+  .x111-auth-field input:is(:autofill, :-webkit-autofill) {
+    box-shadow: 0 0 0 1000px var(--auth-field-surface) inset;
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+  }
+
+  .x111-dialog-backdrop {
+    @apply bg-[#030812]/70 backdrop-blur-[5px];
+  }
+
+  .x111-dialog-header {
+    @apply flex shrink-0 items-center justify-between gap-3 border-b border-[#2b3a50] px-4 py-2;
+  }
+
+  .x111-dialog-close {
+    @apply grid size-9 shrink-0 place-items-center rounded-full border border-[#3b4e66] text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40;
+  }
+
+  .x111-dialog-action {
+    @apply inline-flex min-h-10 items-center justify-center px-3 py-2 text-center text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 disabled:opacity-50;
+  }
+
+  .x111-icon-button {
+    @apply grid size-9 shrink-0 place-items-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white;
+  }
+
+  .x111-search {
+    @apply h-10 w-full min-w-0 rounded-lg border border-[#344760] bg-[#101925] pl-9 pr-3 text-sm text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-400;
+  }
+
+  .x111-lobby {
+    --lobby-tile-size: min(24vw, calc(var(--app-frame-width, 486px) * 0.24));
+    background: #0f141c url("/brand/x111/lobby-pattern.avif") center top / var(--lobby-tile-size) var(--lobby-tile-size) repeat;
+  }
+
+  .x111-drawer {
+    position: fixed;
+    inset: 0 auto 0 max(0px, calc((100% - var(--app-frame-width)) / 2));
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    overscroll-behavior: contain;
+  }
+}

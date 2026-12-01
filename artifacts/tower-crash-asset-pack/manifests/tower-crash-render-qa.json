@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "captures": {
+    "desktop": {
+      "width": 1600,
+      "height": 900,
+      "drawCalls": 88,
+      "geometries": 40,
+      "textures": 13,
+      "modelsTextured": true,
+      "cloudLayers": 3,
+      "hiddenClockFrozen": true,
+      "errors": [],
+      "file": "/games/tower-crash/procedural-preview.png",
+      "sha256": "98f8abf7e9939f66f8b6dc631c68698b3475b56a9249c6eb8be27b3f9b0dea7a"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "drawCalls": 88,
+      "geometries": 40,
+      "textures": 13,
+      "modelsTextured": true,
+      "cloudLayers": 3,
+      "hiddenClockFrozen": true,
+      "errors": [],
+      "file": "/games/tower-crash/procedural-preview-mobile.png",
+      "sha256": "908a687d663ae84fd014cdd2c7abe14fa6cf279b0f6c2ddf626915d31c3443bc"
+    }
+  },
+  "sources": {
+    "lib/games/tower-crash/tower-models.ts": "c837c3292fccd945a501cc66ee649a9f755437ffdcbb007b99c16dfaded3c111",
+    "lib/games/tower-crash/tower-renderer.ts": "0c5880d88ed722b3e343caf3cb735103ee422fac55eaa1a5fbafa7cffe9a52f6",
+    "lib/games/tower-crash/tower-effects.ts": "b528d658776284ff24fd74ba51181dba7c5216f86343bc7d850583fc122cd41a",
+    "scripts/preview-tower-crash-assets.mjs": "be1f18da04ac0b494863811601822c0c97fef1625270ba357e303ebae4a0192c"
+  },
+  "capturedAt": "2026-10-29T15:57:08.969Z"
+}

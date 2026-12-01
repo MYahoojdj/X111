@@ -1,0 +1,190 @@
+.cabinet {
+  overflow: hidden;
+  border: 1px solid #826a46;
+  border-radius: 1.25rem;
+  background: #12191b;
+  box-shadow: 0 16px 38px #010505a0, inset 0 0 0 1px #000;
+}
+
+.table {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1rem clamp(0.75rem, 3vw, 1.25rem) 1.2rem;
+  background: radial-gradient(ellipse at center, #237158, #0a352b 68%, #07231f);
+  border-block: 1px solid #a18457;
+  box-shadow: inset 0 12px 25px #03191271, inset 0 -15px 30px #020d0ab5;
+}
+
+.table::after {
+  position: absolute;
+  z-index: -1;
+  inset: 34% 6% 0;
+  border: 1px solid #e9cb805c;
+  border-bottom-color: transparent;
+  border-radius: 50% 50% 0 0 / 83% 83% 0 0;
+  content: "";
+  pointer-events: none;
+}
+
+.tableArt {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #090f11a6 0%, transparent 20%, #07413235 47%, #062d27d9 100%),
+    url("/games/blackjack/lounge.webp") center 42% / cover no-repeat;
+}
+
+.handLabel {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #dfcda047;
+  border-radius: 999px;
+  background: #081a17d9;
+  padding-inline: 0.55rem;
+  color: #efe1bd;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  width: clamp(2.5rem, 13.25vw, 3.65rem);
+  aspect-ratio: 0.71;
+  grid-template-rows: auto 1fr auto;
+  padding: 0.27rem;
+  border: 1px solid #f8edcd;
+  border-radius: 0.45rem;
+  background: linear-gradient(145deg, #fffcf1, #eae1cb);
+  box-shadow: 0 4px 0 #c6b998, 0 7px 9px #001411aa;
+  color: #142830;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  animation: card-arrive 350ms cubic-bezier(.2,.8,.25,1) var(--deal-delay, 0ms) both;
+}
+
+.cardRed {
+  color: #a21d36;
+}
+
+.cardBack {
+  display: grid;
+  place-items: center;
+  border: 1px solid #e9c985;
+  background: repeating-linear-gradient(45deg, #1c3e3b 0 4px, #234946 4px 8px);
+  box-shadow: inset 0 0 0 3px #16302e, inset 0 0 0 4px #d5a55a8c, 0 4px 0 #655239, 0 7px 9px #001411aa;
+  color: #edcc88;
+  font-size: 1.3rem;
+}
+
+.emptyCard {
+  width: clamp(2.5rem, 13.25vw, 3.65rem);
+  aspect-ratio: 0.71;
+  border: 1px dashed #eddeb96b;
+  border-radius: 0.45rem;
+  background: #04251e49;
+}
+
+.chip {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 2px dashed var(--chip-edge);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--chip-fill) 59%, #10191b 61%, var(--chip-fill) 69%);
+  box-shadow: 0 3px 0 #050b0a, 0 5px 9px #030707c0;
+  color: #fff7e5;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.chip[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #ecc27a, 0 4px 0 #050b0a, 0 0 22px #e9b96d50;
+  transform: translateY(-2px);
+}
+
+.chip:disabled {
+  opacity: 0.42;
+}
+
+.action {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 1px solid #a08459;
+  border-radius: 0.65rem;
+  background: linear-gradient(180deg, #34413b, #202b29);
+  padding-inline: 0.35rem;
+  color: #fff0cb;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #0b1010;
+}
+
+.action:enabled:hover {
+  filter: brightness(1.16);
+}
+
+.action:enabled:active {
+  transform: translateY(2px);
+}
+
+.action:disabled {
+  opacity: 0.42;
+}
+
+.deal {
+  width: 100%;
+  min-height: 3rem;
+  background: linear-gradient(180deg, #ffe0a1, #c39047);
+  color: #231904;
+}
+
+.result {
+  min-height: 2.75rem;
+  border: 1px solid #a587554a;
+  border-radius: 0.65rem;
+  background: #0a1518;
+  color: #d7d8ca;
+}
+
+.result[data-outcome="win"] {
+  border-color: #d8b469;
+  background: linear-gradient(120deg, #233f32, #1b2b22);
+  color: #ffe3a8;
+  animation: result-arrive 440ms 150ms both;
+}
+
+.result[data-outcome="loss"] {
+  border-color: #bd777b66;
+}
+
+@keyframes card-arrive {
+  from { opacity: 0; transform: translate(22px, -16px) rotate(7deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes result-arrive {
+  from { opacity: 0.6; box-shadow: 0 0 0 #d4a35200; }
+  55% { opacity: 1; box-shadow: 0 0 18px #d4a35280; }
+  to { opacity: 1; box-shadow: 0 0 8px #d4a35235; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .result[data-outcome="win"] {
+    animation: none;
+  }
+}

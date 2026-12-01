@@ -1,0 +1,8 @@
+{
+  "migration": "0016_tower_crash",
+  "applied": true,
+  "registered": true,
+  "hash": "9d52f099ffb09289c97dd9f83f0b3b68648faa875056256fbe3dcf5f384e6732",
+  "previousMigrationsVerified": 17,
+  "environment": "user-confirmed development/test"
+}

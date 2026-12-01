@@ -1,0 +1,58 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  justify-items: center;
+  background: #293548;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  width: min(100%, var(--app-frame-width, 486px));
+  place-items: center;
+  background: #0e131b;
+}
+
+.tile {
+  display: grid;
+  width: min(74%, 360px, 80dvh);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10%;
+  background: #151d28;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+}
+
+.progress::before {
+  display: block;
+  width: 8%;
+  height: 100%;
+  background: #005dfe;
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress::before {
+    animation: sweep 1.4s linear infinite;
+  }
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(1250%); }
+}

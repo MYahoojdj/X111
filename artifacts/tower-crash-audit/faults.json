@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "fixtureOwner": "1d178cf1-99bc-4a9f-8579-81e3c4fb8a4d",
+  "checks": [
+    "injected failure after all start writes rolls back debit, counters, round, bet, preparation consumption and receipt; same-key retry succeeds",
+    "injected failure after all collect writes rolls back payout, counters, settlement, pointer deletion and receipt; retry pays once",
+    "maintenance rejects new preparations/starts while existing build, collect, state, completed proof and accepted start replay remain available"
+  ],
+  "cleanup": true
+}

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "tables": [
+    {
+      "relname": "game_rounds",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "relname": "tower_crash_active_rounds",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "relname": "tower_crash_preparations",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    {
+      "relname": "tower_crash_requests",
+      "rls": true,
+      "anon_select": false,
+      "authenticated_select": false
+    }
+  ]
+}

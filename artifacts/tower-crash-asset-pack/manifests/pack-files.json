@@ -1,0 +1,443 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "repoPath": "art-src/tower-crash/style-frame.png",
+      "packPath": "masters/style-frame.png",
+      "sha256": "9dc1a6a9256b6aaf48b39ad8a80d96658be38f2dc5b4199f7712079518b90c00",
+      "bytes": 2152554
+    },
+    {
+      "repoPath": "art-src/tower-crash/style-frame-1080x1920.png",
+      "packPath": "masters/style-frame-1080x1920.png",
+      "sha256": "49ecb3d8a1067ac1855d0398a85b3bcaae0d03e88838764c16eff818a1ba7fb3",
+      "bytes": 3782951
+    },
+    {
+      "repoPath": "art-src/tower-crash/clouds.png",
+      "packPath": "masters/clouds.png",
+      "sha256": "80986da2a9b53276ce19e17338551a09d810dc85faa3a636f06a77abe0e137b3",
+      "bytes": 555531
+    },
+    {
+      "repoPath": "art-src/tower-crash/city.png",
+      "packPath": "masters/city.png",
+      "sha256": "c8221caca1c897081d7d5928f13668831ce78d4fe1f8316d7b68f225c9cfb57c",
+      "bytes": 577339
+    },
+    {
+      "repoPath": "art-src/tower-crash/hills.png",
+      "packPath": "masters/hills.png",
+      "sha256": "5f8ad5b04dbd8ed254dc21b9a6ec0160c44aeb753de3162154ce516b82e68c4f",
+      "bytes": 1424117
+    },
+    {
+      "repoPath": "art-src/tower-crash/yard.png",
+      "packPath": "masters/yard.png",
+      "sha256": "57649a4a428d27ce5a45befa8f71c5f5d2ed78ae8d199f7d5cafef7171e6c26b",
+      "bytes": 1185588
+    },
+    {
+      "repoPath": "art-src/tower-crash/earth.png",
+      "packPath": "masters/earth.png",
+      "sha256": "fbf3eb3a3f58da7cb1facec45480511b7431bb6b340e814e1c3af331b3ab37b4",
+      "bytes": 2388021
+    },
+    {
+      "repoPath": "art-src/tower-crash/earth-generated-source.png",
+      "packPath": "masters/earth-generated-source.png",
+      "sha256": "aaa2d04a48d9e83d16b06b20b1d3ce5b20f56860905bf301666ab5d21eefb386",
+      "bytes": 2874408
+    },
+    {
+      "repoPath": "art-src/tower-crash/brushed-metal.png",
+      "packPath": "masters/brushed-metal.png",
+      "sha256": "cf3f1fa8da76c5611340eb1fa5f5eaf1f1d3e760463a7b183a4a5ed5a9ed8827",
+      "bytes": 365865
+    },
+    {
+      "repoPath": "art-src/tower-crash/brushed-metal-generated-source.png",
+      "packPath": "masters/brushed-metal-generated-source.png",
+      "sha256": "34ed73c297410b82ade768e1a6bde4da5f7857e8b0c4b11638963c6e42f6b066",
+      "bytes": 2188649
+    },
+    {
+      "repoPath": "art-src/tower-crash/gold-panel.png",
+      "packPath": "masters/gold-panel.png",
+      "sha256": "5677b570dcec70ba6f55cb2e088f9d4843dc5c32356a99bc7488e247d3d87243",
+      "bytes": 2140022
+    },
+    {
+      "repoPath": "art-src/tower-crash/cover.png",
+      "packPath": "masters/cover.png",
+      "sha256": "8a93a1813f6912c3c8caafd4f9376ce99d12750f0adec26b5ff062bbe820c3ac",
+      "bytes": 2069992
+    },
+    {
+      "repoPath": "art-src/tower-crash/loading.png",
+      "packPath": "masters/loading.png",
+      "sha256": "6b9d653bb5d5fe255437425a3edaa31c67d4a261951b2bcf7737b2b166b81b47",
+      "bytes": 2035930
+    },
+    {
+      "repoPath": "art-src/tower-crash/promo.png",
+      "packPath": "masters/promo.png",
+      "sha256": "b4f73ae4bfefb807c1f653bbc94bd96a85502ce61bcd9e451c4db47bf6e10e1b",
+      "bytes": 1838051
+    },
+    {
+      "repoPath": "art-src/tower-crash/icon.png",
+      "packPath": "masters/icon.png",
+      "sha256": "2ed22a96221d7d1eae04a1f996c745f2025e4d242e7f9b8bb362be84215e8c3f",
+      "bytes": 2022082
+    },
+    {
+      "repoPath": "art-src/tower-crash/build-metadata.json",
+      "packPath": "masters/build-metadata.json",
+      "sha256": "3da3be4ed03fc0914e788290fad349fede1285ccaa5070f492ec4c0d885a4f4f",
+      "bytes": 4813
+    },
+    {
+      "repoPath": "public/games/tower-crash/clouds.webp",
+      "packPath": "runtime/images/games/tower-crash/clouds.webp",
+      "sha256": "7fe6b0b4dd44a4ba17980d446596f3b511e2f92b227f20ba4f10b4a69d11c63a",
+      "bytes": 41204
+    },
+    {
+      "repoPath": "public/games/tower-crash/city.webp",
+      "packPath": "runtime/images/games/tower-crash/city.webp",
+      "sha256": "ab9cdeebcba172244f16018f96e5557c8ef78380b56dff04237123ea8721476d",
+      "bytes": 142150
+    },
+    {
+      "repoPath": "public/games/tower-crash/hills.webp",
+      "packPath": "runtime/images/games/tower-crash/hills.webp",
+      "sha256": "70302cbf210670fae9c1fb299dcb79ce8b31935e481bb25760db492571823aa1",
+      "bytes": 257218
+    },
+    {
+      "repoPath": "public/games/tower-crash/yard.webp",
+      "packPath": "runtime/images/games/tower-crash/yard.webp",
+      "sha256": "123c67e265fe45aa847affa6cd03052ec552d19c098f290309f9055af847b425",
+      "bytes": 177402
+    },
+    {
+      "repoPath": "public/games/tower-crash/earth.webp",
+      "packPath": "runtime/images/games/tower-crash/earth.webp",
+      "sha256": "6cff66ec038a0be7129cfbfdf370a77c3b93c51f28e2cc2480df52f8515fa7d6",
+      "bytes": 150970
+    },
+    {
+      "repoPath": "public/games/tower-crash/brushed-metal.webp",
+      "packPath": "runtime/images/games/tower-crash/brushed-metal.webp",
+      "sha256": "0d729ab5cbcdf87ba98e11804009acfa0b8b9f1b70e2aac81e5644fa96e984c4",
+      "bytes": 12904
+    },
+    {
+      "repoPath": "public/games/tower-crash/gold-panel.webp",
+      "packPath": "runtime/images/games/tower-crash/gold-panel.webp",
+      "sha256": "fb843d42f4de1f61d53ef0a60d16ed59f3ca5b38513c1363657139cee9e6b67e",
+      "bytes": 21496
+    },
+    {
+      "repoPath": "public/games/tower-crash/cover.webp",
+      "packPath": "runtime/images/games/tower-crash/cover.webp",
+      "sha256": "10bd43681de4e45a62fe7fa0f9dbfe34fa9a1dc20324c24e56c8fa44e2a39171",
+      "bytes": 221260
+    },
+    {
+      "repoPath": "public/brand/loading/tower-crash.webp",
+      "packPath": "runtime/images/brand/loading/tower-crash.webp",
+      "sha256": "1bc6cfb2fc08b52bf98968de65d6bff620f7dd11f329f1436ce08319cc8420c9",
+      "bytes": 256258
+    },
+    {
+      "repoPath": "public/brand/promotions/games/tower-crash.webp",
+      "packPath": "runtime/images/brand/promotions/games/tower-crash.webp",
+      "sha256": "e4f209abe8dff64ac41dbdbb0940a9143e624ec671221b05becfac4e14d60a5b",
+      "bytes": 71680
+    },
+    {
+      "repoPath": "public/games/tower-crash/icon.webp",
+      "packPath": "runtime/images/games/tower-crash/icon.webp",
+      "sha256": "f2572531052aab418757ec3aa2bdf095ba7d21d9eb3731a5a23a8cec64171f88",
+      "bytes": 66664
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/button.wav",
+      "packPath": "runtime/audio/button.wav",
+      "sha256": "1917d695c058402ef220f06c9b281caf92a2ccfe8467dd51f5cdfc653fe0557c",
+      "bytes": 6218
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/crane-loop.wav",
+      "packPath": "runtime/audio/crane-loop.wav",
+      "sha256": "3488171865049a388662a6b35998498d9612b97e7657693c4d452531e98ddf18",
+      "bytes": 141164
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/release.wav",
+      "packPath": "runtime/audio/release.wav",
+      "sha256": "b882a3cadf00c1b845393176d5352c999d8ff9173ef873c1e10c380aad5956b4",
+      "bytes": 12392
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/fall.wav",
+      "packPath": "runtime/audio/fall.wav",
+      "sha256": "4ea4c0f54430777370fe5ad595bb564302bea09df2b74c54f1a27da601578792",
+      "bytes": 39734
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/land-1.wav",
+      "packPath": "runtime/audio/land-1.wav",
+      "sha256": "8fec7b73042e3c764eb4fd39742b4769c0d921c734bde3551fe3abac161fba7c",
+      "bytes": 28268
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/land-2.wav",
+      "packPath": "runtime/audio/land-2.wav",
+      "sha256": "157ef429bc43ce197eae1222f260f54ab25cde2a9d213766160f6d06e9d92ef1",
+      "bytes": 28268
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/land-3.wav",
+      "packPath": "runtime/audio/land-3.wav",
+      "sha256": "b1e17a350455fe25b1e3638532378b2473badc9f4745ea72f7af13a10a6dd6bd",
+      "bytes": 28268
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/perfect.wav",
+      "packPath": "runtime/audio/perfect.wav",
+      "sha256": "160dcee7849e36dc7a867ac7cac6334d609db9d63a81615d6af67c1bbe526dd8",
+      "bytes": 31796
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/combo.wav",
+      "packPath": "runtime/audio/combo.wav",
+      "sha256": "d5c78465b3907fbad0e82647456797cced1254aead0e1542a718c9b9e4188289",
+      "bytes": 15920
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/collect.wav",
+      "packPath": "runtime/audio/collect.wav",
+      "sha256": "f86f06042dda332dc84ca924f1f2a23a1a8c9490cf6a15354a4b4b6f6f70f81f",
+      "bytes": 105884
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/crash.wav",
+      "packPath": "runtime/audio/crash.wav",
+      "sha256": "165c1a33ba4592d5ead4b45d84d2f6dae3bc2bc7f22d1f1c7ebda5a8b6da8472",
+      "bytes": 83834
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/debris-1.wav",
+      "packPath": "runtime/audio/debris-1.wav",
+      "sha256": "68485a31febbaac2e45c72a98afa0ed9fec2001441a8c2ec2e011e12a11ce34e",
+      "bytes": 24740
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/debris-2.wav",
+      "packPath": "runtime/audio/debris-2.wav",
+      "sha256": "029ae7042c76c4d52cf61da5da4b254a3c1d8dbd9f9fa715b59ca4cfd3d4469b",
+      "bytes": 24740
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/top-reached.wav",
+      "packPath": "runtime/audio/top-reached.wav",
+      "sha256": "0c9f12c8b25fc3178b18eea008fff7844f551bf88813601b4d54fe9e61b73f86",
+      "bytes": 141164
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/error.wav",
+      "packPath": "runtime/audio/error.wav",
+      "sha256": "389bafe85894235db64085b3fcb20552f17963ed48b7d39a48c550fd8e9ba251",
+      "bytes": 15920
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/ambience.wav",
+      "packPath": "runtime/audio/ambience.wav",
+      "sha256": "ba9bc14ce971517b56a16eb6ffeb24e0b982f3262880c490c685b10df44c6415",
+      "bytes": 705644
+    },
+    {
+      "repoPath": "public/sounds/tower-crash/music.wav",
+      "packPath": "runtime/audio/music.wav",
+      "sha256": "91303c2a7e3bcfcd3ccae4c3a2fca305b000c84f440866aecc9fed415e7dcb9c",
+      "bytes": 1764044
+    },
+    {
+      "repoPath": "lib/games/tower-crash/tower-models.ts",
+      "packPath": "source/procedural/tower-models.ts",
+      "sha256": "c837c3292fccd945a501cc66ee649a9f755437ffdcbb007b99c16dfaded3c111",
+      "bytes": 10725
+    },
+    {
+      "repoPath": "lib/games/tower-crash/tower-renderer.ts",
+      "packPath": "source/procedural/tower-renderer.ts",
+      "sha256": "0c5880d88ed722b3e343caf3cb735103ee422fac55eaa1a5fbafa7cffe9a52f6",
+      "bytes": 6931
+    },
+    {
+      "repoPath": "lib/games/tower-crash/tower-effects.ts",
+      "packPath": "source/procedural/tower-effects.ts",
+      "sha256": "b528d658776284ff24fd74ba51181dba7c5216f86343bc7d850583fc122cd41a",
+      "bytes": 6198
+    },
+    {
+      "repoPath": "lib/games/tower-crash/tower-fallback.ts",
+      "packPath": "source/procedural/tower-fallback.ts",
+      "sha256": "54ccc1f8fbb8ad4bc1c7a7915a1464d9351b5e8d04a85d74192c967793e9aa03",
+      "bytes": 2897
+    },
+    {
+      "repoPath": "components/games/tower-crash/tower-controls.tsx",
+      "packPath": "source/ui/tower-controls.tsx",
+      "sha256": "386e3a34eb50ab4a9f721c94d1148c05ccfbef8f9c8987af0c0412821ac272a2",
+      "bytes": 1692
+    },
+    {
+      "repoPath": "components/games/tower-crash/tower-hud.tsx",
+      "packPath": "source/ui/tower-hud.tsx",
+      "sha256": "72b320709d3eb7034e8219e1980a594dbf77bc87a4bda36d9c065aca0acd35f4",
+      "bytes": 1883
+    },
+    {
+      "repoPath": "components/games/tower-crash/tower-panels.tsx",
+      "packPath": "source/ui/tower-panels.tsx",
+      "sha256": "be8c6537e417467eb3132c35c8a9172618e925aae87241c78f416af9f7cf7cf2",
+      "bytes": 2335
+    },
+    {
+      "repoPath": "components/games/tower-crash/tower-icons.tsx",
+      "packPath": "source/ui/tower-icons.tsx",
+      "sha256": "6d0570289276752c4c84c9f18deb62cd2f419b673a30daf59e9ecc3ead0a56f1",
+      "bytes": 1571
+    },
+    {
+      "repoPath": "scripts/build-tower-crash-assets.mjs",
+      "packPath": "scripts/build-tower-crash-assets.mjs",
+      "sha256": "b48b75a72c6c9b719d5e0322f25103b7230565336cdc898ac1e0e32b3df4e8d2",
+      "bytes": 6406
+    },
+    {
+      "repoPath": "scripts/generate-tower-crash-audio.mjs",
+      "packPath": "scripts/generate-tower-crash-audio.mjs",
+      "sha256": "96dc5bce3b3d4945b0e490464c8054cd882d36f1e34e1a900aac1702f8dc5060",
+      "bytes": 10751
+    },
+    {
+      "repoPath": "scripts/verify-tower-crash-assets.mjs",
+      "packPath": "scripts/verify-tower-crash-assets.mjs",
+      "sha256": "2ea504c1ea39242a67bbc0190e262c5d8e5fef3ab0887c299e9a372776a1eb4e",
+      "bytes": 12076
+    },
+    {
+      "repoPath": "scripts/finalize-tower-crash-pack.mjs",
+      "packPath": "scripts/finalize-tower-crash-pack.mjs",
+      "sha256": "214fedd4e056a9458464dbf9a49980f83bb17e80d7932e752cc2b39629049b9e",
+      "bytes": 8502
+    },
+    {
+      "repoPath": "scripts/restore-tower-crash-pack.mjs",
+      "packPath": "scripts/restore-tower-crash-pack.mjs",
+      "sha256": "559a4ca0d3b4bde61578f6a573ba8f8fb33cf93c890e7955f18a490df1d6fb4d",
+      "bytes": 1670
+    },
+    {
+      "repoPath": "scripts/preview-tower-crash-assets.mjs",
+      "packPath": "scripts/preview-tower-crash-assets.mjs",
+      "sha256": "be1f18da04ac0b494863811601822c0c97fef1625270ba357e303ebae4a0192c",
+      "bytes": 10029
+    },
+    {
+      "repoPath": "scripts/tower-crash-pack-utils.mjs",
+      "packPath": "scripts/tower-crash-pack-utils.mjs",
+      "sha256": "ac1ecbf86f03779fde9c11c2280aa9b2acab6e02923023027218247c3c972d26",
+      "bytes": 5228
+    },
+    {
+      "repoPath": "lib/games/tower-crash-assets.json",
+      "packPath": "manifests/tower-crash-assets.json",
+      "sha256": "26b12db1006553d65fb82ef06c0c65222f95a7556c67176499fe51de2af05817",
+      "bytes": 13813
+    },
+    {
+      "repoPath": "lib/games/tower-crash-audio.json",
+      "packPath": "manifests/tower-crash-audio.json",
+      "sha256": "96d4af3451728a2b1776fc62f042334852bcbd3c3bea4dcdeaa901484a1f89af",
+      "bytes": 5585
+    },
+    {
+      "repoPath": "lib/games/tower-crash-prompts.json",
+      "packPath": "manifests/tower-crash-prompts.json",
+      "sha256": "9b744879f0555256ff12c38711343c3db6c8a4c8661fbb162df495e5839fe7ef",
+      "bytes": 2572
+    },
+    {
+      "repoPath": "lib/games/tower-crash-qa.json",
+      "packPath": "manifests/tower-crash-qa.json",
+      "sha256": "2f524411b77eb65245d2b7adec197d63b0874ef3b13955b2dede9789cc6d3a25",
+      "bytes": 11126
+    },
+    {
+      "repoPath": "lib/games/tower-crash-render-qa.json",
+      "packPath": "manifests/tower-crash-render-qa.json",
+      "sha256": "c362bed4d5f04cd74a561e2da4ac4a46a8921282a820fc1b7fe587097e981c2c",
+      "bytes": 1331
+    },
+    {
+      "repoPath": "artifacts/tower-crash-rebuild-qa.json",
+      "packPath": "manifests/tower-crash-rebuild-qa.json",
+      "sha256": "92c5ed6b3c517b0aef9209b434bfa24afc60d345c3828d4bac95d6fdbd95a36d",
+      "bytes": 222
+    },
+    {
+      "repoPath": "art-src/tower-crash/previews/contact-sheet.png",
+      "packPath": "previews/contact-sheet.png",
+      "sha256": "fe3e976c7b9a6626d5591193252725ecbc0e962ac313c3a93f0774b5fd364af4",
+      "bytes": 1095744
+    },
+    {
+      "repoPath": "public/games/tower-crash/procedural-preview.png",
+      "packPath": "previews/procedural-preview.png",
+      "sha256": "98f8abf7e9939f66f8b6dc631c68698b3475b56a9249c6eb8be27b3f9b0dea7a",
+      "bytes": 1821221
+    },
+    {
+      "repoPath": "public/games/tower-crash/procedural-preview-mobile.png",
+      "packPath": "previews/procedural-preview-mobile.png",
+      "sha256": "908a687d663ae84fd014cdd2c7abe14fa6cf279b0f6c2ddf626915d31c3443bc",
+      "bytes": 231988
+    },
+    {
+      "repoPath": "public/games/tower-crash/procedural-preview.svg",
+      "packPath": "previews/procedural-preview.svg",
+      "sha256": "af5579bb7d23fb9de0c33ae8463cbe423d093b83abf888a6908cc1924f223203",
+      "bytes": 2428603
+    },
+    {
+      "repoPath": "public/games/tower-crash/contact-sheet.webp",
+      "packPath": "previews/contact-sheet.webp",
+      "sha256": "d2421565c30b9997dc98c7574cc4415a1bff84cee87913e0a9e9b58ff3ee04ad",
+      "bytes": 134668
+    },
+    {
+      "repoPath": "lib/docs/new-games/tower-crash-assets-and-prompts.md",
+      "packPath": "docs/tower-crash-assets-and-prompts.md",
+      "sha256": "58f4b685884ba83fd3b54a0124e445cfa2e4e71512751dc3b5af1ffc4041f6b0",
+      "bytes": 28755
+    },
+    {
+      "repoPath": "lib/docs/new-games/tower-crash-completion-checklist.md",
+      "packPath": "docs/completion-checklist.md",
+      "sha256": "af725ba1e0640c74bb968f9a02231348eff69dd35670f0fd3537881051976b13",
+      "bytes": 3378
+    },
+    {
+      "repoPath": "lib/docs/new-games/tower-crash-pack-readme.md",
+      "packPath": "README.md",
+      "sha256": "e923f68d51f0acb713edae263ac70d7e09ff23d6e95065b4d394e3876763d6c5",
+      "bytes": 4024
+    }
+  ]
+}

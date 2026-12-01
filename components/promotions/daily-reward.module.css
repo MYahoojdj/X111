@@ -1,0 +1,298 @@
+.offer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .75rem;
+  border: 1px solid #8b642f;
+  border-radius: .75rem;
+  background: radial-gradient(ellipse at 10% 50%, #633921, transparent 61%), linear-gradient(105deg, #322232, #241e29);
+  padding: .65rem .8rem;
+  text-align: left;
+}
+
+.offer:hover {
+  border-color: #ffcf76;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0 auto;
+  width: min(100%, var(--app-frame-width, 486px));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
+  color: white;
+  overscroll-behavior: contain;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  inset: 0;
+  background: linear-gradient(rgba(5, 8, 15, .97), rgba(5, 8, 15, .73) 3rem);
+  backdrop-filter: blur(5px);
+}
+
+:global(body):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.reward {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  width: 100%;
+  margin: auto 0;
+  padding: 1rem 0;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(330px, calc(100% - 24px));
+  aspect-ratio: 1 / 1.17;
+}
+
+.stage > img {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.rays {
+  position: absolute;
+  z-index: -1;
+  inset: -3% -7% 0;
+  background: radial-gradient(ellipse at center, #ffbf3d99, transparent 67%),
+    repeating-conic-gradient(from 7deg, #ffdf571f 0deg 12deg, transparent 12deg 25deg);
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+  animation: reward-rays 20s linear infinite, reward-glow 3.6s ease-in-out infinite;
+}
+
+.pillow {
+  left: 15%;
+  top: 57%;
+  width: 70%;
+  filter: drop-shadow(0 14px 16px #0008);
+}
+
+.egg {
+  left: 19.5%;
+  top: 4%;
+  width: 61%;
+  filter: drop-shadow(0 0 22px #ffd16c8c);
+}
+
+.tasselLeft {
+  left: 20.3%;
+  top: 71%;
+  width: 5.5%;
+  transform-origin: 52% top;
+  transform: translateX(-52%) rotate(23deg);
+}
+
+.tasselRight {
+  left: 83.2%;
+  top: 68.5%;
+  width: 6%;
+  transform-origin: 38% top;
+  transform: translateX(-38%) rotate(-15deg);
+}
+
+.tasselCenter {
+  left: 55.7%;
+  top: 82%;
+  width: 8%;
+}
+
+.eggText {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 68%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #643909;
+  line-height: 1.1;
+}
+
+.eggText h2 {
+  font-size: clamp(1rem, 6.3cqi, 1.3rem);
+  font-weight: 800;
+}
+
+.amount {
+  font-size: clamp(1.1rem, 8.5cqi, 1.75rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.credited,
+.countdown {
+  font-size: clamp(.63rem, 3.3cqi, .75rem);
+  font-weight: 700;
+}
+
+.countdown span {
+  display: inline-block;
+  border-radius: .25rem;
+  background: #70420f;
+  padding: .22rem .28rem;
+  color: #fff2d6;
+  font-variant-numeric: tabular-nums;
+}
+
+.claim {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  min-height: 2.65rem;
+  border-radius: 999px;
+  background: linear-gradient(#ffc850, #ffab16);
+  color: #462700;
+  font-size: .95rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px #891c3d60;
+}
+
+.claim:hover:enabled {
+  background: #ffd577;
+}
+
+.claim:disabled {
+  opacity: .8;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid #f1eff7;
+  border-radius: 50%;
+  background: #0b111ba6;
+  color: white;
+}
+
+.close:hover {
+  background: #343045;
+}
+
+.dialog button:focus-visible,
+.offer:focus-visible {
+  outline: 2px solid #ffeaa5;
+  outline-offset: 4px;
+}
+
+.error {
+  max-width: 90%;
+  margin: 0 0 .75rem;
+  border-radius: .45rem;
+  background: #291619;
+  padding: .3rem .7rem;
+  color: #ffc7c1;
+  text-align: center;
+  font-size: .8rem;
+}
+
+.reminderBackdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 1rem;
+  background: #04070d80;
+  backdrop-filter: blur(5px);
+}
+
+.reminder {
+  display: grid;
+  gap: .85rem;
+  justify-items: center;
+  width: min(100%, 330px);
+  text-align: center;
+}
+
+.reminderCard {
+  width: 100%;
+  border: 1px solid #314256;
+  border-radius: .75rem;
+  background: #151d2a;
+  padding: 1rem;
+  box-shadow: 0 18px 48px #0008;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  --drift: .85rem;
+  position: absolute;
+  width: .75rem;
+  height: .3rem;
+  border-radius: 65% 15% 40% 15%;
+  transform: rotate(var(--angle));
+  background: var(--color);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color), transparent 46%);
+  animation: reward-confetti 3.6s ease-in-out -1.2s infinite;
+}
+
+.confetti i:nth-child(even) {
+  --drift: -.65rem;
+  animation-duration: 4.4s;
+  animation-delay: -2.3s;
+}
+
+.confetti i:nth-child(3n) {
+  animation-duration: 3s;
+  animation-delay: -.3s;
+}
+
+.confetti i:nth-child(1) { left: 9%; top: 13%; --angle: -20deg; --color: #f94599; }
+.confetti i:nth-child(2) { left: 26%; top: 2%; --angle: 32deg; --color: #33bffc; }
+.confetti i:nth-child(3) { right: 20%; top: 8%; --angle: -26deg; --color: #ffb331; }
+.confetti i:nth-child(4) { right: 7%; top: 20%; --angle: 52deg; --color: #61d66b; }
+.confetti i:nth-child(5) { left: 4%; top: 35%; --angle: -40deg; --color: #ffc754; }
+.confetti i:nth-child(6) { right: 3%; top: 53%; --angle: -30deg; --color: #5de3d1; }
+.confetti i:nth-child(7) { left: 3%; top: 67%; --angle: 23deg; --color: #5e97ff; }
+.confetti i:nth-child(8) { right: 11%; top: 84%; --angle: 41deg; --color: #a87aff; }
+.confetti i:nth-child(9) { left: 14%; bottom: 7%; --angle: -19deg; --color: #ff576b; }
+.confetti i:nth-child(10) { right: 25%; bottom: 4%; --angle: 40deg; --color: #6be655; }
+
+@keyframes reward-rays {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes reward-glow {
+  0%, 100% { opacity: .74; }
+  50% { opacity: 1; }
+}
+
+@keyframes reward-confetti {
+  0%, 100% { transform: translateY(-.65rem) rotate(var(--angle)); }
+  50% { transform: translate(var(--drift), 1.1rem) rotate(calc(var(--angle) + 150deg)) scaleX(.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays,
+  .confetti i {
+    animation: none;
+  }
+}

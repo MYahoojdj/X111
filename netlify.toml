@@ -1,0 +1,73 @@
+# Netlify deployment for the Next.js app (App Router, Next 16).
+#
+# Netlify builds from the repo and runs Next through its OpenNext adapter
+# (@netlify/plugin-nextjs). Nothing else is needed to serve pages, route
+# handlers (app/api/*) or proxy.ts.
+#
+# SET THESE IN: Site configuration -> Environment variables (never commit them).
+# NEXT_PUBLIC_* are baked into the client bundle at build time, so they must exist
+# BEFORE the first build (and a change needs a redeploy).
+#
+#   NEXT_PUBLIC_SUPABASE_URL
+#   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+#   NEXT_PUBLIC_SITE_URL                 https://<your-domain>
+#   NEXT_PUBLIC_SANDBOX_MODE             false in production
+#   SUPABASE_SERVICE_ROLE_KEY            server only
+#   DB_URL                               Supabase transaction pooler (port 6543)
+#   APP_BASE_URL                         optional, finance notification links
+#   PEEK_SLUG                            optional, round monitor page
+#
+#
+# Region: in the Netlify UI (Site configuration -> Functions) pick the region
+# closest to your Supabase project (ap-northeast-1 / Tokyo for this project);
+# every bet is a database round-trip.
+
+[build]
+  command = "npm run build"
+  # Netlify's Next adapter manages the publish directory itself.
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-audit --no-fund"
+  # Netlify's secrets scan matches env var *values* against the build output.
+  # Public configuration can appear in client bundles. Keep server secrets scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SANDBOX_MODE,APP_BASE_URL,PEEK_SLUG"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# The service worker must never be served stale, or installed PWAs keep old code.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+# Moderate caching for static assets: filenames are not content-hashed, so a long
+# immutable TTL would pin old logos and covers in browsers after a redesign.
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/games/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/sounds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/planes/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"

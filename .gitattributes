@@ -1,0 +1,11 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Keep checksum-verified Tower Crash delivery sources identical on Windows checkouts.
+artifacts/tower-crash-asset-pack/** text=auto eol=lf
+lib/games/tower-crash/*.ts text eol=lf
+lib/games/tower-crash*.json text eol=lf
+components/games/tower-crash/*.tsx text eol=lf
+scripts/*tower-crash*.mjs text eol=lf
+lib/docs/new-games/tower-crash*.md text eol=lf
+public/games/tower-crash/*.svg text eol=lf

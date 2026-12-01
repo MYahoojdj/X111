@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nex11">
+  <defs>
+    <linearGradient id="nex11-icon" x1="72" y1="64" x2="430" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset=".52" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="132" fill="#070b18"/>
+  <rect x="36" y="36" width="440" height="440" rx="120" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="4"/>
+  <path d="M116 370V142h54l122 134V142h58v228h-54L174 236v134z" fill="url(#nex11-icon)" filter="url(#glow)"/>
+  <path d="M390 150v212" stroke="#f8fafc" stroke-width="24" stroke-linecap="round"/>
+</svg>

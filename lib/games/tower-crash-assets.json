@@ -1,0 +1,578 @@
+{
+  "version": 2,
+  "generatedAt": "2026-10-29T15:58:03.754Z",
+  "artDirection": "lib/docs/new-games/tower-crash-assets-and-prompts.md",
+  "prompts": "lib/games/tower-crash-prompts.json",
+  "previews": [
+    "/games/tower-crash/contact-sheet.webp",
+    "/games/tower-crash/procedural-preview.png",
+    "/games/tower-crash/procedural-preview.svg",
+    "/games/tower-crash/procedural-preview-mobile.png"
+  ],
+  "renderEvidence": "lib/games/tower-crash-render-qa.json",
+  "raster": [
+    {
+      "id": "F00",
+      "kind": "style-frame",
+      "master": "art-src/tower-crash/style-frame-1080x1920.png",
+      "width": 1080,
+      "height": 1920,
+      "alpha": false,
+      "bytes": 3782951,
+      "sha256": "49ecb3d8a1067ac1855d0398a85b3bcaae0d03e88838764c16eff818a1ba7fb3",
+      "prompt": "F00"
+    },
+    {
+      "id": "BG01",
+      "kind": "background-layer",
+      "master": "art-src/tower-crash/clouds.png",
+      "path": "/games/tower-crash/clouds.webp",
+      "width": 1024,
+      "height": 512,
+      "alpha": true,
+      "bytes": 41204,
+      "sha256": "7fe6b0b4dd44a4ba17980d446596f3b511e2f92b227f20ba4f10b4a69d11c63a",
+      "uvs": [
+        {
+          "x": 0.0244140625,
+          "y": 0.294921875,
+          "width": 0.4365234375,
+          "height": 0.404296875
+        },
+        {
+          "x": 0.48046875,
+          "y": 0.44140625,
+          "width": 0.3203125,
+          "height": 0.212890625
+        },
+        {
+          "x": 0.830078125,
+          "y": 0.533203125,
+          "width": 0.1455078125,
+          "height": 0.107421875
+        }
+      ],
+      "prompt": "BG01"
+    },
+    {
+      "id": "BG02",
+      "kind": "background-layer",
+      "master": "art-src/tower-crash/city.png",
+      "path": "/games/tower-crash/city.webp",
+      "width": 2048,
+      "height": 768,
+      "alpha": true,
+      "bytes": 142150,
+      "sha256": "ab9cdeebcba172244f16018f96e5557c8ef78380b56dff04237123ea8721476d",
+      "uvs": null,
+      "prompt": "BG02"
+    },
+    {
+      "id": "BG03",
+      "kind": "background-layer",
+      "master": "art-src/tower-crash/hills.png",
+      "path": "/games/tower-crash/hills.webp",
+      "width": 2048,
+      "height": 768,
+      "alpha": true,
+      "bytes": 257218,
+      "sha256": "70302cbf210670fae9c1fb299dcb79ce8b31935e481bb25760db492571823aa1",
+      "uvs": null,
+      "prompt": "BG03"
+    },
+    {
+      "id": "BG04",
+      "kind": "background-layer",
+      "master": "art-src/tower-crash/yard.png",
+      "path": "/games/tower-crash/yard.webp",
+      "width": 2048,
+      "height": 640,
+      "alpha": true,
+      "bytes": 177402,
+      "sha256": "123c67e265fe45aa847affa6cd03052ec552d19c098f290309f9055af847b425",
+      "uvs": null,
+      "prompt": "BG04"
+    },
+    {
+      "id": "TX01",
+      "kind": "texture",
+      "master": "art-src/tower-crash/earth.png",
+      "path": "/games/tower-crash/earth.webp",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 150970,
+      "sha256": "6cff66ec038a0be7129cfbfdf370a77c3b93c51f28e2cc2480df52f8515fa7d6",
+      "uvs": null,
+      "prompt": "TX01"
+    },
+    {
+      "id": "TX02",
+      "kind": "texture",
+      "master": "art-src/tower-crash/brushed-metal.png",
+      "path": "/games/tower-crash/brushed-metal.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": false,
+      "bytes": 12904,
+      "sha256": "0d729ab5cbcdf87ba98e11804009acfa0b8b9f1b70e2aac81e5644fa96e984c4",
+      "uvs": null,
+      "prompt": "TX02"
+    },
+    {
+      "id": "TX03",
+      "kind": "texture",
+      "master": "art-src/tower-crash/gold-panel.png",
+      "path": "/games/tower-crash/gold-panel.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": false,
+      "bytes": 21496,
+      "sha256": "fb843d42f4de1f61d53ef0a60d16ed59f3ca5b38513c1363657139cee9e6b67e",
+      "uvs": null,
+      "prompt": "TX03"
+    },
+    {
+      "id": "MK01",
+      "kind": "marketing",
+      "master": "art-src/tower-crash/cover.png",
+      "path": "/games/tower-crash/cover.webp",
+      "width": 900,
+      "height": 1600,
+      "alpha": false,
+      "bytes": 221260,
+      "sha256": "10bd43681de4e45a62fe7fa0f9dbfe34fa9a1dc20324c24e56c8fa44e2a39171",
+      "uvs": null,
+      "prompt": "MK01"
+    },
+    {
+      "id": "MK02",
+      "kind": "marketing",
+      "master": "art-src/tower-crash/loading.png",
+      "path": "/brand/loading/tower-crash.webp",
+      "width": 1080,
+      "height": 1920,
+      "alpha": false,
+      "bytes": 256258,
+      "sha256": "1bc6cfb2fc08b52bf98968de65d6bff620f7dd11f329f1436ce08319cc8420c9",
+      "uvs": null,
+      "prompt": "MK02"
+    },
+    {
+      "id": "MK03",
+      "kind": "marketing",
+      "master": "art-src/tower-crash/promo.png",
+      "path": "/brand/promotions/games/tower-crash.webp",
+      "width": 1200,
+      "height": 400,
+      "alpha": false,
+      "bytes": 71680,
+      "sha256": "e4f209abe8dff64ac41dbdbb0940a9143e624ec671221b05becfac4e14d60a5b",
+      "uvs": null,
+      "prompt": "MK03"
+    },
+    {
+      "id": "MK04",
+      "kind": "marketing",
+      "master": "art-src/tower-crash/icon.png",
+      "path": "/games/tower-crash/icon.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": false,
+      "bytes": 66664,
+      "sha256": "f2572531052aab418757ec3aa2bdf095ba7d21d9eb3731a5a23a8cec64171f88",
+      "uvs": null,
+      "prompt": "MK04"
+    }
+  ],
+  "procedural": [
+    {
+      "id": "G01",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-renderer.ts",
+      "exports": [
+        "createSkyMaterial",
+        "TowerParallax",
+        "fitOrthographicCamera"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-models.ts",
+      "exports": [
+        "createTowerBlock",
+        "BLOCK_METRICS",
+        "loadTowerModelTextures",
+        "disposeTowerObject",
+        "disposeTowerModelAssets"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-models.ts",
+      "exports": [
+        "createCraneAssembly"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-models.ts",
+      "exports": [
+        "createFoundation"
+      ]
+    },
+    {
+      "id": "G05",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-models.ts",
+      "exports": [
+        "createForegroundProps"
+      ]
+    },
+    {
+      "id": "G06",
+      "kind": "procedural",
+      "module": "lib/games/tower-crash/tower-fallback.ts",
+      "exports": [
+        "drawFallbackTower",
+        "drawFallbackBlock"
+      ]
+    },
+    {
+      "id": "U01",
+      "kind": "ui",
+      "module": "components/games/tower-crash/tower-controls.tsx",
+      "exports": [
+        "TowerControls"
+      ]
+    },
+    {
+      "id": "U02",
+      "kind": "ui",
+      "module": "components/games/tower-crash/tower-hud.tsx",
+      "exports": [
+        "TowerHud"
+      ]
+    },
+    {
+      "id": "U03",
+      "kind": "ui",
+      "module": "components/games/tower-crash/tower-panels.tsx",
+      "exports": [
+        "TowerResultPanel",
+        "TowerReconnectPanel",
+        "TowerFirstUseHint"
+      ]
+    },
+    {
+      "id": "FX01",
+      "kind": "effect",
+      "module": "lib/games/tower-crash/tower-effects.ts",
+      "exports": [
+        "TowerEffectPool.burstDust"
+      ]
+    },
+    {
+      "id": "FX02",
+      "kind": "effect",
+      "module": "lib/games/tower-crash/tower-effects.ts",
+      "exports": [
+        "TowerEffectPool.impact"
+      ]
+    },
+    {
+      "id": "FX03",
+      "kind": "effect",
+      "module": "lib/games/tower-crash/tower-renderer.ts",
+      "exports": [
+        "DeterministicDropClock"
+      ]
+    },
+    {
+      "id": "FX04",
+      "kind": "effect",
+      "module": "lib/games/tower-crash/tower-effects.ts",
+      "exports": [
+        "updateCollapse"
+      ]
+    },
+    {
+      "id": "FX05",
+      "kind": "effect",
+      "module": "lib/games/tower-crash/tower-effects.ts",
+      "exports": [
+        "createCollectCoin"
+      ]
+    },
+    {
+      "id": "IC01",
+      "kind": "icons",
+      "module": "components/games/tower-crash/tower-icons.tsx",
+      "exports": [
+        "TowerIcon"
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "id": "S01",
+      "file": "/sounds/tower-crash/button.wav",
+      "duration": 0.07,
+      "gain": 0.25,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1101,
+      "peak": 0.74,
+      "peakDbfs": -2.62,
+      "dcOffset": -0.0002275,
+      "bytes": 6218
+    },
+    {
+      "id": "S02",
+      "file": "/sounds/tower-crash/crane-loop.wav",
+      "duration": 1.6,
+      "gain": 0.1,
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 1.6,
+      "seed": 1102,
+      "peak": 0.237429,
+      "peakDbfs": -12.49,
+      "dcOffset": -0.0006215,
+      "bytes": 141164
+    },
+    {
+      "id": "S03",
+      "file": "/sounds/tower-crash/release.wav",
+      "duration": 0.14,
+      "gain": 0.3,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1103,
+      "peak": 0.704512,
+      "peakDbfs": -3.04,
+      "dcOffset": 0.000002709,
+      "bytes": 12392
+    },
+    {
+      "id": "S04",
+      "file": "/sounds/tower-crash/fall.wav",
+      "duration": 0.45,
+      "gain": 0.2,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1104,
+      "peak": 0.395845,
+      "peakDbfs": -8.05,
+      "dcOffset": -0.0000147,
+      "bytes": 39734
+    },
+    {
+      "id": "S05",
+      "file": "/sounds/tower-crash/land-1.wav",
+      "duration": 0.32,
+      "gain": 0.65,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1200,
+      "peak": 0.82,
+      "peakDbfs": -1.72,
+      "dcOffset": -0.0009448,
+      "bytes": 28268
+    },
+    {
+      "id": "S05",
+      "file": "/sounds/tower-crash/land-2.wav",
+      "duration": 0.32,
+      "gain": 0.65,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1201,
+      "peak": 0.82,
+      "peakDbfs": -1.72,
+      "dcOffset": -0.0008839,
+      "bytes": 28268
+    },
+    {
+      "id": "S05",
+      "file": "/sounds/tower-crash/land-3.wav",
+      "duration": 0.32,
+      "gain": 0.65,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1202,
+      "peak": 0.82,
+      "peakDbfs": -1.72,
+      "dcOffset": -0.0007743,
+      "bytes": 28268
+    },
+    {
+      "id": "S06",
+      "file": "/sounds/tower-crash/perfect.wav",
+      "duration": 0.36,
+      "gain": 0.4,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1106,
+      "peak": 0.74,
+      "peakDbfs": -2.62,
+      "dcOffset": 0.0003721,
+      "bytes": 31796
+    },
+    {
+      "id": "S07",
+      "file": "/sounds/tower-crash/combo.wav",
+      "duration": 0.18,
+      "gain": 0.25,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1107,
+      "peak": 0.699718,
+      "peakDbfs": -3.1,
+      "dcOffset": 0.0007553,
+      "bytes": 15920,
+      "pitchMap": [
+        1,
+        1.122,
+        1.26,
+        1.335,
+        1.498,
+        1.682,
+        1.888,
+        2,
+        2.245,
+        2.52
+      ]
+    },
+    {
+      "id": "S08",
+      "file": "/sounds/tower-crash/collect.wav",
+      "duration": 1.2,
+      "gain": 0.65,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1108,
+      "peak": 0.74,
+      "peakDbfs": -2.62,
+      "dcOffset": 0.0003671,
+      "bytes": 105884
+    },
+    {
+      "id": "S09",
+      "file": "/sounds/tower-crash/crash.wav",
+      "duration": 0.95,
+      "gain": 0.55,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1109,
+      "peak": 0.74,
+      "peakDbfs": -2.62,
+      "dcOffset": -0.0002486,
+      "bytes": 83834
+    },
+    {
+      "id": "S10",
+      "file": "/sounds/tower-crash/debris-1.wav",
+      "duration": 0.28,
+      "gain": 0.18,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1210,
+      "peak": 0.332764,
+      "peakDbfs": -9.56,
+      "dcOffset": -0.00001752,
+      "bytes": 24740
+    },
+    {
+      "id": "S10",
+      "file": "/sounds/tower-crash/debris-2.wav",
+      "duration": 0.28,
+      "gain": 0.18,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1211,
+      "peak": 0.301419,
+      "peakDbfs": -10.42,
+      "dcOffset": -0.00001597,
+      "bytes": 24740
+    },
+    {
+      "id": "S11",
+      "file": "/sounds/tower-crash/top-reached.wav",
+      "duration": 1.6,
+      "gain": 0.65,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1111,
+      "peak": 0.74,
+      "peakDbfs": -2.62,
+      "dcOffset": 0.0003833,
+      "bytes": 141164
+    },
+    {
+      "id": "S12",
+      "file": "/sounds/tower-crash/error.wav",
+      "duration": 0.18,
+      "gain": 0.2,
+      "loop": false,
+      "loopStart": null,
+      "loopEnd": null,
+      "seed": 1112,
+      "peak": 0.478558,
+      "peakDbfs": -6.4,
+      "dcOffset": -0.00004875,
+      "bytes": 15920
+    },
+    {
+      "id": "S13",
+      "file": "/sounds/tower-crash/ambience.wav",
+      "duration": 8,
+      "gain": 0.07,
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 8,
+      "seed": 1113,
+      "peak": 0.161166,
+      "peakDbfs": -15.85,
+      "dcOffset": -0.0006656,
+      "bytes": 705644
+    },
+    {
+      "id": "S14",
+      "file": "/sounds/tower-crash/music.wav",
+      "duration": 20,
+      "gain": 0.12,
+      "loop": true,
+      "loopStart": 0,
+      "loopEnd": 20,
+      "seed": 1114,
+      "peak": 0.278778,
+      "peakDbfs": -11.09,
+      "dcOffset": -0.00009236,
+      "bytes": 1764044
+    }
+  ],
+  "totals": {
+    "rasterFiles": 12,
+    "proceduralAssets": 15,
+    "audioFiles": 17,
+    "runtimeBytes": 4617204
+  },
+  "promptVersion": 1
+}

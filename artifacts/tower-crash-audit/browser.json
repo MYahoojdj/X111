@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "check": "ready desktop / WebGL / invalid stake rejected",
+      "passed": true
+    },
+    {
+      "check": "stake precision, balance feedback, shortcuts, all four risks, rules focus trap/Escape",
+      "passed": true
+    },
+    {
+      "check": "practice safe landing, double-click guard, pause/resume, high/low renderer",
+      "passed": true
+    },
+    {
+      "check": "mobile layout; menu/cashier opens and closes; active-practice exit confirmation; reset",
+      "passed": true
+    }
+  ],
+  "layoutMeasurements": [
+    {
+      "label": "desktop-ready",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 625,
+        "height": 550.25,
+        "left": 16,
+        "right": 1349,
+        "top": 74.75,
+        "width": 1333,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        1365,
+        641
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "desktop-controls",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 569,
+        "height": 494.25,
+        "left": 16,
+        "right": 1349,
+        "top": 74.75,
+        "width": 1333,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        1365,
+        585
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "small-phone-invalid-stake",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 560,
+        "height": 484,
+        "left": 8,
+        "right": 311,
+        "top": 76,
+        "width": 303,
+        "x": 8,
+        "y": 76
+      },
+      "viewport": [
+        319,
+        568
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "landscape-invalid-stake",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 384,
+        "height": 309.25,
+        "left": 16,
+        "right": 827,
+        "top": 74.75,
+        "width": 811,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        843,
+        390
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "landscape-practice-resume",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 384,
+        "height": 309.25,
+        "left": 16,
+        "right": 827,
+        "top": 74.75,
+        "width": 811,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        843,
+        390
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "landscape-sounds",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 384,
+        "height": 309.25,
+        "left": 16,
+        "right": 827,
+        "top": 74.75,
+        "width": 811,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        843,
+        390
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "phone-ready",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 836,
+        "height": 760,
+        "left": 8,
+        "right": 381,
+        "top": 76,
+        "width": 373,
+        "x": 8,
+        "y": 76
+      },
+      "viewport": [
+        389,
+        844
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "phone-controls",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 836,
+        "height": 760,
+        "left": 8,
+        "right": 381,
+        "top": 76,
+        "width": 373,
+        "x": 8,
+        "y": 76
+      },
+      "viewport": [
+        389,
+        844
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "tablet-controls",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 1008,
+        "height": 933.25,
+        "left": 16,
+        "right": 751,
+        "top": 74.75,
+        "width": 735,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        767,
+        1024
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "tablet-ready",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 1008,
+        "height": 933.25,
+        "left": 16,
+        "right": 751,
+        "top": 74.75,
+        "width": 735,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        767,
+        1024
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    },
+    {
+      "label": "final-desktop",
+      "clippedDialogs": [],
+      "outsideButtons": [],
+      "renderer": "webgl",
+      "scrollContainers": [],
+      "stage": {
+        "bottom": 569,
+        "height": 494.25,
+        "left": 16,
+        "right": 1349,
+        "top": 74.75,
+        "width": 1333,
+        "x": 16,
+        "y": 74.75
+      },
+      "viewport": [
+        1365,
+        585
+      ],
+      "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover"
+    }
+  ]
+}
