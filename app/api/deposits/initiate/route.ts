@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { db } from "@/lib/db";
 import { deposits } from "@/lib/supabase/schema";
 import { getManualDepositAccount } from "@/lib/actions/payment-accounts";
@@ -46,25 +47,30 @@ export async function POST(req: NextRequest) {
     }
 
     const wallet = await getOrCreateWallet(userId);
-    const [deposit] = await db.insert(deposits).values({
-      user_id: userId,
-      wallet_id: wallet.id,
-      payment_account_id: account.id,
-      amount: amount.toFixed(2),
-      currency,
-      status: "pending",
-      proof_url: proof,
-      metadata: {
-        manual: true,
-        deposit_bonus: calculateDepositBonus(amount),
-        sender_ref: typeof senderRef === "string" ? senderRef.trim() : null,
-        receiving_account: {
-          title: account.credentials.account_title || null,
-          number: account.credentials.account_number || null,
-          till_id: account.credentials.till_id || null,
+    const { data: deposit, error: depositError } = await createAdminClient()
+      .from("deposits")
+      .insert({
+        user_id: userId,
+        wallet_id: wallet.id,
+        payment_account_id: account.id,
+        amount: amount.toFixed(2),
+        currency,
+        status: "pending",
+        proof_url: proof,
+        metadata: {
+          manual: true,
+          deposit_bonus: calculateDepositBonus(amount),
+          sender_ref: typeof senderRef === "string" ? senderRef.trim() : null,
+          receiving_account: {
+            title: account.credentials.account_title || null,
+            number: account.credentials.account_number || null,
+            till_id: account.credentials.till_id || null,
+          },
         },
-      },
-    }).returning({ id: deposits.id });
+      })
+      .select("id")
+      .single();
+    if (depositError) throw depositError;
 
     notifyDeposit(deposit.id, "deposit_requested");
     return NextResponse.json({ status: "pending", depositId: deposit.id });
