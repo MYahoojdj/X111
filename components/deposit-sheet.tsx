@@ -496,8 +496,13 @@ export function DepositSheet({ includePaddingBottom = true, cashier = false, ope
             <CheckoutSummary amount={fmtWalletCredit(principal)} principal={principal} bonus={bonus}
               amountCopied={copied === principal.toFixed(2)} onCopyAmount={() => copyToClipboard(principal.toFixed(2))}>
               <InfoRow label="Payment method" value={<MethodLabel gateway={selectedAccount.gateway} label={gatewayLabel} logo={selectedAccount.logo} />} />
-              {accountTitle && <InfoRow label="Account title" value={accountTitle} />}
-              {selectedOption.mode === "transfer" && accountNumber && <CopyRow label="Account number" value={accountNumber} mono copied={copied === accountNumber} onCopy={() => copyToClipboard(accountNumber)} />}
+              {selectedOption.mode === "transfer" && (accountTitle || accountNumber) ? (
+                <div role="group" aria-label="Recipient account details" className="space-y-2.5 rounded-lg border border-sky-300/25 bg-gradient-to-br from-sky-300/[0.09] to-blue-400/[0.04] p-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-sky-200/80">Send payment to</p>
+                  {accountTitle && <InfoRow label="Account title" value={accountTitle} prominent />}
+                  {accountNumber && <CopyRow label="Account number" value={accountNumber} mono prominent copied={copied === accountNumber} onCopy={() => copyToClipboard(accountNumber)} />}
+                </div>
+              ) : accountTitle && <InfoRow label="Account title" value={accountTitle} />}
               {selectedOption.mode === "transfer" && tillId && <CopyRow label="Till ID" value={tillId} mono copied={copied === tillId} onCopy={() => copyToClipboard(tillId)} />}
             </CheckoutSummary>
 
@@ -714,23 +719,32 @@ function MethodLabel({ gateway, label, logo }: { gateway: string; label: string;
   );
 }
 
-function InfoRow({ label, value, mono }: { label: string; value: React.ReactNode; mono?: boolean }) {
+function InfoRow({ label, value, mono, prominent = false }: { label: string; value: React.ReactNode; mono?: boolean; prominent?: boolean }) {
   return (
-    <div className="flex justify-between items-center gap-2">
-      <span className="text-xs text-slate-400">{label}</span>
-      <span className={`min-w-0 text-right font-semibold text-bp-text ${mono ? "break-all font-mono text-xs" : "text-sm"}`}>{value}</span>
+    <div className={prominent ? "space-y-1.5 rounded-md border border-white/[0.07] bg-[#0e1b29]/70 px-3 py-2.5" : "flex items-center justify-between gap-2"}>
+      <span className={prominent ? "block text-[10px] font-bold uppercase tracking-[0.12em] text-sky-100/65" : "text-xs text-slate-400"}>{label}</span>
+      <span className={`min-w-0 font-semibold ${prominent ? "block break-words text-base leading-snug text-white" : "text-right text-bp-text"} ${mono ? "break-all font-mono text-xs" : prominent ? "" : "text-sm"}`}>{value}</span>
     </div>
   );
 }
 
-function CopyRow({ label, value, mono, copied, onCopy }: { label: string; value: string; mono?: boolean; copied: boolean; onCopy: () => void }) {
+function CopyRow({ label, value, mono, prominent = false, copied, onCopy }: { label: string; value: string; mono?: boolean; prominent?: boolean; copied: boolean; onCopy: () => void }) {
   return (
-    <div className="flex justify-between items-center gap-2">
-      <span className="shrink-0 text-xs text-slate-400">{label}</span>
+    <div className={prominent ? "space-y-1.5" : "flex items-center justify-between gap-2"}>
+      <span className={prominent ? "block text-[10px] font-bold uppercase tracking-[0.12em] text-sky-100/65" : "shrink-0 text-xs text-slate-400"}>{label}</span>
       <button type="button" onClick={onCopy} aria-label={copied ? `${label} copied` : `Copy ${label.toLowerCase()}`}
-        className="flex min-w-0 items-center gap-1.5 text-right text-bp-text transition-colors hover:text-sky-300">
-        <span className={`min-w-0 font-semibold ${mono ? "break-all font-mono text-xs" : "text-sm"}`}>{value}</span>
-        {copied ? <Check className="h-3.5 w-3.5 shrink-0 text-bp-win" /> : <Copy className="h-3.5 w-3.5 shrink-0 opacity-60" />}
+        className={prominent
+          ? "flex w-full min-w-0 items-center justify-start gap-4 rounded-lg border border-sky-300/25 bg-[#0e1b29] px-3 py-2.5 text-left text-white transition-colors hover:border-sky-300/50 hover:bg-[#102134]"
+          : "flex min-w-0 items-center gap-1.5 text-right text-bp-text transition-colors hover:text-sky-300"}>
+        <span className={`min-w-0 font-semibold ${prominent ? "break-all font-mono text-base tracking-wide" : mono ? "break-all font-mono text-xs" : "text-sm"}`}>{value}</span>
+        {prominent ? (
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-sky-300/10 px-2 py-1 text-[11px] font-semibold text-sky-200">
+            {copied ? "Copied" : "Copy"}
+            {copied ? <Check className="h-3.5 w-3.5 text-bp-win" /> : <Copy className="h-3.5 w-3.5" />}
+          </span>
+        ) : copied
+          ? <Check className="h-3.5 w-3.5 shrink-0 text-bp-win" />
+          : <Copy className="h-3.5 w-3.5 shrink-0 opacity-60" />}
       </button>
     </div>
   );

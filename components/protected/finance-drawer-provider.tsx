@@ -8,9 +8,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Wallet, ArrowDownToLine, ArrowUpFromLine, ShieldCheck, Lock } from "lucide-react";
+import { Wallet, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import { playClick } from "@/lib/sound";
-import { WITHDRAW_MIN_TOTAL_DEPOSIT, fmtPkr, fmtWalletCredit } from "@/lib/finance-limits";
+import { fmtWalletCredit } from "@/lib/finance-limits";
 import { BottomSheet } from "@/components/ui/bottom-sheet";
 import { DepositSheet } from "@/components/deposit-sheet";
 import { DepositBonusBadge } from "@/components/deposit-bonus-badge";
@@ -137,12 +137,7 @@ export function ProtectedFinanceProvider({
     void loadSummary();
   };
 
-  // Withdrawals unlock only after lifetime deposits reach the threshold.
-  // While the summary is still loading we treat the player as eligible so the
-  // tile doesn't flash a "locked" state that then disappears.
   const totalDeposited = summary?.totalDeposited ?? 0;
-  const canWithdraw = !summary || totalDeposited >= WITHDRAW_MIN_TOTAL_DEPOSIT;
-  const remainingToUnlock = Math.max(0, WITHDRAW_MIN_TOTAL_DEPOSIT - totalDeposited);
 
   return (
     <FinanceDrawerContext.Provider value={{ openFinance, balance: summary?.balance ?? null, totalDeposited: summary?.totalDeposited ?? null, refresh: loadSummary, isRefreshing: loadingSummary, isLoggedIn }}>
@@ -157,27 +152,34 @@ export function ProtectedFinanceProvider({
       >
         <div className="space-y-3 px-4 pb-5">
           {/* Balance hero */}
-          <div className="relative overflow-hidden rounded-[28px] border border-blue-500/30 p-6"
-            style={{ background: "radial-gradient(circle at top right, rgba(34,117,236,0.4), transparent 60%), linear-gradient(160deg,#192d48,#111c2b)" }}>
-            <div className="pointer-events-none absolute -bottom-10 -left-6 h-28 w-28 rounded-full bg-blue-500/20 blur-2xl" />
-            <div className="relative flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-500 text-white shadow-[0_0_20px_rgba(34,117,236,0.6)]">
-                <Wallet className="h-4 w-4" />
-              </span>
-              <p className="font-bp-mono text-[10px] font-bold uppercase tracking-[0.28em] text-white/60">
-                Balance
-              </p>
+          <div className="mt-3 relative overflow-hidden rounded-[24px] border border-blue-400/25 p-5 sm:p-6"
+            style={{ background: "radial-gradient(circle at 100% 0%, rgba(52,132,255,0.32), transparent 52%), linear-gradient(145deg,#1b304c,#111c2b 78%)" }}>
+            <div className="pointer-events-none absolute -bottom-12 -left-4 h-32 w-32 rounded-full bg-blue-500/20 blur-3xl" />
+            <div className="relative flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-blue-200 ring-1 ring-inset ring-blue-300/20">
+                  <Wallet className="h-4 w-4" />
+                </span>
+                <p className="text-xs font-semibold tracking-wide text-white/70">
+                  Available balance
+                </p>
+              </div>
             </div>
             {summary ? (
-              <p className="relative mt-4 font-bp-mono text-[40px] font-black leading-none tracking-tight text-bp-text">
+              <p className="relative mt-5 break-words font-bp-mono text-[clamp(2rem,9vw,2.75rem)] font-black leading-none tracking-tight tabular-nums text-bp-text">
                 {fmtWalletCredit(summary.balance)}
               </p>
             ) : (
-              <div className="relative mt-4 h-10 w-44 animate-pulse rounded-full bg-white/10" />
+              <div className="relative mt-5 h-11 w-48 animate-pulse rounded-lg bg-white/10" />
             )}
-            <p className="relative mt-3 text-xs text-white/40">
-              Deposit or withdraw without leaving your page.
-            </p>
+            {summary?.isLocked && (
+              <p className="relative mt-3 text-[11px] font-medium text-blue-200/75">
+                A withdrawal is already pending review.
+              </p>
+            )}
+            {summaryError && (
+              <p role="alert" className="relative mt-3 text-[11px] text-bp-lose">{summaryError}</p>
+            )}
           </div>
 
           {/* Action pills */}
@@ -199,70 +201,18 @@ export function ProtectedFinanceProvider({
             <button
               type="button"
               onClick={() => { playClick(); setActiveView("withdraw"); }}
-              disabled={loadingSummary || !canWithdraw}
-              title={
-                canWithdraw
-                  ? undefined
-                  : `Deposit ${fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)} in total to unlock withdrawals`
-              }
-              className="flex h-[68px] items-center gap-3 rounded-full border border-white/[0.1] bg-white/[0.04] py-2 pl-2 pr-4 text-left transition-all hover:bg-white/[0.08] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100"
+              className="flex h-[68px] items-center gap-3 rounded-full border border-blue-400/25 bg-blue-500/[0.08] py-2 pl-2 pr-4 text-left transition-all hover:border-blue-300/40 hover:bg-blue-500/[0.14] active:scale-[0.97]"
             >
-              <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-white/70">
-                {canWithdraw ? <ArrowUpFromLine className="h-5 w-5" /> : <Lock className="h-5 w-5" />}
+              <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-blue-400/15 text-blue-200">
+                <ArrowUpFromLine className="h-5 w-5" />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-black text-bp-text">Withdraw</span>
-                <span className="block truncate text-[11px] text-white/40">
-                  {canWithdraw ? "JazzCash, Easypaisa, crypto" : `Locked · ${fmtPkr(remainingToUnlock)} to go`}
+                <span className="block truncate text-[11px] text-white/55">
+                  JazzCash, Easypaisa, crypto
                 </span>
               </span>
             </button>
-          </div>
-
-          {/* Withdrawal eligibility progress — only while still locked */}
-          {summary && !canWithdraw && (
-            <div className="rounded-[28px] border border-blue-500/20 p-5"
-              style={{ background: "rgba(34,117,236,0.06)" }}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-bold text-blue-500">Withdrawals locked</p>
-                <p className="font-mono text-[11px] font-bold text-blue-500/80">
-                  {fmtPkr(totalDeposited)} / {fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)}
-                </p>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-                <div
-                  className="h-full rounded-full bg-blue-500 transition-all"
-                  style={{ width: `${Math.min(100, (totalDeposited / WITHDRAW_MIN_TOTAL_DEPOSIT) * 100)}%` }}
-                />
-              </div>
-              <p className="mt-2 text-[11px] text-white/40">
-                You need {fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)} in total deposits to withdraw.
-                Deposit {fmtPkr(remainingToUnlock)} more to unlock.
-              </p>
-            </div>
-          )}
-
-          {/* Status/info row */}
-          <div className="rounded-[28px] border border-white/[0.06] p-5" style={{ background: "rgba(255,255,255,0.02)" }}>
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-bp-win/20 bg-bp-win/10">
-                <ShieldCheck className="h-4 w-4 text-bp-win" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-bp-text">Secure wallet flow</p>
-                <p className="mt-1 text-[11px] text-white/35">
-                  Payment actions stay on screen — no page reloads.
-                </p>
-                {summary?.isLocked && (
-                  <p className="mt-1.5 text-[11px] font-semibold text-blue-500">
-                    A withdrawal is already pending review.
-                  </p>
-                )}
-                {summaryError && (
-                  <p className="mt-1.5 text-[11px] text-bp-lose">{summaryError}</p>
-                )}
-              </div>
-            </div>
           </div>
         </div>
       </BottomSheet>
@@ -274,16 +224,29 @@ export function ProtectedFinanceProvider({
       />
 
       <BottomSheet
-        open={activeView === "withdraw" && loadingSummary && !summary}
+        open={activeView === "withdraw" && (loadingSummary || !summary)}
         onClose={closeFinance}
         title="Withdraw"
       >
         <div className="space-y-4 px-4 pb-5">
-          <div className="rounded-[28px] border border-white/[0.08] bg-white/[0.03] p-6">
-            <div className="h-5 w-28 animate-pulse rounded-full bg-white/10" />
-            <div className="mt-4 h-9 w-40 animate-pulse rounded-full bg-white/10" />
-            <div className="mt-3 h-4 w-52 animate-pulse rounded-full bg-white/10" />
-          </div>
+          {summaryError && !loadingSummary ? (
+            <div className="rounded-2xl border border-red-400/20 bg-red-400/[0.06] p-5">
+              <p role="alert" className="text-sm text-bp-lose">{summaryError}</p>
+              <button
+                type="button"
+                onClick={() => { void loadSummary(); }}
+                className="mt-4 rounded-lg bg-blue-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-400"
+              >
+                Try again
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6">
+              <div className="h-5 w-28 animate-pulse rounded-full bg-white/10" />
+              <div className="mt-4 h-9 w-40 animate-pulse rounded-full bg-white/10" />
+              <div className="mt-3 h-4 w-52 animate-pulse rounded-full bg-white/10" />
+            </div>
+          )}
         </div>
       </BottomSheet>
 

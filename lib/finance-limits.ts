@@ -33,7 +33,7 @@ export const MAX_WITHDRAWAL = 20000;
 
 /**
  * Lifetime deposits (wallets.total_deposited) a player must reach before
- * withdrawals unlock. Below this the withdraw action stays disabled.
+ * submitting a withdrawal request.
  */
 export const WITHDRAW_MIN_TOTAL_DEPOSIT = 5000;
 
