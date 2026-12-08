@@ -7,8 +7,9 @@ import { WalletBalanceLine } from "@/components/protected/wallet-balance-line";
 import { PaymentMethodLogo } from "@/components/payment-method-logo";
 import { useToast } from "@/components/ui/toast-provider";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Check, Lock, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Check, Lock, ShieldCheck, X } from "lucide-react";
 import { playClick } from "@/lib/sound";
+import { DepositBonusBadge } from "@/components/deposit-bonus-badge";
 import {
   trackWithdrawal,
   withdrawalSubmittedToast,
@@ -64,6 +65,9 @@ export function WithdrawSheet({ open, onClose, balance, totalDeposited = 0, onDe
   const [error, setError]             = useState<string | null>(null);
   const [step, setStep]               = useState<Step>("form");
   const [submitStage, setSubmitStage] = useState(0);
+  const [firstDepositReminderDismissed, setFirstDepositReminderDismissed] = useState(false);
+  const reminderRef = useRef<HTMLDialogElement>(null);
+  const reminderDepositRef = useRef<HTMLButtonElement>(null);
   // Bumped on every reset, so a request still in flight when the sheet is
   // closed can tell it no longer owns the screen.
   const attemptRef = useRef(0);
@@ -81,6 +85,24 @@ export function WithdrawSheet({ open, onClose, balance, totalDeposited = 0, onDe
 
   const eligible = totalDeposited >= WITHDRAW_MIN_TOTAL_DEPOSIT;
   const remainingToUnlock = Math.max(0, WITHDRAW_MIN_TOTAL_DEPOSIT - totalDeposited);
+  const showFirstDepositReminder = open && totalDeposited === 0 && !firstDepositReminderDismissed;
+
+  useEffect(() => {
+    const dialog = reminderRef.current;
+    if (showFirstDepositReminder && dialog && !dialog.open) {
+      dialog.showModal();
+      reminderDepositRef.current?.focus();
+    } else if (!showFirstDepositReminder && dialog?.open) {
+      dialog.close();
+    }
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, [showFirstDepositReminder]);
+
+  useEffect(() => {
+    if (!open) setFirstDepositReminderDismissed(false);
+  }, [open]);
 
   // Load available withdrawal methods whenever the sheet opens.
   useEffect(() => {
@@ -198,6 +220,7 @@ export function WithdrawSheet({ open, onClose, balance, totalDeposited = 0, onDe
   ];
 
   return (
+    <>
     <BottomSheet open={open} onClose={handleClose} title="Withdraw" cashierActions={<CashierActions history="withdrawals" onNavigate={handleClose} />}>
       <div className="space-y-4 px-4 pb-5 pt-2">
 
@@ -208,21 +231,35 @@ export function WithdrawSheet({ open, onClose, balance, totalDeposited = 0, onDe
 
         {step === "form" && !eligible && (
           <section className="space-y-4 rounded-lg border border-[#33465e] bg-[#162231] p-4">
-            <div className="flex items-start gap-3">
-              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-amber-400/10 text-amber-300"><Lock size={18} /></span>
-              <div>
-                <h3 className="font-semibold text-white">Withdrawal locked</h3>
-                <p className="mt-1 text-sm text-slate-300">Deposit {fmtPkr(remainingToUnlock)} more to unlock withdrawals.</p>
-                <p dir="rtl" lang="ur" className="mt-1 text-left text-xs text-slate-400">رقم نکلوانے کے لیے پہلے مطلوبہ رقم جمع کریں</p>
+            {totalDeposited === 0 ? (
+              <div className="flex items-start gap-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-400/10 text-blue-300"><ArrowDownToLine size={18} /></span>
+                <div>
+                  <h3 className="font-semibold text-white">Make a deposit to continue</h3>
+                  <p className="mt-1 text-sm text-slate-300">Please make your first deposit to get started with withdrawals.</p>
+                </div>
               </div>
-            </div>
-            <div className="space-y-2">
-              <p className="flex justify-between gap-2 text-xs text-slate-300"><span>Deposited so far</span><span>{fmtPkr(totalDeposited)} / {fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)}</span></p>
-              <div role="progressbar" aria-label="Withdrawal eligibility" aria-valuemin={0} aria-valuemax={WITHDRAW_MIN_TOTAL_DEPOSIT} aria-valuenow={totalDeposited} className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full bg-blue-400" style={{ width: (100 * totalDeposited / WITHDRAW_MIN_TOTAL_DEPOSIT) + "%" }} />
-              </div>
-            </div>
-            {onDeposit && <button type="button" onClick={() => { playClick(); onDeposit(); }} className={primaryModalButtonCls}>Deposit now</button>}
+            ) : (
+              <>
+                <div className="flex items-start gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-amber-400/10 text-amber-300"><Lock size={18} /></span>
+                  <div>
+                    <h3 className="font-semibold text-white">Withdrawal locked</h3>
+                    <p className="mt-1 text-sm text-slate-300">Deposit {fmtPkr(remainingToUnlock)} more to unlock withdrawals.</p>
+                    <p dir="rtl" lang="ur" className="mt-1 text-left text-xs text-slate-400">رقم نکلوانے کے لیے پہلے مطلوبہ رقم جمع کریں</p>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <p className="flex justify-between gap-2 text-xs text-slate-300"><span>Deposited so far</span><span>{fmtPkr(totalDeposited)} / {fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)}</span></p>
+                  <div role="progressbar" aria-label="Withdrawal eligibility" aria-valuemin={0} aria-valuemax={WITHDRAW_MIN_TOTAL_DEPOSIT} aria-valuenow={totalDeposited} className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full bg-blue-400" style={{ width: (100 * totalDeposited / WITHDRAW_MIN_TOTAL_DEPOSIT) + "%" }} />
+                  </div>
+                </div>
+              </>
+            )}
+            {onDeposit && (
+              <button type="button" onClick={() => { playClick(); onDeposit(); }} className={primaryModalButtonCls}>Deposit now</button>
+            )}
           </section>
         )}
 
@@ -431,6 +468,58 @@ export function WithdrawSheet({ open, onClose, balance, totalDeposited = 0, onDe
 
       </div>
     </BottomSheet>
+    <dialog
+      ref={reminderRef}
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="withdraw-first-deposit-title"
+      aria-describedby="withdraw-first-deposit-description"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto border-0 bg-transparent p-4 text-white backdrop:bg-[#04070d80] backdrop:backdrop-blur-[5px]"
+      onCancel={(event) => {
+        event.preventDefault();
+        setFirstDepositReminderDismissed(true);
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) setFirstDepositReminderDismissed(true);
+      }}
+    >
+      <div className="grid min-h-full content-center justify-items-center">
+        <div className="grid w-full max-w-[330px] justify-items-center gap-3 text-center">
+          <div className="w-full rounded-xl border border-[#314256] bg-[#151d2a] p-4 shadow-[0_18px_48px_rgba(0,0,0,.5)]">
+            <h2 id="withdraw-first-deposit-title" className="text-lg font-semibold text-white">Reminder</h2>
+            <p id="withdraw-first-deposit-description" className="mt-4 text-sm text-slate-200">
+              Make your first deposit to get started with withdrawals.
+            </p>
+            {/* <p className="mt-2 text-xs text-slate-400">
+              Withdrawals unlock after {fmtPkr(WITHDRAW_MIN_TOTAL_DEPOSIT)} in total deposits.
+            </p> */}
+            {onDeposit && (
+              <button
+                type="button"
+                ref={reminderDepositRef}
+                className="x111-primary relative mt-5 min-h-11 w-full rounded-lg text-sm font-semibold"
+                onClick={() => {
+                  setFirstDepositReminderDismissed(true);
+                  onDeposit();
+                }}
+              >
+                Deposit
+                <DepositBonusBadge className="absolute -right-1 -top-2" />
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-full border-2 border-white text-white transition-colors hover:bg-white/15"
+            aria-label="Dismiss withdrawal reminder"
+            onClick={() => setFirstDepositReminderDismissed(true)}
+          >
+            <X size={21} strokeWidth={2.3} aria-hidden />
+          </button>
+        </div>
+      </div>
+    </dialog>
+    </>
   );
 }
 

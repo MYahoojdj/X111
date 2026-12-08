@@ -173,14 +173,17 @@ function Wheel({ segments, faceRef, pointerRef, spinning }: {
   );
 }
 
-export function DailySpinWheel({ isLoggedIn, playerId }: { isLoggedIn: boolean; playerId?: string }) {
+export function DailySpinWheel({ isLoggedIn, playerId, gameOpen }: { isLoggedIn: boolean; playerId?: string; gameOpen: boolean }) {
   const aviatorOpen = useAviatorOpen();
+  const gameIsOpen = gameOpen || aviatorOpen;
+  const gameOpenRef = useRef(gameIsOpen);
+  gameOpenRef.current = gameIsOpen;
   const queryClient = useQueryClient();
   const finance = useFinanceDrawer();
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["daily-spin-status", playerId],
     queryFn: () => getDailySpinStatus(playerId!),
-    enabled: isLoggedIn && Boolean(playerId) && !aviatorOpen,
+    enabled: isLoggedIn && Boolean(playerId) && !gameIsOpen,
     staleTime: DAILY_SPIN_STATUS_CACHE_MS,
     gcTime: DAILY_SPIN_STATUS_CACHE_MS,
     refetchOnMount: false,
@@ -207,33 +210,41 @@ export function DailySpinWheel({ isLoggedIn, playerId }: { isLoggedIn: boolean; 
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    const show = () => setOpen(true);
+    if (gameIsOpen) {
+      setOpen(false);
+      return;
+    }
+    const show = () => { if (!gameOpenRef.current) setOpen(true); };
     window.addEventListener("nex11:open-daily-spin", show);
     return () => window.removeEventListener("nex11:open-daily-spin", show);
-  }, []);
+  }, [gameIsOpen]);
   // Re-check availability once the midnight PKT reset passes.
   useEffect(() => {
-    if (!aviatorOpen && playerId && data && !data.available && !spinning && now >= new Date(data.nextResetAt).getTime()) {
+    if (!gameIsOpen && playerId && data && !data.available && !spinning && now >= new Date(data.nextResetAt).getTime()) {
       clearDailySpinStatus(playerId);
       void refetch();
     }
-  }, [data, now, spinning, refetch, aviatorOpen, playerId]);
+  }, [data, now, spinning, refetch, gameIsOpen, playerId]);
   useEffect(() => {
-    if (!data?.available || aviatorOpen) return;
+    if (!data?.available || gameIsOpen) return;
     const key = `daily-spin-auto:${data.nextResetAt.slice(0, 10)}`;
-    try { if (sessionStorage.getItem(key)) return; } catch { return; }
+    try { if (localStorage.getItem(key)) return; } catch { return; }
     let tries = 0;
     const timer = window.setInterval(() => {
+      if (gameOpenRef.current) {
+        window.clearInterval(timer);
+        return;
+      }
       tries += 1;
       const pwaOpen = Boolean(document.querySelector('[aria-labelledby="install-nex11-title"]'));
       if (!pwaOpen || tries > 30) {
         window.clearInterval(timer);
-        try { sessionStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
+        try { localStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
         if (!pwaOpen) setOpen(true);
       }
     }, 500);
     return () => window.clearInterval(timer);
-  }, [data?.available, data?.nextResetAt, aviatorOpen]);
+  }, [data?.available, data?.nextResetAt, gameIsOpen]);
   useEffect(() => () => { if (frameRef.current) cancelAnimationFrame(frameRef.current); }, []);
   useEffect(() => {
     if (!open) return;
@@ -358,7 +369,7 @@ export function DailySpinWheel({ isLoggedIn, playerId }: { isLoggedIn: boolean; 
 
   const modal = (
     <AnimatePresence>
-      {open && (
+      {open && !gameIsOpen && (
         <motion.div
           className="x111-dialog-backdrop fixed inset-0 z-[200] flex items-center justify-center p-3"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}

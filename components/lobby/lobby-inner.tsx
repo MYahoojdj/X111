@@ -159,6 +159,7 @@ export function LobbyInner({
         <LobbyGrid
           isLoggedIn={isLoggedIn}
           playerId={playerId}
+          gameOpen={Boolean(activeGame)}
           games={games}
           banner={promos.banner}
           toast={promos.toast}

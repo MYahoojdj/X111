@@ -177,6 +177,7 @@ function LobbyGameSection({
 export function LobbyGrid({
   isLoggedIn,
   playerId,
+  gameOpen,
   games,
   banner,
   toast,
@@ -186,6 +187,7 @@ export function LobbyGrid({
 }: {
   isLoggedIn: boolean;
   playerId?: string;
+  gameOpen: boolean;
   games: RegistryGame[];
   banner: BannerPromos;
   toast: ToastPromos;
@@ -339,7 +341,7 @@ export function LobbyGrid({
           </section>
         )}
 
-        <DailySpinWheel isLoggedIn={isLoggedIn} playerId={playerId} />
+        <DailySpinWheel isLoggedIn={isLoggedIn} playerId={playerId} gameOpen={gameOpen} />
 
         <div className="grid grid-cols-2 gap-2">
           <FinanceDrawerTrigger action="deposit" className="x111-primary flex min-h-10 items-center justify-center gap-2 px-2 text-sm font-semibold">
