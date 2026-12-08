@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BookOpen, CircleHelp, History, Maximize2, Menu, Plus, Volume2 } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, CircleHelp, History, Maximize2, Menu, MoreHorizontal, Plus, Volume2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { GameModal } from "./game-modal";
@@ -144,6 +144,9 @@ export default function GamesNativeWrapper({
     headerTheme = "default",
     headerCenter,
     compact = false,
+    compactHeader = false,
+    backDisabled = false,
+    lockControlsWhilePlaying = true,
 }: {
     children: React.ReactNode;
     balance: number;
@@ -157,6 +160,9 @@ export default function GamesNativeWrapper({
     headerTheme?: GameHeaderTheme;
     headerCenter?: React.ReactNode;
     compact?: boolean;
+    compactHeader?: boolean;
+    backDisabled?: boolean;
+    lockControlsWhilePlaying?: boolean;
 }) {
     const router = useRouter();
     const lobbyExit = useGameExit();
@@ -306,7 +312,7 @@ export default function GamesNativeWrapper({
 
     const rules = GAME_RULES[gameType];
 
-    const isLocked = isPlaying || autoPlay;
+    const isLocked = (lockControlsWhilePlaying && isPlaying) || autoPlay;
 
     useEffect(() => {
         if (isLocked) setMoreOpen(false);
@@ -327,10 +333,10 @@ export default function GamesNativeWrapper({
     }, [isPlaying, autoPlay, warnPlaying, lobbyExit, router]);
 
     const handleDeposit = useCallback(() => {
-        if (isPlaying) { warnPlaying(); return; }
+        if (lockControlsWhilePlaying && isPlaying) { warnPlaying(); return; }
         if (autoPlay) return;
         setDepositOpen(true);
-    }, [isPlaying, autoPlay, warnPlaying]);
+    }, [isPlaying, autoPlay, lockControlsWhilePlaying, warnPlaying]);
 
     // ── Modals ───────────────────────────────────────────────────────────────────
     const fullscreenModal = (
@@ -500,7 +506,47 @@ export default function GamesNativeWrapper({
         setMoreOpen(false);
         setModal("rules");
     };
-    const header = compact ? (
+    const menuOffset = compactHeader ? 46 : 68;
+    const header = compactHeader ? (
+        <header
+            className="pointer-events-none absolute inset-x-0 top-[var(--native-controls-top)] z-[55] flex items-center justify-between gap-2 px-2.5 sm:px-4"
+        >
+            <button
+                type="button"
+                onClick={handleBack}
+                disabled={backDisabled}
+                title={backDisabled ? "Settling your round" : undefined}
+                className="pointer-events-auto inline-flex h-10 items-center gap-1 rounded-xl border border-white/10 bg-black/45 px-1.5 pr-2.5 text-sm font-semibold text-white backdrop-blur-sm enabled:hover:bg-black/65 disabled:opacity-45"
+            >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                Back
+            </button>
+            <div className="flex items-center gap-1.5">
+                <button
+                    type="button"
+                    onClick={handleDeposit}
+                    className="pointer-events-auto inline-flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-black/45 px-2.5 text-sm backdrop-blur-sm hover:bg-black/65"
+                >
+                    <span className="sr-only">Deposit. Balance </span>
+                    <span className="whitespace-nowrap font-bp-mono font-bold tabular-nums text-white">
+                        <span className="mr-1.5 text-[10px] text-white/60">PKR{" "}</span>
+                        {balance.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                    <Plus className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
+                </button>
+                <button
+                    type="button"
+                    aria-label="More"
+                    aria-expanded={moreOpen}
+                    disabled={isLocked}
+                    onClick={() => setMoreOpen((open) => !open)}
+                    className="pointer-events-auto grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-black/45 text-white/85 backdrop-blur-sm hover:bg-black/65 aria-expanded:bg-black/65 disabled:opacity-40"
+                >
+                    <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
+                </button>
+            </div>
+        </header>
+    ) : compact ? (
         <header className="relative z-[70] flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-[#2c374b] bg-[#151e2c] px-2 py-1.5">
             <div className="flex min-w-0 items-center gap-1">
                 <button type="button" aria-label="Back to lobby" disabled={isLocked} onClick={handleBack} className={compactButton}>
@@ -542,7 +588,7 @@ export default function GamesNativeWrapper({
     // ── Playing toast ────────────────────────────────────────────────────────────
     const playingToast = showPlayingWarn && (
         <div className="pointer-events-none absolute left-0 right-0 z-[60] flex justify-center"
-            style={{ top: "calc(max(0.75rem, env(safe-area-inset-top)) + 72px)" }}>
+            style={{ top: `calc(max(0.75rem, env(safe-area-inset-top)) + ${menuOffset + 4}px)` }}>
             <div className="rounded-2xl border border-bp-accent/30 bg-black/85 px-5 py-2.5 text-[13px] font-bold text-bp-accent shadow-[0_4px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm">
                 Round in progress — wait for result
             </div>
@@ -552,7 +598,7 @@ export default function GamesNativeWrapper({
     // ── Offline toast ─────────────────────────────────────────────────────────────
     const offlineToast = isOffline && (
         <div className="pointer-events-none absolute inset-x-0 z-[65] flex justify-center px-4"
-            style={{ top: "calc(max(0.75rem, env(safe-area-inset-top)) + 76px)" }}>
+            style={{ top: `calc(max(0.75rem, env(safe-area-inset-top)) + ${menuOffset + 8}px)` }}>
             <div className="flex items-center gap-2 rounded-2xl border border-red-500/40 bg-black/90 px-5 py-2.5 text-[13px] font-bold text-red-400 shadow-[0_4px_20px_rgba(0,0,0,0.7)] backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-red-400" />
                 No connection — autoplay stopped
@@ -565,7 +611,7 @@ export default function GamesNativeWrapper({
         <>
             <div className="absolute inset-0 z-[40]" onClick={() => setMoreOpen(false)} />
             <div className="gh-more-dropdown absolute right-6 z-[50] min-w-[148px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f19] shadow-[0_8px_32px_rgba(0,0,0,0.65)]"
-                style={{ top: compact ? 45 : "calc(max(0.75rem, env(safe-area-inset-top)) + 68px)" }}>
+                style={{ top: compactHeader ? `calc(max(0.75rem, env(safe-area-inset-top)) + ${menuOffset}px)` : compact ? 45 : "calc(max(0.75rem, env(safe-area-inset-top)) + 68px)" }}>
                 <button onClick={openRecords} className="flex w-full items-center gap-3 px-4 py-3 text-[13px] font-semibold text-white/75 transition-colors hover:bg-white/[0.05] hover:text-white">
                     <History className="h-4 w-4 text-bp-accent" />Records
                 </button>
@@ -584,7 +630,9 @@ export default function GamesNativeWrapper({
     // ── Unified responsive layout (no fixed-width scaling) ───────────────────────
     return (
         <main
-            className={`relative flex h-[100dvh] flex-col overflow-hidden font-bp-ui text-white select-none ${compact ? "mx-auto w-full max-w-[360px] bg-[#0b111b] shadow-[0_0_42px_#030711a6]" : "bg-[radial-gradient(ellipse_80%_50%_at_50%_40%,rgba(43,140,255,0.16)_0%,transparent_70%),linear-gradient(180deg,#0a1530_0%,#050b1a_100%)]"}`}
+            className={`relative flex h-[100dvh] flex-col overflow-hidden font-bp-ui text-white select-none ${compact ? "mx-auto w-full max-w-[360px] bg-[#0b111b] shadow-[0_0_42px_#030711a6]" : "bg-[radial-gradient(ellipse_80%_50%_at_50%_40%,rgba(43,140,255,0.16)_0%,transparent_70%),linear-gradient(180deg,#0a1530_0%,#050b1a_100%)]"} ${compactHeader
+                ? "[--native-controls-top:max(0.375rem,env(safe-area-inset-top))] [--native-controls-bottom:calc(var(--native-controls-top)_+_2.5rem)]"
+                : ""}`}
             style={{ touchAction: "pan-x pan-y", WebkitTapHighlightColor: "transparent", overscrollBehavior: "none" }}
             onContextMenu={(e) => e.preventDefault()}
         >

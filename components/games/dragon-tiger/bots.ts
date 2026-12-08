@@ -3,7 +3,7 @@
 // the server or the player's odds. They exist so the table feels alive — chips
 // raining onto zones, side rosters with drifting balances, a live players list.
 
-import { DT_ZONES, type DtZone, type DtBets, emptyDtBets } from "@/lib/games/dragon-tiger";
+import { DT_ZONES, type DtZone, type DtBets, emptyDtBets, mulberry32 } from "@/lib/games/dragon-tiger";
 
 export interface DtBot {
   id: number;
@@ -17,17 +17,6 @@ export interface DtBotEvent {
   botIdx: number;
   zone: DtZone;
   amount: number;
-}
-
-export function mulberry32(seed: number) {
-  let t = seed >>> 0;
-  return function rng() {
-    t |= 0;
-    t = (t + 0x6d2b79f5) | 0;
-    let r = Math.imul(t ^ (t >>> 15), 1 | t);
-    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 // The reference tables mix a few real-looking names into a sea of Guest######.

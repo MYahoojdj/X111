@@ -10,9 +10,7 @@
 
 export const DT_BETTING_SECONDS = 15;
 export const DT_FREE_SECONDS = 8;
-// Bets lock this long before the flip; the round request is prefetched in this
-// window (SkyRise pattern) so cards flip the instant the countdown empties.
-// 1.5s (up from 1.0) absorbs slow first-byte times so the "Dealing…" hold stays rare.
+// Bets lock this long before the cards flip.
 export const DT_BETS_LOCK_SECONDS = 1.5;
 
 export const DT_HOUSE_EDGE = 0.05;
@@ -25,6 +23,7 @@ export type DtZone = (typeof DT_ZONES)[number];
 export type DtBets = Record<DtZone, number>;
 // rank 0..12 = A(low)..K(high) — matches the shared PlayingCard indexing.
 export type DtCard = { rank: number; suit: number };
+export type DtOutcome = { winner: DtZone; dragonCard: DtCard; tigerCard: DtCard };
 
 // Total-return multiples: 1:1 pays back 2× the stake, 8:1 pays back 9×.
 export const DT_PAYOUT: Record<DtZone, number> = { dragon: 2, tie: 9, tiger: 2 };
@@ -142,8 +141,18 @@ export function dealDtCards(winner: DtZone, rng: () => number): { dragonCard: Dt
     : { dragonCard: loCard, tigerCard: hiCard };
 }
 
-// Spectator rounds (no player stake): raw natural odds, no server involved.
-export function sampleNaturalDtOutcome(rng: () => number): { winner: DtZone; dragonCard: DtCard; tigerCard: DtCard } {
+// Deal at natural odds. The shared clock uses the same deal for every player.
+export function sampleNaturalDtOutcome(rng: () => number): DtOutcome {
   const winner = pickDtZoneWeighted([...DT_ZONES], rng);
   return { winner, ...dealDtCards(winner, rng) };
+}
+
+export function mulberry32(seed: number) {
+  let t = seed >>> 0;
+  return function rng() {
+    t = (t + 0x6d2b79f5) | 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
 }

@@ -1,10 +1,7 @@
 "use client";
 
-// Dragon vs Tiger — live-table clone (see lib/docs/new-games/game-6-dragon-tiger.md).
-// Continuous per-client rounds (SkyRise architecture): the table runs forever on a
-// wall-clock rAF loop; the server is hit ONCE per round, only when the player has
-// chips down — a single request that debits, resolves and credits atomically. The
-// client only animates the settled result. Bots are pure cosmetics (bots.ts).
+// The table and results desk use the same clock sequence. Only played rounds
+// submit a settlement, after the round's reveal window ends.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GamesNativeWrapper from "../games-native-wrapper";
@@ -12,12 +9,16 @@ import { GameModal } from "../game-modal";
 import { DepositSheet } from "@/components/deposit-sheet";
 import { SUITS, RANK_LABEL } from "../_shared/playing-card";
 import {
-  DT_BETTING_SECONDS, DT_FREE_SECONDS, DT_BETS_LOCK_SECONDS,
+  DT_BETTING_SECONDS,
   DT_CHIP_VALUES, DT_MAX_TOTAL, DT_ZONES,
-  emptyDtBets, dtTotal, dtReturn, sampleNaturalDtOutcome,
-  type DtZone, type DtBets, type DtCard,
+  emptyDtBets, dtTotal, dtReturn,
+  type DtZone, type DtBets, type DtCard, type DtOutcome,
 } from "@/lib/games/dragon-tiger";
-import { makeRoster, makeBotEvents, sumEventsByBot, mulberry32, type DtBot, type DtBotEvent } from "./bots";
+import {
+  dtLatestResultNumber, dtRoundNumberAt, dtRoundOutcome, dtRoundTimes, DT_RESULT_DELAY_MS,
+} from "@/lib/games/dragon-tiger-sequence";
+import { useDragonTigerClock } from "@/lib/hooks/use-dragon-tiger-clock";
+import { makeRoster, makeBotEvents, sumEventsByBot, type DtBot, type DtBotEvent } from "./bots";
 import { getSoundSettings, onSoundSettingsChange } from "@/lib/sound-settings";
 import { hapticTap, hapticWin, hapticLoss } from "@/lib/haptics";
 import { fireGameResultFx } from "@/components/games/game-result-fx";
@@ -38,28 +39,11 @@ const spriteChip = (v: number) => {
   return DT_CHIP_VALUES[0];
 };
 
-// ─── Round clock (cosmetic round number, roughly synced across devices) ───────
-
-const ROUND_MS = (DT_BETTING_SECONDS + DT_FREE_SECONDS) * 1000;
-const ROUND_EPOCH_MS = Date.UTC(2025, 0, 1);
-const clockRound = () => Math.floor((Date.now() - ROUND_EPOCH_MS) / ROUND_MS);
-
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Phase = "betting" | "reveal";
-type RevealStep = "dim" | "flip-dragon" | "flip-tiger" | "clash" | "settle" | "idle";
-type MoneyState = "none" | "staked" | "settled";
-
+type RevealStep = "dim" | "flip-dragon" | "flip-tiger" | "clash" | "result" | "idle";
 interface Sprite { id: number; v: number; x: number; y: number }
-interface Outcome { winner: DtZone; dragonCard: DtCard; tigerCard: DtCard }
-interface ServerResult extends Outcome {
-  roundId: string;
-  totalStaked: number;
-  payout: number;
-  profit: number;
-  won: boolean;
-  newBalance: number;
-}
 
 // ─── Zone presentation ────────────────────────────────────────────────────────
 
@@ -88,30 +72,6 @@ const fmtPKR = (n: number) =>
   n.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // ─── Tiny components ──────────────────────────────────────────────────────────
-
-// Count-up display. Restarts from the CURRENTLY SHOWN value (not the previous
-// target) so back-to-back balance changes glide instead of snapping.
-function AnimatedNumber({ value }: { value: number }) {
-  const [display, setDisplay] = useState(value);
-  const displayRef = useRef(value);
-  useEffect(() => {
-    const from = displayRef.current;
-    if (from === value) return;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 700);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const v = from + (value - from) * eased;
-      displayRef.current = v;
-      setDisplay(v);
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [value]);
-  return <>{fmtPKR(display)}</>;
-}
 
 // Programmatic card face (shared deck data — no card-face images).
 function DtCardFace({ card }: { card: DtCard }) {
@@ -218,24 +178,23 @@ function RosterSlot({ bot, crowned, side }: { bot: DtBot; crowned: boolean; side
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { initialBalance?: number; userName?: string; avatarUrl?: string }) {
+  const { clockReady, serverNow } = useDragonTigerClock();
   // ── Core round state ──
   const [phase, setPhase] = useState<Phase>("betting");
   const [countdown, setCountdown] = useState(DT_BETTING_SECONDS);
-  const [roundSeed, setRoundSeed] = useState(clockRound);
-  const [waitingServer, setWaitingServer] = useState(false);
-  const [locked, setLocked] = useState(false); // visual "Stop Betting" state
+  const [roundSeed, setRoundSeed] = useState<number | null>(null);
+  const [locked, setLocked] = useState(true);
   const [revealStep, setRevealStep] = useState<RevealStep>("idle");
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [outcome, setOutcome] = useState<DtOutcome | null>(null);
 
   // ── Money ──
   const [balance, setBalance] = useState(initialBalance);
   const [bets, setBets] = useState<DtBets>(emptyDtBets);
   const [lastBets, setLastBets] = useState<DtBets | null>(null);
-  const [moneyInRound, setMoneyInRound] = useState<MoneyState>("none");
-  const [winFlash, setWinFlash] = useState<{ id: number; amount: number } | null>(null);
+  const [settlementPending, setSettlementPending] = useState(false);
 
   // ── Table / crowd ──
-  const [bots, setBots] = useState<DtBot[]>(() => makeRoster(clockRound()));
+  const [bots, setBots] = useState<DtBot[]>([]);
   const [botTotals, setBotTotals] = useState<DtBets>(emptyDtBets);
   const [sprites, setSprites] = useState<Record<DtZone, Sprite[]>>({ dragon: [], tie: [], tiger: [] });
   const [history, setHistory] = useState<DtZone[]>([]);
@@ -250,12 +209,11 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
   const [shakeZone, setShakeZone] = useState<DtZone | null>(null);
 
   // ── Refs (read inside rAF loops without re-subscribing) ──
-  const betsRef = useRef(bets); betsRef.current = bets;
-  const balanceRef = useRef(balance); balanceRef.current = balance;
-  const lockedRef = useRef(false);
-  const countdownOverRef = useRef(false);
-  const outcomeRef = useRef<Outcome | null>(null);
-  const serverResultRef = useRef<ServerResult | null>(null);
+  const betsRef = useRef(bets);
+  const balanceRef = useRef(balance);
+  const activeRoundRef = useRef<number | null>(null);
+  const queuedStakeRef = useRef(0);
+  const settlementQueueRef = useRef(Promise.resolve());
   const botEventsRef = useRef<DtBotEvent[]>([]);
   const botCursorRef = useRef(0);
   const spriteIdRef = useRef(0);
@@ -335,10 +293,8 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
     chipStopTimerRef.current = setTimeout(() => a.pause(), 1200);
   }, []);
 
-  // ── Warm-up: compile/cold-start the round route + preload reveal-critical art
-  //    so the first real round has neither a "Dealing…" hold nor a missing burst. ──
+  // Preload art before the timed reveal.
   useEffect(() => {
-    fetch("/api/games/dragon-tiger").catch(() => { });
     for (const f of ["vs-burst.webp", "card-back.webp"]) {
       const img = new window.Image();
       img.src = A(f);
@@ -365,125 +321,133 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
     });
   }, [makeSprite]);
 
-  // ── Wallet refresh (deposit close / error reconciliation). The server wallet
-  //    knows nothing about chips placed locally before the round locks, so any
-  //    still-staked amount is re-subtracted from the fetched truth. ──
+  const setWalletBalance = useCallback((amount: number) => {
+    balanceRef.current = amount;
+    setBalance(amount);
+  }, []);
+
   const refreshBalance = useCallback(async () => {
+    const queue = settlementQueueRef.current;
     try {
-      const res = await fetch("/api/wallet/summary", { cache: "no-store" });
-      if (res.ok) {
-        const data = await res.json();
-        setBalance(Number(data.balance) - dtTotal(betsRef.current));
+      await queue;
+      if (queue !== settlementQueueRef.current) return;
+      const response = await fetch("/api/wallet/summary", { cache: "no-store" });
+      if (response.ok) {
+        const data = await response.json();
+        if (queue === settlementQueueRef.current) setWalletBalance(Number(data.balance) - dtTotal(betsRef.current));
       }
-    } catch { /* silent */ }
-  }, []);
+    } catch { /* keep the displayed balance */ }
+  }, [setWalletBalance]);
 
-  // ── Round lock: send the player's book to the server (or arm a spectator round) ──
-  const beginReveal = useCallback(() => {
-    setOutcome(outcomeRef.current);
-    setWaitingServer(false);
-    setRevealStep("dim");
-    setPhase("reveal");
-  }, []);
+  const settleRound = useCallback((roundNumber: number, stakes: DtBets) => {
+    const stake = dtTotal(stakes);
+    queuedStakeRef.current += stake;
+    setSettlementPending(true);
+    setLastBets(stakes);
+    const body = JSON.stringify({ roundNumber, bets: stakes });
+    // Server balances arrive in round order. Later stakes stay reserved locally.
+    settlementQueueRef.current = settlementQueueRef.current.then(async () => {
+      let result: { newBalance?: number; error?: string } | undefined;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch("/api/games/dragon-tiger/settle", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            signal: AbortSignal.timeout(10_000),
+          });
+          if (response.status >= 500) throw new Error("Settlement unavailable");
+          result = await response.json();
+          break;
+        } catch {
+          if (attempt < 2) await new Promise((resolve) => window.setTimeout(resolve, 1000));
+        }
+      }
 
-  const armOutcome = useCallback((o: Outcome) => {
-    outcomeRef.current = o;
-    if (countdownOverRef.current) beginReveal();
-  }, [beginReveal]);
+      queuedStakeRef.current -= stake;
+      setSettlementPending(queuedStakeRef.current > 0);
 
-  const lockRound = useCallback((seed: number) => {
-    lockedRef.current = true;
-    setLocked(true);
-    const staked = { ...betsRef.current };
-    const total = dtTotal(staked);
-    if (total > 0) setLastBets(staked);
+      if (typeof result?.newBalance === "number") {
+        setWalletBalance(result.newBalance - queuedStakeRef.current - dtTotal(betsRef.current));
+      } else {
+        setWalletBalance(balanceRef.current + stake);
+        showToast(result?.error ?? "Settlement could not be confirmed");
+        void refreshBalance();
+      }
+    });
+  }, [refreshBalance, setWalletBalance, showToast]);
 
-    if (total <= 0) {
-      // Spectator round — no server call; natural odds keep the table alive.
-      armOutcome(sampleNaturalDtOutcome(mulberry32(seed ^ 0x9e3779b9)));
-      return;
+  useEffect(() => {
+    if (!clockReady) return;
+
+    let roundNumber = dtRoundNumberAt(serverNow());
+    const roster = makeRoster(roundNumber);
+    setBots(roster);
+
+    let times = dtRoundTimes(roundNumber);
+    let deal = dtRoundOutcome(roundNumber);
+    let previousSecond = 0;
+    let previousPhase: Phase | null = null;
+    let previousStep: RevealStep = "idle";
+    let previousLocked: boolean | null = null;
+    let latestResult = -1;
+    let resultShown = false;
+
+    function startRound(nextRound: number) {
+      roundNumber = nextRound;
+      activeRoundRef.current = roundNumber;
+      times = dtRoundTimes(roundNumber);
+      deal = dtRoundOutcome(roundNumber);
+      previousSecond = 0;
+      previousPhase = null;
+      previousStep = "idle";
+      previousLocked = null;
+      resultShown = false;
+      botEventsRef.current = makeBotEvents(roundNumber, roster.length);
+      botCursorRef.current = 0;
+      betsRef.current = emptyDtBets();
+      setBets(betsRef.current);
+      setBotTotals(emptyDtBets());
+      setSprites({ dragon: [], tie: [], tiger: [] });
+      setRoundSeed(roundNumber);
+      setRevealStep("idle");
     }
 
-    // Hard timeout so a hung request can never freeze the table on "Dealing…".
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-
-    fetch("/api/games/dragon-tiger", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ bets: staked }),
-      signal: ctrl.signal,
-    })
-      .then(async (r) => {
-        const data = await r.json();
-        if (!r.ok || data?.error) throw new Error(data?.error ?? "Bet failed");
-        return data as ServerResult;
-      })
-      .then((result) => {
-        serverResultRef.current = result;
-        armOutcome({ winner: result.winner, dragonCard: result.dragonCard, tigerCard: result.tigerCard });
-      })
-      .catch((err: unknown) => {
-        // Assume the server never debited: restore the local display and degrade to
-        // spectator. In case the request actually DID settle (timeout after commit),
-        // reconcile with the wallet truth shortly after.
-        setBalance((b) => b + total);
-        setBets(emptyDtBets());
-        setMoneyInRound("none");
-        serverResultRef.current = null;
-        const aborted = err instanceof DOMException && err.name === "AbortError";
-        showToast(aborted ? "Connection too slow — bet not placed" : err instanceof Error ? err.message : "Bet failed — round not placed");
-        window.setTimeout(() => { void refreshBalance(); }, 1500);
-        armOutcome(sampleNaturalDtOutcome(mulberry32(seed ^ 0x51ed1e9b)));
-      })
-      .finally(() => clearTimeout(timer));
-  }, [armOutcome, showToast, refreshBalance]);
-
-  // ── BETTING phase loop ──
-  useEffect(() => {
-    if (phase !== "betting") return;
-
-    // Reset the table for the new round.
-    setBets(emptyDtBets());
-    setBotTotals(emptyDtBets());
-    setSprites({ dragon: [], tie: [], tiger: [] });
-    setOutcome(null);
-    setRevealStep("idle");
-    setWaitingServer(false);
-    setLocked(false);
-    setMoneyInRound("none");
-    outcomeRef.current = null;
-    serverResultRef.current = null;
-    lockedRef.current = false;
-    countdownOverRef.current = false;
-    botEventsRef.current = makeBotEvents(roundSeed, bots.length);
-    botCursorRef.current = 0;
-    setCountdown(DT_BETTING_SECONDS);
-
-    const start = performance.now();
-    let raf = 0;
-    let lastSecond = DT_BETTING_SECONDS + 1;
-
-    const tick = (now: number) => {
-      // Wall-clock — tab away and the table moves on (live-game behaviour).
-      const elapsed = (now - start) / 1000;
-      const left = Math.max(0, DT_BETTING_SECONDS - elapsed);
-
-      const second = Math.max(1, Math.ceil(left)); // never flash "Start Betting 0"
-      if (second !== lastSecond) {
-        lastSecond = second;
-        setCountdown(second);
-        if (second <= 5 && !lockedRef.current) play(tickSfxRef);
+    function tick() {
+      const now = serverNow();
+      if (now >= times.endsAt) {
+        const stakes = betsRef.current;
+        if (dtTotal(stakes) > 0) settleRound(roundNumber, stakes);
+        startRound(dtRoundNumberAt(now));
       }
 
-      // Bot chips trickle in.
-      const events = botEventsRef.current;
+      const isBetting = now < times.revealAt;
+      const nextPhase = isBetting ? "betting" : "reveal";
+      const nextLocked = now >= times.locksAt;
+      const second = Math.max(1, Math.ceil(((isBetting ? times.revealAt : times.endsAt) - now) / 1000));
+      if (nextPhase !== previousPhase) {
+        previousPhase = nextPhase;
+        setPhase(nextPhase);
+        setOutcome(isBetting ? null : deal);
+      }
+      if (nextLocked !== previousLocked) {
+        previousLocked = nextLocked;
+        setLocked(nextLocked);
+      }
+      if (second !== previousSecond) {
+        previousSecond = second;
+        setCountdown(second);
+        if (isBetting && !nextLocked && second <= 5) play(tickSfxRef);
+      }
+
+      const elapsedBetting = (now - times.startsAt) / 1000;
       const additions: Array<{ zone: DtZone; v: number }> = [];
       const totalsDelta = emptyDtBets();
-      while (botCursorRef.current < events.length && events[botCursorRef.current].at <= elapsed) {
-        const e = events[botCursorRef.current++];
-        additions.push({ zone: e.zone, v: e.amount });
-        totalsDelta[e.zone] += e.amount;
+      const events = botEventsRef.current;
+      while (botCursorRef.current < events.length && events[botCursorRef.current].at <= elapsedBetting) {
+        const event = events[botCursorRef.current++];
+        additions.push({ zone: event.zone, v: event.amount });
+        totalsDelta[event.zone] += event.amount;
       }
       if (additions.length > 0) {
         addSprites(additions);
@@ -494,158 +458,102 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
         }));
       }
 
-      if (left <= DT_BETS_LOCK_SECONDS && !lockedRef.current) lockRound(roundSeed);
-
-      if (left <= 0) {
-        countdownOverRef.current = true;
-        if (outcomeRef.current) beginReveal();
-        else setWaitingServer(true); // server response still in flight — brief hold
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [phase, roundSeed, bots.length, addSprites, lockRound, beginReveal]);
-
-  // ── REVEAL phase loop (Free Time) ──
-  useEffect(() => {
-    if (phase !== "reveal") return;
-    const o = outcomeRef.current;
-    if (!o) { setPhase("betting"); return; }
-
-    const start = performance.now();
-    let raf = 0;
-    let lastSecond = DT_FREE_SECONDS + 1;
-    let settled = false;
-    let historyDone = false;
-    let advanced = false;
-
-    const stepFor = (t: number): RevealStep =>
-      t < 0.4 ? "dim" :
-        t < 1.0 ? "flip-dragon" :
-          t < 1.6 ? "flip-tiger" :
-            t < 2.8 ? "clash" :
-              t < 4.4 ? "settle" : "idle";
-
-    const tick = (now: number) => {
-      const elapsed = (now - start) / 1000;
-      const left = Math.max(0, DT_FREE_SECONDS - elapsed);
-
-      const second = Math.max(1, Math.ceil(left));
-      if (second !== lastSecond) { lastSecond = second; setCountdown(second); }
-
-      setRevealStep((prev) => {
-        const next = stepFor(elapsed);
-        return prev === next ? prev : next;
-      });
-
-      // Settlement — apply exactly once. When the tab was hidden through the
-      // celebration window (rAF paused, wall-clock jumped), apply the money
-      // silently: confetti/sounds over the NEXT round's table would be wrong.
-      if (!settled && elapsed >= 2.8) {
-        settled = true;
-        const lateCatchUp = elapsed > 4.6;
-        const result = serverResultRef.current;
-        if (result) {
-          setBalance(result.newBalance);
-          setMoneyInRound("settled");
-          if (!lateCatchUp) {
-            if (result.profit > 0) {
-              play(winSfxRef);
-              hapticWin();
-              fireGameResultFx("dragon-tiger", true);
-              setWinFlash({ id: Date.now(), amount: result.payout });
-              window.setTimeout(() => setWinFlash(null), 1800);
-            } else if (result.profit < 0) {
-              play(lossSfxRef);
-              hapticLoss();
-              fireGameResultFx("dragon-tiger", false);
-            }
-            // profit === 0 (perfect hedge push): the stake came back — stay neutral.
-          }
+      if (!isBetting) {
+        const elapsed = now - times.revealAt;
+        const step: RevealStep =
+          elapsed < 400 ? "dim" :
+            elapsed < 1000 ? "flip-dragon" :
+              elapsed < 1600 ? "flip-tiger" :
+                elapsed < DT_RESULT_DELAY_MS ? "clash" :
+                  elapsed < 4400 ? "result" : "idle";
+        if (step !== previousStep) {
+          previousStep = step;
+          setRevealStep(step);
+          if (step === "flip-dragon" || step === "flip-tiger") play(tickSfxRef);
+          if (step === "clash" && deal.winner === "dragon") play(dragonRoarRef);
+          if (step === "clash" && deal.winner === "tiger") play(tigerRoarRef);
         }
-        // Cosmetic bot settlement drift + roster re-rank.
-        const consumed = botEventsRef.current.slice(0, botCursorRef.current);
-        const byBot = sumEventsByBot(consumed);
-        if (byBot.size > 0) {
-          setBots((prev) => prev.map((b) => {
-            const bb = byBot.get(b.id);
-            if (!bb) return b;
-            const delta = dtReturn(bb, o.winner) - dtTotal(bb);
-            return { ...b, balance: Math.max(120, Math.round((b.balance + delta) * 100) / 100) };
+
+        if (!resultShown && now >= times.resultAt) {
+          resultShown = true;
+          const winner = deal.winner;
+          const stakes = betsRef.current;
+          const payout = dtReturn(stakes, winner);
+          const stake = dtTotal(stakes);
+          if (payout > stake) {
+            play(winSfxRef);
+            hapticWin();
+            fireGameResultFx("dragon-tiger", true);
+          } else if (payout < stake) {
+            play(lossSfxRef);
+            hapticLoss();
+            fireGameResultFx("dragon-tiger", false);
+          }
+          const byBot = sumEventsByBot(events);
+          setBots((prev) => prev.map((bot) => {
+            const placed = byBot.get(bot.id);
+            if (!placed) return bot;
+            const delta = dtReturn(placed, winner) - dtTotal(placed);
+            return { ...bot, balance: Math.max(120, Math.round((bot.balance + delta) * 100) / 100) };
           }));
         }
       }
 
-      if (!historyDone && elapsed >= 4.5) {
-        historyDone = true;
-        setHistory((h) => [...h, o.winner].slice(-60));
+      const newest = dtLatestResultNumber(now);
+      if (newest !== latestResult) {
+        latestResult = newest;
+        const oldest = Math.max(0, newest - 59);
+        setHistory(Array.from({ length: newest - oldest + 1 }, (_, i) => dtRoundOutcome(oldest + i).winner));
       }
-
-      if (elapsed >= DT_FREE_SECONDS) {
-        if (!advanced) {
-          advanced = true;
-          setRoundSeed((s) => s + 1);
-          setPhase("betting");
-        }
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [phase]);
-
-  // Step-transition sounds: card-flip clicks + the winner's roar at the clash.
-  const prevStepRef = useRef<RevealStep>("idle");
-  useEffect(() => {
-    const prev = prevStepRef.current;
-    prevStepRef.current = revealStep;
-    if (prev === revealStep) return;
-    if (revealStep === "flip-dragon" || revealStep === "flip-tiger") play(tickSfxRef);
-    if (revealStep === "clash") {
-      const w = outcomeRef.current?.winner;
-      if (w === "dragon") play(dragonRoarRef);
-      else if (w === "tiger") play(tigerRoarRef);
     }
-  }, [revealStep]);
 
-  // ── Betting interactions ──
-  const placeChip = useCallback((zone: DtZone) => {
-    if (phase !== "betting" || lockedRef.current) { showToast("Bets are closed"); return; }
-    const v = DT_CHIP_VALUES[chipIdx];
-    const total = dtTotal(betsRef.current);
-    if (total + v > DT_MAX_TOTAL) { shake(zone); showToast(`Max ${DT_MAX_TOTAL.toLocaleString("en-PK")} per round`); return; }
-    if (v > balanceRef.current) { setDepositOpen(true); return; }
-    setBalance((b) => b - v);
-    setBets((prev) => ({ ...prev, [zone]: prev[zone] + v }));
-    setMoneyInRound("staked");
-    addSprites([{ zone, v }]);
+    startRound(roundNumber);
+    tick();
+    const interval = window.setInterval(tick, 50);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+      activeRoundRef.current = null;
+    };
+  }, [addSprites, clockReady, serverNow, settleRound]);
+
+  const placeStakes = useCallback((stakes: DtBets) => {
+    const round = activeRoundRef.current;
+    const now = serverNow();
+    if (round === null || dtRoundNumberAt(now) !== round || now >= dtRoundTimes(round).locksAt) {
+      showToast("Bets are closed");
+      return;
+    }
+    const total = dtTotal(stakes);
+    if (dtTotal(betsRef.current) + total > DT_MAX_TOTAL) {
+      const zone = DT_ZONES.find((candidate) => stakes[candidate] === total);
+      if (zone) shake(zone);
+      showToast(`Max ${DT_MAX_TOTAL.toLocaleString("en-PK")} per round`);
+      return;
+    }
+    if (total > balanceRef.current) {
+      setDepositOpen(true);
+      return;
+    }
+
+    setWalletBalance(balanceRef.current - total);
+    betsRef.current = {
+      dragon: betsRef.current.dragon + stakes.dragon,
+      tie: betsRef.current.tie + stakes.tie,
+      tiger: betsRef.current.tiger + stakes.tiger,
+    };
+    setBets(betsRef.current);
+    addSprites(DT_ZONES.filter((zone) => stakes[zone] > 0).map((zone) => ({ zone, v: stakes[zone] })));
     playChip();
     hapticTap();
-  }, [phase, chipIdx, addSprites, showToast, shake, playChip]);
+  }, [addSprites, playChip, serverNow, setWalletBalance, shake, showToast]);
 
-  // Continue = re-place last round's full layout (reference behaviour).
-  const continueBet = useCallback(() => {
-    if (phase !== "betting" || lockedRef.current) { showToast("Bets are closed"); return; }
-    if (!lastBets || dtTotal(lastBets) <= 0) { showToast("No previous bet to repeat"); return; }
-    const total = dtTotal(lastBets);
-    if (dtTotal(betsRef.current) + total > DT_MAX_TOTAL) { showToast(`Max ${DT_MAX_TOTAL.toLocaleString("en-PK")} per round`); return; }
-    if (total > balanceRef.current) { setDepositOpen(true); return; }
-    setBalance((b) => b - total);
-    setBets((prev) => ({
-      dragon: prev.dragon + lastBets.dragon,
-      tie: prev.tie + lastBets.tie,
-      tiger: prev.tiger + lastBets.tiger,
-    }));
-    setMoneyInRound("staked");
-    addSprites(DT_ZONES.filter((z) => lastBets[z] > 0).map((z) => ({ zone: z, v: lastBets[z] })));
-    playChip();
-    hapticTap();
-  }, [phase, lastBets, addSprites, showToast, playChip]);
+  const placeChip = (zone: DtZone) => placeStakes({ ...emptyDtBets(), [zone]: DT_CHIP_VALUES[chipIdx] });
+  const continueBet = () => {
+    if (lastBets) placeStakes(lastBets);
+    else showToast("No previous bet to repeat");
+  };
 
   // ── Derived ──
   const zoneTotals = useMemo<DtBets>(() => ({
@@ -666,16 +574,17 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
   const rightRoster = rankedBots.slice(3, 6);
 
   const winner = outcome?.winner ?? null;
-  const showResult = phase === "reveal" && (revealStep === "settle" || revealStep === "idle");
+  const showResult = phase === "reveal" && (revealStep === "result" || revealStep === "idle");
+  const payout = showResult && winner ? dtReturn(bets, winner) : 0;
   const collecting = phase === "reveal" && revealStep === "idle"; // payout flight window
   const clashing = phase === "reveal" && revealStep === "clash";
   const dragonFlipped = phase === "reveal" && revealStep !== "dim";
   const tigerFlipped = phase === "reveal" && revealStep !== "dim" && revealStep !== "flip-dragon";
 
-  const bannerText = phase === "betting"
-    ? (waitingServer ? "Dealing…" : locked ? "Stop Betting" : `Start Betting ${countdown}`)
+  const bannerText = roundSeed === null ? "Syncing round…" : phase === "betting"
+    ? (locked ? "Stop Betting" : `Start Betting ${countdown}`)
     : `Free Time ${countdown}`;
-  const bannerUrgent = phase === "betting" && !locked && !waitingServer && countdown <= 5;
+  const bannerUrgent = phase === "betting" && !locked && countdown <= 5;
 
   const historyRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -721,7 +630,6 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
           55% { opacity: 1 }
           100% { transform: none; opacity: 1 }
         }
-        @keyframes dt-rise { 0% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(-70px); opacity: 0 } }
         @keyframes dt-burst { 0% { transform: scale(.4); opacity: 0 } 20% { opacity: 1 } 100% { transform: scale(1.8); opacity: 0 } }
         @keyframes dt-sweep { to { transform: translateY(44px); opacity: 0 } }
         @keyframes dt-collect { to { transform: translate(-34vw, 26vh) scale(.35); opacity: 0 } }
@@ -736,10 +644,11 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
       <GamesNativeWrapper
         balance={balance}
         name="Dragon vs Tiger"
-        subtitle="Live · Cards"
         gameType="dragon-tiger"
-        headerTheme="dragon-red"
-        isPlaying={moneyInRound === "staked"}
+        compactHeader
+        isPlaying={dtTotal(bets) > 0 || settlementPending}
+        backDisabled={settlementPending}
+        lockControlsWhilePlaying={false}
         onDepositClose={refreshBalance}
       >
         <section className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden">
@@ -753,16 +662,16 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
           )}
 
           {/* ── STAGE — capped on narrow portrait so it can't balloon ── */}
-          <div className="relative max-h-[130vw] min-h-[150px] flex-1 overflow-hidden sm:max-h-none">
+          <div className="relative max-h-[calc(130vw_+_var(--native-controls-bottom))] min-h-[calc(var(--native-controls-bottom)_+_9rem)] flex-1 overflow-hidden sm:max-h-none lg:min-h-[150px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={A("bg-table.webp")} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover object-center" />
             <div className="absolute inset-0 bg-black/20" />
 
-            {/* Cosmetic build/round overlay (reference top-left text) */}
-            <div className="absolute left-2 top-1.5 z-10 font-bp-mono text-[8px] leading-tight text-red-300/60 md:text-[9px] lg:text-[11px]">
-              <div>version 1.0.0</div>
-              <div>ID:DT-{roundSeed}</div>
-            </div>
+            {roundSeed !== null && (
+              <div className="absolute left-2 top-[calc(var(--native-controls-bottom)_+_0.25rem)] z-10 font-bp-mono text-[9px] leading-tight text-white/75 lg:left-4 lg:text-[11px]">
+                DT-{roundSeed}
+              </div>
+            )}
 
             {/* Heroes */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -787,7 +696,7 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
             )}
 
             {/* Cards + VS + phase banner */}
-            <div className="absolute inset-x-0 top-[4%] z-10 flex flex-col items-center gap-1.5 md:gap-2">
+            <div className="absolute inset-x-0 top-[calc(var(--native-controls-bottom)_+_0.5rem)] z-10 flex flex-col items-center gap-1.5 md:gap-2 lg:top-[7%]">
               <div className="flex items-center gap-2 sm:gap-3 md:gap-4 lg:gap-5">
                 <FlipSlot card={outcome?.dragonCard ?? null} flipped={dragonFlipped} glow={showResult && winner === "dragon"} instant={phase === "betting"} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -798,32 +707,29 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
                 {bannerText}
               </div>
               {showResult && winner && (
-                <div className={`whitespace-nowrap rounded-full px-3 py-0.5 font-black uppercase tracking-widest text-[min(clamp(10px,2vh,16px),2.8vw)] md:px-4 lg:px-5 ${winner === "dragon" ? "bg-blue-600/85 text-white" : winner === "tiger" ? "bg-amber-600/90 text-white" : "bg-emerald-600/90 text-white"}`}
-                  style={{ animation: "dt-chip-in .35s ease-out" }}>
-                  {winner === "tie" ? "Tie!" : `${ZONE_META[winner].label} Wins!`}
+                <div className="flex items-center gap-1.5 whitespace-nowrap text-[min(clamp(10px,2vh,16px),2.8vw)]" style={{ animation: "dt-chip-in .35s ease-out" }}>
+                  <span className={`rounded-full px-3 py-0.5 font-black uppercase tracking-widest text-white md:px-4 lg:px-5 ${winner === "dragon" ? "bg-blue-600/85" : winner === "tiger" ? "bg-amber-600/90" : "bg-emerald-600/90"}`}>
+                    {winner === "tie" ? "Tie!" : `${ZONE_META[winner].label} Wins!`}
+                  </span>
+                  {payout > dtTotal(bets) && (
+                    <span className="rounded-full bg-black/75 px-2 py-0.5 font-bp-mono font-bold text-amber-200">
+                      +{fmtPKR(payout)}
+                    </span>
+                  )}
                 </div>
               )}
             </div>
 
-            {/* Win flash */}
-            {winFlash && (
-              <div key={winFlash.id} className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center" style={{ animation: "dt-rise 1.8s ease-out forwards" }}>
-                <span className="rounded-2xl border border-amber-300/50 bg-amber-500/20 px-5 py-2 font-bp-mono text-2xl font-black text-amber-200 shadow-[0_0_32px_rgba(245,182,10,0.5)] backdrop-blur-sm lg:px-8 lg:py-3 lg:text-4xl">
-                  +{fmtPKR(winFlash.amount)}
-                </span>
-              </div>
-            )}
-
             {/* Side rosters — height-capped and clipped inside the stage; the third
                 slot yields entirely on short viewports so nothing spills */}
-            <div className="absolute bottom-1 left-1 top-[clamp(30px,7vh,64px)] z-10 flex flex-col gap-1.5 overflow-hidden sm:left-2 md:gap-2.5 lg:left-3">
+            <div className="absolute bottom-1 left-1 top-[calc(var(--native-controls-bottom)_+_1.25rem)] z-10 flex flex-col gap-1.5 overflow-hidden sm:left-2 md:gap-2.5 lg:left-3">
               {leftRoster.map((b, i) => (
                 <div key={b.id} className={i === 2 ? "[@media(max-height:800px)]:hidden" : undefined}>
                   <RosterSlot bot={b} crowned={i === 0} side="left" />
                 </div>
               ))}
             </div>
-            <div className="absolute bottom-1 right-1 top-[clamp(30px,7vh,64px)] z-10 flex flex-col gap-1.5 overflow-hidden sm:right-2 md:gap-2.5 lg:right-3">
+            <div className="absolute bottom-1 right-1 top-[calc(var(--native-controls-bottom)_+_1.25rem)] z-10 flex flex-col gap-1.5 overflow-hidden sm:right-2 md:gap-2.5 lg:right-3">
               {rightRoster.map((b, i) => (
                 <div key={b.id} className={i === 2 ? "[@media(max-height:800px)]:hidden" : undefined}>
                   <RosterSlot bot={b} crowned={i === 0} side="right" />
@@ -960,8 +866,6 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
 
           {/* ── BOTTOM BAR ── */}
           <div className="flex shrink-0 items-center gap-2 px-2 pb-1.5 pt-0.5 sm:px-3" style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
-            {/* Player avatar + balance — same rounded-square/amber avatar concept as
-                the Profile page (real photo when set, else a single-letter initial) */}
             <div className="flex shrink-0 items-center gap-1.5 lg:gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border-2 border-amber-300/80 bg-amber-500/[0.12] shadow-[0_2px_8px_rgba(0,0,0,0.6)] lg:h-12 lg:w-12">
                 {avatarUrl ? (
@@ -971,12 +875,7 @@ export function DragonTigerGame({ initialBalance = 0, userName, avatarUrl }: { i
                   <span className="font-bp-mono text-[15px] font-black text-amber-300 lg:text-[20px]">{playerInitial}</span>
                 )}
               </div>
-              <div className="leading-none">
-                {userName && <div className="mb-0.5 max-w-[72px] truncate text-[8px] font-semibold text-white/45 lg:max-w-[130px] lg:text-[11px]">{userName}</div>}
-                <div className="font-bp-mono text-[13px] font-black text-white md:text-[14px] lg:text-[18px]">
-                  <AnimatedNumber value={balance} />
-                </div>
-              </div>
+              {userName && <span className="hidden max-w-[130px] truncate text-[11px] font-semibold text-white/55 lg:block">{userName}</span>}
             </div>
 
             {/* Chip rack */}

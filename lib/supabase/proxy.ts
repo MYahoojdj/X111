@@ -14,13 +14,10 @@ function isAdminRole(role: string | null | undefined) {
   return role === "admin" || role === "superadmin";
 }
 
-// The round monitor (app/x/[slug] + its feed API) carries its own slug+password
-// gate and is meant for people with no account at all, so it must not be pushed
-// into the login modal below. Skipping the whole Supabase session round-trip
-// also keeps its 600 ms poll off the auth path. Matched with a trailing slash so
-// ordinary routes beginning with "x" are unaffected.
+// Round monitors are reachable without a Supabase session. The Aviator monitor
+// checks its slug independently. The Dragon Tiger desk is public during testing.
 function isRoundMonitorPath(pathname: string) {
-  return pathname.startsWith("/x/") || pathname.startsWith("/api/x/");
+  return pathname.startsWith("/x/") || pathname.startsWith("/api/x/") || pathname === "/dragontiger/results";
 }
 
 export async function updateSession(request: NextRequest) {

@@ -15,17 +15,12 @@ import {
   drawKenoWithProbability,
   rollJhandiMundaWithProbability,
   spinSlotsWithProbability,
-  resolveDragonTigerWithProbability,
   resolveTeenPattiWithProbability,
   resolveChoiceWithProbability,
   resolveRiftRunWithProbability,
   resolveStarfallWithProbability,
   capWinProbabilityForHouseEdge,
 } from "@/lib/game-engine";
-import {
-  normalizeDtBets, dtTotal, dtReturn, dtMaxWinPct, dtExpectedRtp,
-  type DtZone, type DtCard,
-} from "@/lib/games/dragon-tiger";
 import {
   normalizeTpBets, tpTotal, tpReturn, tpMaxWinPct, tpExpectedRtp,
   TP_CAT_LABEL, TP_HOUSE_EDGE, TP_OUTCOME,
@@ -1770,142 +1765,6 @@ export async function placePlinkoBet(input: {
     });
 
     return { path, bucket, multiplier, payout, profit, won, newBalance: balanceAfter };
-  });
-}
-
-// ─── Dragon vs Tiger ──────────────────────────────────────────────────────────
-// One shot, zero client trust: the whole round (debit → resolve → credit) settles
-// in a single transaction the moment bets lock. There is no pending state and no
-// settle round-trip — the client can only animate what is already settled.
-//
-// Multi-zone stakes make this a PORTFOLIO bet: a "losing" outcome can still
-// return money (dragon+tiger hedge), so the flat capWinProbabilityForHouseEdge is
-// NOT safe here. Normal players are capped by dtMaxWinPct (the qMax portfolio
-// cap, same correction as Plinko/Keno); uncapped players keep their exact rate.
-
-export interface DragonTigerResult {
-  roundId: string;
-  winner: DtZone;
-  dragonCard: DtCard;
-  tigerCard: DtCard;
-  totalStaked: number;
-  payout: number;
-  profit: number;
-  won: boolean;
-  newBalance: number;
-}
-
-export async function playDragonTigerRound(input: {
-  bets: unknown;
-  clientSeed?: string;
-}): Promise<DragonTigerResult> {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub as string | undefined;
-  if (!userId) throw new Error("Unauthorized");
-
-  const dtBets = normalizeDtBets(input.bets);
-  if (!dtBets) throw new Error("Invalid bets — each zone min 10, round total 10–20,000");
-  const totalStaked = dtTotal(dtBets);
-  const clientSeed = input.clientSeed ?? "nex11";
-
-  await assertGamePlayable("dragon-tiger");
-
-  const { winProbability, isPromo, uncapped } = await getPlayerWinProbability(userId, totalStaked);
-  const effectiveWinPct = uncapped
-    ? winProbability
-    : Math.min(winProbability, dtMaxWinPct(dtBets));
-  const expectedRtp = dtExpectedRtp(dtBets, effectiveWinPct);
-
-  return db.transaction(async (tx) => {
-    const [wallet] = await tx
-      .select().from(wallets)
-      .where(and(eq(wallets.user_id, userId), eq(wallets.currency, "PKR")))
-      .for("update");
-    if (!wallet) throw new Error("Wallet not found. Please make a deposit first.");
-    if (Number(wallet.balance) < totalStaked) throw new Error("Insufficient balance.");
-
-    const [{ nonce }] = await tx
-      .select({ nonce: sql<number>`count(*)::int` })
-      .from(bets)
-      .where(eq(bets.user_id, userId));
-
-    const { seed: serverSeed, hash: serverSeedHash } = generateServerSeed();
-    const deal = resolveDragonTigerWithProbability(serverSeed, effectiveWinPct, dtBets);
-
-    const payout = parseFloat(dtReturn(dtBets, deal.winner).toFixed(2));
-    const profit = parseFloat((payout - totalStaked).toFixed(2));
-    const portfolioMultiplier = payout / totalStaked;
-    const balanceBefore = Number(wallet.balance);
-    const balanceAfter = parseFloat((balanceBefore - totalStaked + payout).toFixed(2));
-
-    const [round] = await tx.insert(game_rounds).values({
-      game_type: "dragon-tiger",
-      server_seed: serverSeed,
-      server_seed_hash: serverSeedHash,
-      client_seed: clientSeed,
-      nonce: Number(nonce),
-      outcome: {
-        bets: dtBets,
-        winner: deal.winner,
-        dragonCard: deal.dragonCard,
-        tigerCard: deal.tigerCard,
-      } as Record<string, unknown>,
-      multiplier: String(portfolioMultiplier.toFixed(4)),
-      house_edge: "0.0500",
-      win_probability: String(winProbability.toFixed(2)),
-      effective_win_probability: String(effectiveWinPct.toFixed(2)),
-      expected_rtp: String(expectedRtp.toFixed(4)),
-      is_promo: isPromo,
-      is_win_round: deal.win,
-      status: "completed",
-      completed_at: new Date(),
-    }).returning();
-
-    const [bet] = await tx.insert(bets).values({
-      user_id: userId,
-      round_id: round.id,
-      amount: String(totalStaked.toFixed(2)),
-      currency: "PKR",
-      choice: { bets: dtBets } as Record<string, unknown>,
-      payout: String(payout.toFixed(2)),
-      profit: String(profit.toFixed(2)),
-      status: "settled",
-    }).returning();
-
-    await tx.update(wallets).set({
-      balance: String(balanceAfter.toFixed(2)),
-      total_wagered: String((Number(wallet.total_wagered) + totalStaked).toFixed(2)),
-      // Only net-positive rounds count toward total_won — a hedge's partial return
-      // is still a net loss. Matches Plinko's convention.
-      total_won: deal.win
-        ? String((Number(wallet.total_won) + payout).toFixed(2))
-        : wallet.total_won,
-      updated_at: new Date(),
-    }).where(eq(wallets.id, wallet.id));
-
-    await tx.insert(transactions).values({
-      wallet_id: wallet.id,
-      type: "bet",
-      amount: String(profit.toFixed(2)),
-      balance_before: String(balanceBefore.toFixed(2)),
-      balance_after: String(balanceAfter.toFixed(2)),
-      reference_type: "bet",
-      reference_id: bet.id,
-      description: `dragon-tiger — ${deal.winner} (${deal.win ? "win" : "loss"})`,
-    });
-
-    return {
-      roundId: round.id,
-      winner: deal.winner,
-      dragonCard: deal.dragonCard,
-      tigerCard: deal.tigerCard,
-      totalStaked,
-      payout,
-      profit,
-      won: deal.win,
-      newBalance: balanceAfter,
-    };
   });
 }
 
