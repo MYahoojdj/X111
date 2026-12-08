@@ -30,7 +30,7 @@ export function AuthField({
       <label htmlFor={id} className="text-[13px] font-medium leading-5 text-slate-200">
         {label}
       </label>
-      <div className="x111-auth-field flex min-h-12 items-center gap-1 rounded-[10px] border border-[#52637b] pl-3 pr-1 focus-within:border-[#68a5ff] focus-within:ring-1 focus-within:ring-[#68a5ff]">
+      <div className="x111-auth-field flex min-h-12 w-full min-w-0 items-center gap-1 rounded-[10px] border border-[#52637b] pl-3 pr-1 focus-within:border-[#68a5ff] focus-within:ring-1 focus-within:ring-[#68a5ff]">
         <Icon size={16} aria-hidden className="shrink-0 text-[#7c91ac]" />
         <input
           {...props}
@@ -39,7 +39,7 @@ export function AuthField({
           type={password && visible ? "text" : type}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className={cn("min-w-0 flex-1 bg-transparent px-1 py-2 text-base leading-6 text-white outline-none placeholder:text-slate-400", className)}
+          className={cn("w-0 min-w-0 max-w-full flex-1 bg-transparent px-1 py-2 text-base leading-6 text-white outline-none placeholder:text-slate-400", className)}
         />
         {value && (
           <button

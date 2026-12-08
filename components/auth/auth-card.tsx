@@ -16,7 +16,7 @@ export function AuthCard({ tabs, heading, description, loadingTitle, children, c
   return (
     <div
       {...props}
-      className={cn("x111-dialog-panel relative overflow-hidden text-white", className)}
+      className={cn("x111-dialog-panel relative w-full min-w-0 max-w-full overflow-hidden text-white", className)}
     >
       <div className="relative grid h-[66px] place-items-center overflow-hidden bg-[#232c38]">
         <div aria-hidden className="absolute inset-0 bg-[#1c2531] [clip-path:polygon(12%_0,59%_0,18%_100%)]" />

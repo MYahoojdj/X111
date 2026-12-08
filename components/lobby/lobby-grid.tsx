@@ -30,11 +30,12 @@ const artworkOnlyCards = new Set<GameSlug>(["skyrise", "flight-deck","limbo","pl
 const crashSlugs: GameSlug[] = ["skyrise", "nexflight", "tower-crash", "flight-deck"];
 const cardSlugs: GameSlug[] = ["hi-lo", "andar-bahar", "blackjack", "dragon-tiger", "teen-patti","nex-slots"];
 const gamesPerPage = 9;
+const alwaysHotSlugs = new Set<GameSlug>(["dragon-tiger", "limbo", "plinko"]);
 
 const allGamesCategory = { key: "all", label: "All games", shortLabel: "All", icon: LayoutGrid, image: undefined };
 
 const categories = [
-  { key: "hot", label: "Hot games", shortLabel: "Hot", image: "category-hot.webp", icon: Flame, matches: (game: RegistryGame) => game.featured },
+  { key: "hot", label: "Hot games", shortLabel: "Hot", image: "category-hot.webp", icon: Flame, matches: (game: RegistryGame) => game.featured || alwaysHotSlugs.has(game.slug) },
   { key: "slots", label: "Slots", shortLabel: "Slot", image: "category-slots.webp", icon: Gamepad2, matches: (game: RegistryGame) => game.slug === "nex-slots" },
   { key: "instant", label: "Instant games", shortLabel: "Mini Games", image: "category-mini.webp", icon: Zap, matches: (game: RegistryGame) => !crashSlugs.includes(game.slug) && !cardSlugs.includes(game.slug) && game.slug !== "nex-slots" },
   { key: "cards", label: "Card games", shortLabel: "Cards", image: "category-cards.webp", icon: Spade, matches: (game: RegistryGame) => cardSlugs.includes(game.slug) },
@@ -197,8 +198,9 @@ export function LobbyGrid({
   const [searchOpen, setSearchOpen] = useState(false);
   const [atCategoryEnd, setAtCategoryEnd] = useState(false);
   const categoryRail = useRef<HTMLDivElement>(null);
-  const liveGames = games.filter((game) => game.status === "live");
-  const unavailableGames = games.filter((game) => game.status === "coming_soon" || game.status === "maintenance");
+  const orderedGames = [...games].sort((a, b) => a.sortOrder - b.sortOrder);
+  const liveGames = orderedGames.filter((game) => game.status === "live");
+  const unavailableGames = orderedGames.filter((game) => game.status === "coming_soon" || game.status === "maintenance");
   const sections = categories
     .map((category) => ({ category, games: liveGames.filter(category.matches) }))
     .filter((section) => section.games.length > 0);
