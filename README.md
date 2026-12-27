@@ -19,6 +19,19 @@ Use `npm run build` for the production bundle and `npm run lint` for linting. Pr
 
 Create a Vercel project with the repository's `FE` directory as its Root Directory. The included `vercel.json` configures the Vite build, `dist` output, and a rewrite for client-side routes. Set `API_BASE_URL` and `TENANT_ID` in `src/lib/api-key.ts` before deployment. Both values are bundled into the public frontend; do not put secrets in them.
 
+## Cloudflare Pages deployment
+
+The included `wrangler.jsonc` configures the Pages project name as `x111` and the build output as `dist`. For a Git-connected Pages project, set the repository root to this frontend directory, the build command to `npm run build`, and the build output directory to `dist`. Cloudflare Pages serves this Vite SPA's application routes through its default SPA fallback.
+
+For a direct Wrangler deployment, authenticate with `npx wrangler login`, create the Pages project once with `npx wrangler pages project create x111`, then run:
+
+```powershell
+npm run build
+npm run pages:deploy
+```
+
+Use `npm run pages:dev` to preview the built `dist` directory with Pages locally. Wrangler is run through `npx` and does not need to be installed as an app dependency. Set `API_BASE_URL` and `TENANT_ID` in `src/lib/api-key.ts` before deployment; these values are public browser configuration, so keep credentials and private keys out of them.
+
 ## Player features
 
 - Sign in, registration, optional referral attribution, profile editing and sign out

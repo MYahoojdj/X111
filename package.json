@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "pages:dev": "npx wrangler pages dev ./dist",
+    "pages:deploy": "npx wrangler pages deploy ./dist --project-name x111",
     "check:boundaries": "node scripts/check-boundaries.mjs"
   },
   "dependencies": {
