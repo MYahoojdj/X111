@@ -1,0 +1,19 @@
+.coinflip-frame-host { position: relative; display: block; }
+.coinflip-frame { position: absolute; inset: 0; }
+.coinflip-canvas { position: absolute; inset: 0 auto auto 50%; display: flex; width: 720px; height: calc(100% / var(--coinflip-scale)); transform: translateX(-50%) scale(var(--coinflip-scale)); transform-origin: top center; }
+.coinflip-game { position: relative; display: flex; width: 100%; height: 100%; min-height: 0; min-width: 0; flex-direction: column; overflow: hidden; color: #f4f7ff; background: #050b1a; }
+.coinflip-stage { position: relative; min-height: 220px; flex: 1 1 auto; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 50% 60%,rgba(43,140,255,.3),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(100,80,200,.12),transparent 60%),linear-gradient(180deg,#081633,#050b1a); }
+.coinflip-scene { position: absolute; inset: 0 0 96px; }
+.coinflip-readout { position: absolute; z-index: 2; right: 0; bottom: 22px; left: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; pointer-events: none; }
+.coinflip-readout strong { color: #e8edff; font: 700 52px/1 ui-monospace,monospace; letter-spacing: -2px; text-transform: uppercase; }
+.coinflip-readout strong.win { color: #5ee6a8; } .coinflip-readout strong.lose { color: #ff7185; }
+.coinflip-readout span { color: #ffffff55; font: 700 14px ui-monospace,monospace; letter-spacing: 3px; text-transform: uppercase; }
+.coinflip-game > .coin-controls { position: relative; z-index: 3; display: flex; width: 100%; flex-shrink: 0; flex-direction: column; gap: 18px; overflow-y: auto; border: 1px solid #ffffff1f; border-radius: 32px 32px 0 0; background: linear-gradient(180deg,rgba(16,30,64,.97),rgba(7,13,30,.99)); padding: 28px 24px 20px; box-shadow: 0 -18px 50px #0008; }
+.coinflip-error { position: absolute; z-index: 5; right: 20px; bottom: 10px; left: 20px; color: #ff7185; text-align: center; }
+@media (min-width: 1024px) {
+  .coinflip-canvas { position: relative; inset: auto; width: 100%; height: 100%; transform: none; }
+  .coinflip-game { flex-direction: row-reverse; }
+  .coinflip-stage { min-width: 0; min-height: 0; }
+  .coinflip-game > .coin-controls { width: 400px; max-height: calc(100% - 24px); margin: 12px 0 12px 24px; flex: none; border-radius: 32px; border: 1px solid #ffffff1f; padding: 24px; }
+  .coinflip-error { bottom: 12px; }
+}

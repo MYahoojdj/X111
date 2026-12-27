@@ -1,0 +1,17 @@
+.cashout-flash { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; display: grid; place-items: center; }
+.cashout-flash-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, #10b98155, transparent 70%); animation: cashout-glow 1300ms ease-out forwards; }
+.cashout-flash-amount { position: relative; padding: 7px 18px; border: 1px solid #34d39970; border-radius: 16px; background: #10b98135; color: #6ee7b7; font: 900 24px ui-monospace, monospace; box-shadow: 0 0 32px #10b98170; animation: cashout-rise 1300ms ease-out forwards; }
+.cashout-flash-round { display: block; text-align: center; font: 600 11px ui-monospace, monospace; color: #a7f3d0; }
+.cashout-confetti { position: absolute; inset: 0; }
+.cashout-confetti i { position: absolute; left: 50%; top: 65%; width: 5px; height: 8px; border-radius: 1px; background: var(--piece-color); opacity: 0; animation: cashout-piece 1050ms var(--delay) ease-out forwards; }
+@keyframes cashout-glow { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cashout-rise { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-65px) scale(1.15); opacity: 0; } }
+@keyframes cashout-piece {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cashout-confetti, .cashout-flash-glow { display: none; }
+  .cashout-flash-amount { animation: none; }
+}

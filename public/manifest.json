@@ -1,0 +1,16 @@
+{
+  "name": "X111",
+  "short_name": "X111",
+  "description": "X111 player lounge",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050b1a",
+  "theme_color": "#050b1a",
+  "orientation": "portrait",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/brand/x111/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/x111/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

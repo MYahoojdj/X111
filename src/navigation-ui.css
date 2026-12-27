@@ -1,0 +1,63 @@
+.navigation-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  justify-items: center;
+  background: #293548;
+}
+.navigation-loader-frame {
+  position: relative;
+  display: grid;
+  width: min(100%, var(--app-frame-width, 486px));
+  place-items: center;
+  background: #0e131b;
+}
+.navigation-loader-tile {
+  display: grid;
+  width: min(74%, 360px, 80dvh);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10%;
+  background: #151d28;
+}
+.navigation-loader-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.navigation-loader-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  overflow: hidden;
+}
+.navigation-loader-progress::before {
+  display: block;
+  width: 8%;
+  height: 100%;
+  background: #005dfe;
+  content: "";
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navigation-loader-progress::before {
+    animation: navigation-loader-sweep 1.4s linear infinite;
+  }
+}
+@keyframes navigation-loader-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(1250%); }
+}
+
+.finance-overlay { animation: cashier-fade-in .3s ease-out both; }
+.finance-sheet { animation: cashier-slide-in .3s ease-out both; }
+.finance-overlay.closing { animation: cashier-fade-out .3s ease-in both; pointer-events: none; }
+.finance-overlay.closing .finance-sheet { animation: cashier-slide-out .3s ease-in both; }
+@keyframes cashier-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cashier-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cashier-slide-in { from { transform: translate(-50%,110%); opacity: 0; } to { transform: translate(-50%,0); opacity: 1; } }
+@keyframes cashier-slide-out { from { transform: translate(-50%,0); opacity: 1; } to { transform: translate(-50%,110%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .navigation-loader-progress::before, .finance-overlay, .finance-sheet { animation-duration: .01ms; animation-iteration-count: 1; }
+}

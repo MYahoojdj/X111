@@ -1,0 +1,148 @@
+  .icon { @apply h-5 w-5 shrink-0; }
+  .app-shell { @apply min-h-screen bg-ink; }
+  .sidebar { @apply fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-line bg-surface px-4 py-6; }
+  .brand, .auth-brand { @apply flex items-center gap-2 text-2xl font-black tracking-tighter text-white; }
+  .brand { @apply mb-12 px-2; }
+  .brand > span:last-child, .auth-brand > span:last-child { @apply -ml-2 text-accent; }
+  .brand-mark { @apply mr-1 flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-xl font-black text-white shadow-glow; transform: skew(-8deg); }
+  .nav-caption, .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.16em] text-accent; }
+  .nav-caption { @apply mb-3 px-3 text-slate-500; }
+  .sidebar nav { @apply flex flex-col gap-1.5; }
+  .sidebar nav button { @apply flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-muted transition hover:bg-panel hover:text-white; }
+  .sidebar nav button.active { @apply bg-brand/15 text-accent; }
+  .sidebar-bottom { @apply mt-auto flex items-center gap-3 border-t border-line px-2 pt-5; }
+  .sidebar-bottom small { @apply block text-xs text-muted; }
+  .sidebar-bottom strong { @apply block max-w-[145px] truncate text-sm; }
+  .avatar { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-indigo-700 text-sm font-bold text-white; }
+  .main-area { @apply min-h-screen pl-60; }
+  .topbar { @apply sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-4 border-b border-line bg-ink/95 px-8 backdrop-blur; }
+  .top-label { @apply text-sm font-semibold text-slate-300; }
+  .top-actions, .inline-row { @apply flex flex-wrap items-center gap-2; }
+  .search { @apply flex w-60 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-muted; }
+  .search input { @apply border-0 bg-transparent px-0 py-2.5 outline-none; }
+  .balance { @apply flex items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-surface px-3 py-2.5 text-sm font-bold; }
+  .balance .icon { @apply text-accent; }
+  .primary, .secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition; }
+  .primary { @apply bg-brand text-white shadow-glow hover:bg-blue-500; }
+  .secondary { @apply border border-line bg-panel text-slate-100 hover:border-brand; }
+  .text-link, .back-link { @apply font-semibold text-accent hover:text-blue-300; }
+  .menu-button, .scrim { @apply hidden; }
+  .main-content { @apply mx-auto max-w-[1600px] px-8 py-8; }
+  .hero-banner { @apply relative mb-9 flex min-h-[280px] overflow-hidden rounded-3xl border border-blue-500/25 bg-[#101c35]; }
+  .hero-art { @apply absolute inset-y-0 right-0 w-[65%] bg-cover bg-center; }
+  .hero-art::after { content: ""; @apply absolute inset-0; background: linear-gradient(90deg, #101c35 0%, rgb(16 28 53 / 55%) 22%, transparent 65%); }
+  .hero-copy { @apply relative z-10 flex max-w-[55%] flex-col items-start justify-center gap-3 px-9 py-8; }
+  .hero-copy h1 { @apply text-5xl font-black tracking-tight text-white sm:text-6xl; }
+  .hero-copy p { @apply text-base text-slate-300; }
+  .hero-copy .primary { @apply mt-2; }
+  .live-dot { @apply mr-1 inline-block h-2 w-2 rounded-full bg-green-400; }
+  .section-title { @apply mb-4 flex items-end justify-between gap-3; }
+  .section-title h2 { @apply mt-1 text-3xl font-extrabold; }
+  .subtle { @apply text-sm leading-relaxed text-muted; }
+  .tabs { @apply mb-5 flex flex-wrap gap-2; }
+  .tabs button, .chip { @apply rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold capitalize text-slate-300 transition hover:border-brand; }
+  .tabs button.selected, .number-grid button.selected { @apply border-brand bg-brand text-white; }
+  .game-grid { @apply grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5; }
+  .game-card { @apply overflow-hidden rounded-2xl border border-line bg-surface text-left transition hover:-translate-y-1 hover:border-blue-500/70 hover:shadow-glow; }
+  .card-art { @apply relative flex aspect-[1.35] items-center justify-center overflow-hidden bg-cover bg-center; }
+  .art-0 { @apply bg-gradient-to-br from-indigo-500 via-violet-800 to-slate-950; }
+  .art-1 { @apply bg-gradient-to-br from-sky-400 via-blue-800 to-slate-950; }
+  .art-2 { @apply bg-gradient-to-br from-emerald-400 via-teal-800 to-slate-950; }
+  .art-3 { @apply bg-gradient-to-br from-orange-400 via-rose-800 to-slate-950; }
+  .art-4 { @apply bg-gradient-to-br from-fuchsia-500 via-purple-800 to-slate-950; }
+  .art-5 { @apply bg-gradient-to-br from-amber-400 via-orange-800 to-slate-950; }
+  .game-emoji { @apply text-6xl drop-shadow-lg transition duration-300; transform: rotate(-10deg); }
+  .game-card:hover .game-emoji { transform: rotate(0deg) scale(1.1); }
+  .card-badge { @apply absolute left-2 top-2 rounded-md bg-black/55 px-2 py-1 text-[9px] font-extrabold uppercase tracking-wider text-white backdrop-blur; }
+  .card-info { @apply flex min-h-[65px] flex-col justify-center gap-0.5 px-3 py-2.5; }
+  .card-info strong { @apply truncate text-sm font-bold text-white; }
+  .card-info span { @apply truncate text-xs text-muted; }
+  .promo-strip, .wallet-banner { @apply mt-7 rounded-2xl border border-blue-500/25 bg-gradient-to-r from-blue-950 to-surface p-5; }
+  .promo-strip { @apply flex flex-wrap items-center justify-between gap-3; }
+  .page-heading { @apply mb-7 space-y-2; }
+  .panel { @apply mb-5 rounded-2xl border border-line bg-surface p-5 sm:p-6; }
+  .panel h2 { @apply mb-4; }
+  .stack-form { @apply flex flex-col gap-4; }
+  .stack-form label { @apply flex flex-col gap-2 text-sm font-semibold text-slate-300; }
+  .form-width { @apply max-w-lg; }
+  .notice { @apply my-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200; }
+  .wallet-banner { @apply mb-5 mt-0 flex flex-col gap-2; }
+  .wallet-banner span, .wallet-banner small { @apply text-sm text-slate-300; }
+  .wallet-banner strong { @apply text-3xl font-black; }
+  .table-wrap { @apply overflow-x-auto; }
+  table { @apply w-full border-collapse text-left text-sm; }
+  th { @apply border-b border-line py-3 pr-4 text-xs uppercase tracking-wide text-muted; }
+  td { @apply border-b border-line py-3 pr-4 text-slate-300; }
+  .status-tag { @apply rounded-full bg-panel px-2 py-1 text-xs capitalize text-accent; }
+  .list-row { @apply flex items-center justify-between gap-3 border-b border-line py-3 text-sm; }
+  .stats { @apply mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3; }
+  .stats > div { @apply flex flex-col gap-1 rounded-xl bg-panel p-4; }
+  .stats small { @apply text-muted; }
+  .code { @apply rounded-lg bg-panel px-4 py-3 font-mono text-accent; }
+  .spin-panel { @apply flex flex-col items-center gap-4 text-center; }
+  .spin-wheel { @apply flex h-52 w-52 items-center justify-center rounded-full border-8 border-slate-700 shadow-glow; }
+  .spin-wheel span { @apply flex h-12 w-12 items-center justify-center rounded-full bg-ink text-2xl text-white; }
+  .reward-list { @apply flex flex-wrap justify-center gap-2; }
+  .reward-list span { @apply rounded-full bg-panel px-3 py-1 text-xs text-slate-300; }
+  .promo-grid { @apply grid gap-4 md:grid-cols-2; }
+  .promo-image { @apply mb-4 max-h-48 w-full rounded-xl object-cover; }
+  .back-link { @apply mb-5 text-sm; }
+  .game-layout { @apply grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]; }
+  .game-board { @apply min-h-[360px] overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-panel to-surface p-5 sm:p-7; }
+  .game-controls { @apply mb-0; }
+  .game-stage, .round-center { @apply flex min-h-[260px] flex-col items-center justify-center gap-3 text-center; }
+  .stage-symbol { @apply text-8xl drop-shadow-xl; }
+  .multiplier { @apply block text-4xl font-black text-accent; }
+  .game-controls .primary { @apply mt-2 w-full; }
+  .mine-grid { @apply mx-auto grid max-w-md grid-cols-5 gap-2; }
+  .mine-grid button, .tower-row button { @apply aspect-square rounded-xl border border-blue-500/30 bg-gradient-to-b from-blue-600 to-blue-900 text-xl font-bold text-white shadow-md; }
+  .mine-grid button:disabled { @apply bg-panel text-accent opacity-100; }
+  .tower-board { @apply mx-auto flex max-w-sm flex-col gap-2; }
+  .tower-row { @apply flex justify-center gap-2; }
+  .tower-row button { @apply h-10 w-12 aspect-auto; }
+  .tower-display { @apply text-4xl leading-7 text-accent; }
+  .number-grid { @apply grid grid-cols-5 gap-1.5; }
+  .number-grid button { @apply aspect-square rounded-lg border border-line bg-panel text-xs font-bold; }
+  .number-ball { @apply flex h-8 w-8 items-center justify-center rounded-full bg-panel text-xs font-bold; }
+  .number-ball.red { @apply bg-red-600; }
+  .number-ball.green { @apply bg-green-600; }
+  .number-ball.violet { @apply bg-violet-600; }
+  .playing-card { @apply flex h-40 w-28 flex-col justify-between rounded-xl bg-white p-3 text-left text-slate-900 shadow-lg; }
+  .playing-card b { @apply text-2xl; }
+  .playing-card span { @apply self-center text-5xl; }
+  .playing-card.red { @apply text-red-600; }
+  .result-panel { @apply mt-5 rounded-xl border border-line bg-ink/70 p-4; }
+  .result-items { @apply mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3; }
+  .result-items div { @apply flex flex-col; }
+  .result-items small, .result-detail small { @apply capitalize text-muted; }
+  .result-detail pre { @apply overflow-auto text-xs text-slate-300; }
+  .auth-screen { @apply flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-to-br from-blue-950 via-ink to-ink p-5; }
+  .auth-panel { @apply w-full max-w-md space-y-4 rounded-3xl border border-line bg-surface p-7 shadow-2xl; }
+  .loading-screen { @apply flex min-h-screen items-center justify-center text-muted; }
+  @media (max-width: 1023px) {
+    .sidebar { @apply -translate-x-full transition-transform; }
+    .sidebar.is-open { @apply translate-x-0; }
+    .main-area { @apply pl-0; }
+    .menu-button { @apply flex items-center justify-center rounded-lg border border-line p-2; }
+    .scrim { @apply fixed inset-0 z-20 block bg-black/60; }
+    .topbar { @apply px-5; }
+    .main-content { @apply px-5; }
+    .top-label { @apply mr-auto; }
+  }
+  @media (max-width: 639px) {
+    .topbar { @apply min-h-[64px] gap-2 px-3; }
+    .top-label, .deposit-button { @apply hidden; }
+    .top-actions { @apply flex-1 justify-end gap-1.5; }
+    .search { @apply min-w-0 flex-1; }
+    .balance { @apply px-2 py-2 text-xs; }
+    .balance .icon { @apply hidden; }
+    .avatar-button { @apply h-8 w-8; }
+    .main-content { @apply px-3 py-5; }
+    .hero-banner { @apply min-h-[220px] rounded-2xl; }
+    .hero-copy { @apply max-w-[72%] px-4 py-5; }
+    .hero-copy h1 { @apply text-3xl; }
+    .hero-copy p { @apply text-xs; }
+    .hero-art { @apply w-[72%]; }
+    .game-grid { @apply gap-2.5; }
+    .game-emoji { @apply text-4xl; }
+  }

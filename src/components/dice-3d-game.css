@@ -1,0 +1,11 @@
+.dice-3d-frame { position: relative; display: block; }
+.dice-3d-canvas { position: absolute; top: 0; left: 50%; display: flex; width: 720px; height: calc(100% / var(--dice-scale)); transform: translateX(-50%) scale(var(--dice-scale)); transform-origin: top center; }
+.dice-3d-game { display: flex; width: 100%; height: 100%; min-height: 0; min-width: 0; flex-direction: column; overflow: hidden; background: #050b1a; color: #f4f7ff; }
+.dice-3d-game > div:first-child { position: relative; min-height: 220px; flex: 1 1 auto; }
+.dice-3d-game canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 1024px) {
+  .dice-3d-canvas { position: relative; top: auto; left: auto; width: 100%; height: 100%; transform: none; }
+  .dice-3d-game { flex-direction: row-reverse; }
+  .dice-3d-game > div:first-child { min-width: 0; min-height: 0; }
+  .dice-3d-game > .relative.z-10 { width: 400px; max-height: 100%; margin: 12px 0 12px 24px; flex: none; border-radius: 32px; border: 1px solid rgb(255 255 255 / 12%); }
+}

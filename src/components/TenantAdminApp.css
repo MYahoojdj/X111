@@ -1,0 +1,1905 @@
+.legacy-app.tenant-admin-legacy{min-height:100vh;background:#0c0d11}
+.legacy-column.tenant-admin-column{width:100%;max-width:none;min-height:100vh;margin:0;padding:0;background:#0c0d11}
+.tenant-admin-shell{min-height:100vh;background:radial-gradient(circle at top,rgba(59,130,246,.13),transparent 32%),linear-gradient(180deg,#0e111a,#0c0d11 38%);color:#f4f1ff}
+.tenant-admin-header{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(148,163,184,.16);background:rgba(12,13,17,.92);backdrop-filter:blur(20px)}
+.tenant-admin-header-main{display:flex;min-height:68px;align-items:center;justify-content:space-between;gap:14px;padding:8px clamp(14px,3vw,38px)}
+.tenant-admin-brand{display:flex;min-width:0;align-items:center;gap:10px;border:0;background:transparent;color:#f4f1ff;text-align:left}
+.tenant-admin-brand-mark{display:grid;width:38px;height:38px;flex:none;place-items:center;border:1px solid rgba(43,140,255,.4);border-radius:13px;background:rgba(43,140,255,.16);color:#8fc2ff;font-weight:900}
+.tenant-admin-brand>span:last-child{display:grid;line-height:1.2}
+.tenant-admin-brand small{color:#8fc2ff;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.tenant-admin-brand strong{font-size:15px;letter-spacing:-.02em}
+.tenant-admin-desktop-nav{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(148,163,184,.16);border-radius:999px;background:rgba(23,31,48,.65)}
+.tenant-admin-desktop-nav button,.tenant-admin-mobile-nav button{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;background:transparent;color:#94a3b8;font-size:13px;font-weight:600;transition:.18s}
+.tenant-admin-desktop-nav button{padding:9px 14px}
+.tenant-admin-desktop-nav button:hover,.tenant-admin-mobile-nav button:hover{background:#1b2639;color:#f4f1ff}
+.tenant-admin-desktop-nav button.active{background:#287cff;color:white;box-shadow:0 6px 20px rgba(40,124,255,.22)}
+.tenant-admin-user-menu{display:flex;align-items:center;gap:9px}
+.tenant-admin-role{padding:5px 9px;border:1px solid rgba(43,140,255,.25);border-radius:999px;background:rgba(43,140,255,.1);color:#9bc9ff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.tenant-admin-user-name{max-width:160px;overflow:hidden;color:#cbd5e1;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-user-menu>button{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(148,163,184,.18);border-radius:11px;background:#171f30;color:#dbe4f3;font-size:12px;font-weight:600}
+.tenant-admin-user-menu>button:hover{border-color:#287cff;color:white}
+.tenant-admin-mobile-nav{display:none}
+.tenant-admin-main{width:100%;max-width:1600px;margin:0 auto;padding:clamp(18px,3vw,38px)}
+.tenant-admin-page{display:grid;gap:22px}
+.tenant-admin-hero{display:flex;min-height:190px;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,34px);border:1px solid rgba(59,130,246,.22);border-radius:26px;background:radial-gradient(ellipse at 100% 0,rgba(40,124,255,.19),transparent 45%),linear-gradient(130deg,#111c30,#111827 60%,#101722);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.tenant-admin-hero h1,.tenant-admin-page-heading h1{margin-top:7px;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.tenant-admin-hero>div:first-child>p:last-child,.tenant-admin-page-heading>div>p:last-child{margin-top:9px;color:#94a3b8;font-size:14px}
+.tenant-admin-eyebrow{color:#73b2ff;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.tenant-admin-hero-stats{display:grid;min-width:min(100%,360px);grid-template-columns:repeat(3,minmax(80px,1fr));gap:7px;padding:9px;border:1px solid rgba(148,163,184,.14);border-radius:18px;background:rgba(9,13,24,.55)}
+.tenant-admin-hero-stats>div{display:grid;gap:4px;padding:12px 9px;text-align:center}
+.tenant-admin-hero-stats strong{color:#dbeafe;font-size:23px;font-variant-numeric:tabular-nums}
+.tenant-admin-hero-stats small{color:#8492a8;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tenant-admin-section{display:grid;gap:12px}
+.tenant-admin-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tenant-admin-stat{display:grid;min-height:120px;align-content:start;gap:9px;padding:19px;border:1px solid rgba(148,163,184,.16);border-radius:20px;background:rgba(17,24,39,.84);color:#e2e8f0;text-align:left}
+button.tenant-admin-stat{width:100%;cursor:pointer}
+.tenant-admin-stat.is-clickable{transition:.18s}
+.tenant-admin-stat.is-clickable:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.5);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.tenant-admin-stat>span{color:#94a3b8;font-size:12px}
+.tenant-admin-stat strong{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}
+.tenant-admin-stat small{color:#718096;font-size:11px}
+.tenant-admin-stat .tone-blue{color:#60a5fa}
+.tenant-admin-stat .tone-red{color:#f87171}
+.tenant-admin-stat .tone-green{color:#5eead4}
+.tenant-admin-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tenant-admin-shortcuts button{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid rgba(148,163,184,.15);border-radius:18px;background:rgba(17,24,39,.75);color:#60a5fa;text-align:left}
+.tenant-admin-shortcuts button:hover{border-color:rgba(59,130,246,.45);background:#121c2d}
+.tenant-admin-shortcuts button span{display:grid;flex:1;gap:4px}
+.tenant-admin-shortcuts strong{color:#e2e8f0;font-size:14px}
+.tenant-admin-shortcuts small{color:#8794a8;font-size:12px}
+.tenant-admin-shortcuts button>b{color:#94a3b8;font-size:20px}
+.tenant-admin-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.tenant-admin-refresh{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(148,163,184,.2);border-radius:12px;background:#171f30;color:#dbe4f3;font-size:12px;font-weight:700}
+.tenant-admin-refresh:hover{border-color:#287cff}
+.tenant-admin-directory{display:grid;gap:15px;padding:16px;border:1px solid rgba(38,50,71,.7);border-radius:22px;background:rgba(12,20,39,.8)}
+.tenant-admin-list-toolbar{display:flex;align-items:center;gap:10px}
+.tenant-admin-search{display:flex;min-width:0;flex:1;align-items:center;gap:9px;padding:0 12px;border:1px solid rgba(148,163,184,.18);border-radius:12px;background:#0c111d;color:#7890ae}
+.tenant-admin-search input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:#e2e8f0;font-size:13px}
+.tenant-admin-search input:focus-visible{outline:0}
+.tenant-admin-list-toolbar select{width:auto;min-width:150px;padding:10px 12px;border:1px solid rgba(148,163,184,.18);border-radius:12px;background:#0c111d;color:#dbe4f3;font-size:12px}
+.tenant-admin-filter-pills{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.tenant-admin-filter-pills button{display:flex;align-items:center;gap:7px;flex:none;padding:7px 11px;border:1px solid rgba(148,163,184,.16);border-radius:999px;background:#111827;color:#9aa8bb;font-size:11px;font-weight:600}
+.tenant-admin-filter-pills button.selected{border-color:rgba(43,140,255,.4);background:rgba(40,124,255,.16);color:#a7d0ff}
+.tenant-admin-filter-pills button span{color:#64748b;font-size:10px}
+.tenant-admin-table-wrap{overflow-x:auto;border:1px solid rgba(148,163,184,.14);border-radius:16px}
+.tenant-admin-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+.tenant-admin-table th{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.15);color:#7f8da3;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.tenant-admin-table td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.09);color:#cbd5e1;white-space:nowrap}
+.tenant-admin-table tbody tr:last-child td{border-bottom:0}
+.tenant-admin-table tbody tr:hover{background:rgba(148,163,184,.035)}
+.tenant-admin-identity{display:flex;min-width:200px;align-items:center;gap:10px}
+.tenant-admin-avatar{position:relative;display:grid;width:38px;height:38px;flex:none;place-items:center;overflow:hidden;border:1px solid rgba(59,130,246,.25);border-radius:50%;background:rgba(40,124,255,.12);color:#8fc2ff;font-size:12px;font-weight:800}
+.tenant-admin-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tenant-admin-identity-copy{display:grid;min-width:0;gap:3px}
+.tenant-admin-identity-copy strong{max-width:250px;overflow:hidden;color:#e5eaf2;font-size:12px;text-overflow:ellipsis}
+.tenant-admin-identity-copy small{max-width:260px;overflow:hidden;color:#7f8da3;font-size:10px;text-overflow:ellipsis}
+.tenant-admin-status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.tenant-admin-status.is-active{background:rgba(34,197,94,.12);color:#4ade80}
+.tenant-admin-status.is-revoked{background:rgba(148,163,184,.12);color:#aab4c3}
+.tenant-admin-status.is-banned{margin-left:5px;background:rgba(239,68,68,.13);color:#f87171}
+.tenant-admin-money,.tenant-admin-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.tenant-admin-cashflow{display:grid;gap:3px}
+.tenant-admin-cashflow span{display:flex;justify-content:space-between;gap:12px}
+.tenant-admin-cashflow small{color:#75839a;font-size:9px;text-transform:uppercase}
+.tenant-admin-cards{display:none}
+.tenant-admin-user-card{display:grid;gap:13px;padding:14px;border:1px solid rgba(148,163,184,.15);border-radius:17px;background:#101722}
+.tenant-admin-card-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px;border:1px solid rgba(148,163,184,.1);border-radius:13px;background:rgba(9,13,24,.5)}
+.tenant-admin-card-stats>span{display:grid;gap:4px}
+.tenant-admin-card-stats small,.tenant-admin-card-footer{color:#8492a8;font-size:10px}
+.tenant-admin-card-stats b{color:#dbe4f3;font-size:11px}
+.tenant-admin-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tenant-admin-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#74819a;font-size:12px}
+.tenant-admin-pagination>div{display:flex;align-items:center;gap:10px}
+.tenant-admin-pagination button{padding:7px 10px;border:1px solid rgba(38,50,71,.7);border-radius:8px;background:transparent;color:#f1f5f9;font-size:12px}
+.tenant-admin-pagination button:disabled{opacity:.42}
+.tenant-admin-pagination b{color:#dbe4f3;font-size:10px}
+.tenant-admin-pagination-controls{display:flex!important;align-items:center;gap:5px!important}
+.tenant-admin-pagination-controls select{height:32px;padding:0 8px;border:1px solid rgba(38,50,71,.7);border-radius:8px;background:#0b1121;color:#f1f5f9;font-size:12px}
+.tenant-admin-pagination-controls>button,.tenant-admin-page-numbers button{display:grid;width:32px;height:32px;place-items:center;padding:0}
+.tenant-admin-page-numbers{display:flex;align-items:center;gap:4px}
+.tenant-admin-page-number-wrap{display:flex;align-items:center;gap:4px}
+.tenant-admin-page-number-wrap i{color:#738096;font-style:normal}
+.tenant-admin-page-numbers button.current{border-color:#287cff;background:#287cff;color:white}
+.tenant-admin-page-counter{display:none;color:#dbe4f3;font-size:10px;font-variant-numeric:tabular-nums}
+.tenant-admin-empty,.tenant-admin-loading{padding:36px 16px;color:#94a3b8;text-align:center;font-size:13px}
+.tenant-admin-error{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:13px 15px;border:1px solid rgba(248,113,113,.25);border-radius:13px;background:rgba(127,29,29,.18);color:#fca5a5;font-size:12px}
+.tenant-admin-error button{padding:7px 10px;border:1px solid rgba(248,113,113,.3);border-radius:9px;background:rgba(127,29,29,.25);color:#fecaca;font-weight:700}
+.tenant-admin-finance-tabs{display:flex;width:fit-content;align-items:center;gap:4px;padding:4px;border:1px solid rgba(38,50,71,.7);border-radius:999px;background:rgba(12,20,39,.7)}
+.tenant-admin-finance-tabs>button{display:flex;align-items:center;gap:8px;padding:8px 20px;border:0;border-radius:999px;background:transparent;color:#74819a;font-size:14px;font-weight:500}
+.tenant-admin-finance-tabs>button.selected{background:#287cff;color:white;box-shadow:none}
+.tenant-admin-finance-tabs>button span{min-width:18px;margin-left:2px;padding:1px 8px;border-radius:999px;background:rgba(148,163,184,.12);color:inherit;font-size:11px;font-variant-numeric:tabular-nums}
+.tenant-admin-finance-tabs>button.selected span{background:rgba(0,0,0,.15)}
+.tenant-admin-readonly-note{margin:0 8px 0 5px;padding:5px 8px;border:1px solid rgba(148,163,184,.14);border-radius:999px;color:#94a3b8;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tenant-admin-finance-filters{display:flex;max-width:100%;gap:0;overflow-x:auto;padding:4px;border:1px solid rgba(38,50,71,.7);border-radius:999px;background:rgba(12,20,39,.7);scrollbar-width:none}
+.tenant-admin-finance-filters button{display:flex;flex:none;align-items:center;gap:7px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:#74819a;font-size:12px;font-weight:500}
+.tenant-admin-finance-filters button.selected{background:#287cff;color:#fff}
+.tenant-admin-finance-filters button span{flex:none;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.12);color:#74819a;font-size:10px;font-variant-numeric:tabular-nums}
+.tenant-admin-finance-filters button.selected span{background:rgba(0,0,0,.15);color:#fff}
+.tenant-admin-finance-table td{vertical-align:middle}
+.tenant-admin-finance-table td:first-child{color:#94a3b8;font-size:10px}
+.tenant-admin-cell-sub{display:block;margin-top:3px;color:#7f8da3;font-size:10px}
+.tenant-admin-destination{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.tenant-admin-muted{color:#64748b}
+.tenant-admin-finance-status{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:0;text-transform:capitalize}
+.tenant-admin-finance-status.success{border-color:rgba(34,197,94,.16);background:rgba(34,197,94,.11);color:#4ade80}
+.tenant-admin-finance-status.pending{border-color:rgba(245,158,11,.16);background:rgba(245,158,11,.1);color:#fbbf24}
+.tenant-admin-finance-status.failed{border-color:rgba(248,113,113,.16);background:rgba(248,113,113,.1);color:#f87171}
+.tenant-admin-finance-status.held{border-color:rgba(168,85,247,.2);background:rgba(168,85,247,.12);color:#c084fc}
+.tenant-admin-proof-button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(59,130,246,.23);border-radius:9px;background:rgba(40,124,255,.12);color:#9bc9ff;font-size:10px;font-weight:700}
+.tenant-admin-proof-button:hover{border-color:rgba(59,130,246,.55);background:rgba(40,124,255,.2)}
+.tenant-admin-table-wrap.is-loading,.tenant-admin-finance-cards.is-loading{opacity:.55}
+.tenant-admin-finance-cards{display:none}
+.tenant-admin-modal-backdrop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(3,7,14,.78);backdrop-filter:blur(8px)}
+.tenant-admin-proof-modal{display:grid;width:min(100%,900px);max-height:min(90vh,900px);gap:14px;overflow:auto;padding:18px;border:1px solid rgba(148,163,184,.2);border-radius:20px;background:#101722;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.tenant-admin-proof-modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tenant-admin-proof-modal h2{margin-top:4px;color:#f1f5f9;font-size:20px}
+.tenant-admin-proof-modal header>button{display:grid;width:36px;height:36px;place-items:center;border:1px solid rgba(148,163,184,.17);border-radius:10px;background:#171f30;color:#cbd5e1}
+.tenant-admin-proof-modal>img{max-width:100%;max-height:72vh;margin:auto;border-radius:12px;object-fit:contain}
+.tenant-admin-settings-card{display:grid;gap:22px;padding:clamp(18px,3vw,28px);border:1px solid rgba(148,163,184,.15);border-radius:22px;background:rgba(17,24,39,.82)}
+.tenant-admin-settings-intro{display:flex;align-items:center;gap:13px}
+.tenant-admin-settings-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border:1px solid rgba(59,130,246,.24);border-radius:14px;background:rgba(40,124,255,.12);color:#8fc2ff}
+.tenant-admin-settings-intro h2{color:#e5eaf2;font-size:16px;font-weight:750}
+.tenant-admin-settings-intro p{margin-top:5px;color:#8794a8;font-size:12px}
+.tenant-admin-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tenant-admin-settings-grid label{display:grid;gap:7px;color:#aab4c3;font-size:11px;font-weight:700}
+.tenant-admin-settings-grid input{width:100%;padding:11px 12px;border:1px solid rgba(148,163,184,.18);border-radius:11px;outline:none;background:#0c111d;color:#e2e8f0;font-size:13px}
+.tenant-admin-settings-grid input:focus{border-color:rgba(59,130,246,.6);box-shadow:0 0 0 3px rgba(40,124,255,.12)}
+.tenant-admin-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid rgba(148,163,184,.12)}
+.tenant-admin-settings-footer p{color:#7f8da3;font-size:11px}
+.tenant-admin-save-button{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(59,130,246,.34);border-radius:10px;background:#287cff;color:white;font-size:11px;font-weight:800}
+.tenant-admin-save-button:disabled{cursor:wait;opacity:.65}
+.tenant-admin-success{margin-bottom:14px;padding:12px 14px;border:1px solid rgba(34,197,94,.22);border-radius:12px;background:rgba(22,101,52,.17);color:#86efac;font-size:12px}
+@media(max-width:900px){.tenant-admin-desktop-nav{gap:0}.tenant-admin-desktop-nav button{padding:9px 10px;font-size:11px}.tenant-admin-user-name{display:none}}
+@media(max-width:700px){.tenant-admin-header-main{min-height:60px;padding:7px 14px}.tenant-admin-brand-mark{width:34px;height:34px}.tenant-admin-desktop-nav{display:none}.tenant-admin-mobile-nav{display:flex;gap:7px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}.tenant-admin-mobile-nav button{flex:none;padding:7px 12px;border:1px solid rgba(148,163,184,.15);background:rgba(17,24,39,.8);font-size:11px}.tenant-admin-mobile-nav button.active{border-color:rgba(43,140,255,.35);background:rgba(40,124,255,.15);color:#a7d0ff}.tenant-admin-main{padding:17px 14px 26px}.tenant-admin-hero{display:grid;gap:20px;min-height:0;padding:21px;border-radius:20px}.tenant-admin-hero-stats{min-width:0}.tenant-admin-hero-stats>div{padding:8px 5px}.tenant-admin-hero-stats strong{font-size:19px}.tenant-admin-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tenant-admin-stat{min-height:105px;padding:14px;border-radius:16px}.tenant-admin-stat strong{font-size:22px}.tenant-admin-shortcuts{grid-template-columns:1fr;gap:9px}.tenant-admin-page-heading{align-items:flex-start}.tenant-admin-page-heading h1{font-size:27px}.tenant-admin-refresh{padding:9px}.tenant-admin-list-toolbar{align-items:stretch;flex-direction:column}.tenant-admin-list-toolbar select{width:100%}.tenant-admin-directory{gap:12px;padding:12px;border-radius:18px}.tenant-admin-table-wrap{display:none}.tenant-admin-cards{display:grid;grid-template-columns:1fr;gap:9px}.tenant-admin-identity{min-width:0}.tenant-admin-identity-copy strong,.tenant-admin-identity-copy small{max-width:calc(100vw - 120px)}.tenant-admin-pagination{font-size:10px}.tenant-admin-page-numbers{display:none}.tenant-admin-page-counter{display:inline}.tenant-admin-finance-tabs{width:100%;justify-content:center}.tenant-admin-finance-tabs>button{flex:1;justify-content:center;padding:9px 8px}.tenant-admin-readonly-note{margin-right:4px}.tenant-admin-finance-filters{width:100%}.tenant-admin-finance-cards{display:grid;gap:9px;padding-bottom:58px}.tenant-admin-finance-card{display:grid;gap:13px;padding:13px;border:1px solid rgba(148,163,184,.14);border-radius:16px;background:#101722}.tenant-admin-finance-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tenant-admin-finance-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:11px;border:1px solid rgba(148,163,184,.1);border-radius:12px;background:rgba(9,13,24,.5)}.tenant-admin-finance-card-grid span{display:grid;min-width:0;gap:4px}.tenant-admin-finance-card-grid small{color:#8492a8;font-size:9px}.tenant-admin-finance-card-grid b{overflow:hidden;color:#dbe4f3;font-size:10px;text-overflow:ellipsis}.tenant-admin-settings-grid{grid-template-columns:1fr;gap:13px}.tenant-admin-settings-footer{align-items:stretch;flex-direction:column}.tenant-admin-settings-footer p{line-height:1.5}.tenant-admin-save-button{justify-content:center}}
+@media(max-width:380px){.tenant-admin-user-menu{gap:5px}.tenant-admin-role{padding:4px 6px;font-size:8px}.tenant-admin-user-menu>button{padding:7px}.tenant-admin-user-menu>button span{display:none}.tenant-admin-stats-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.tenant-admin-pagination-controls{flex:none;gap:4px!important}.tenant-admin-pagination-controls select{max-width:82px;padding:0 5px}.tenant-admin-page-counter{min-width:36px;flex:none;text-align:center;white-space:nowrap}}
+@media(max-width:700px){.tenant-admin-pagination>span{display:block;flex:1 1 auto;min-width:70px;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tenant-admin-pagination{flex-direction:row;flex-wrap:nowrap;justify-content:space-between}.tenant-admin-pagination-controls{flex:none}}
+
+.tenant-admin-shell{background:radial-gradient(circle at top,rgba(59,130,246,.14),transparent 32%),linear-gradient(180deg,rgba(15,23,42,.22) 0%,transparent 28%),#030712}
+.tenant-admin-header{border-bottom-color:rgba(38,50,71,.7);background:rgba(3,7,18,.9)}
+.tenant-admin-header-main{height:56px;min-height:56px;gap:12px;padding:0 16px}
+.tenant-admin-header-left{display:flex;min-width:0;align-items:center;gap:16px}
+.tenant-admin-brand{flex:none;gap:10px;color:#2f80ff}
+.tenant-admin-brand-mark{width:32px;height:32px;border:1px solid rgba(47,128,255,.3);border-radius:12px;background:rgba(47,128,255,.1);color:#2f80ff;font-size:14px}
+.tenant-admin-brand>span:last-child{display:none;line-height:1.15}
+.tenant-admin-brand small{color:rgba(47,128,255,.8);font-size:12px;letter-spacing:.22em}
+.tenant-admin-brand strong{color:#eff1f5;font-size:16px;letter-spacing:-.025em}
+.tenant-admin-desktop-nav{display:none;gap:4px;padding:4px;border-color:rgba(27,34,57,.7);background:rgba(11,17,33,.7)}
+.tenant-admin-desktop-nav button{padding:8px 16px;border:0;background:transparent;color:#778196;font-size:14px;font-weight:400}
+.tenant-admin-desktop-nav button:hover{background:#20283d;color:#eff1f5}
+.tenant-admin-desktop-nav button.active{background:#2f80ff;color:#fff;box-shadow:none;font-weight:500}
+.tenant-admin-mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
+.tenant-admin-mobile-nav::-webkit-scrollbar{display:none}
+.tenant-admin-mobile-nav button{flex:none;padding:6px 12px;border:1px solid rgba(27,34,57,.7);background:rgba(11,17,33,.8);color:#778196;font-size:12px;font-weight:500}
+.tenant-admin-mobile-nav button:hover{background:#20283d;color:#eff1f5}
+.tenant-admin-mobile-nav button.active{border-color:rgba(47,128,255,.4);background:rgba(47,128,255,.1);color:#2f80ff}
+.tenant-admin-user-menu{position:relative;display:flex;flex:none;align-items:center}
+.tenant-admin-user-avatar,.tenant-admin-user-dropdown-avatar{display:grid;width:36px;height:36px;flex:none;place-items:center;border:1px solid rgba(47,128,255,.3);border-radius:50%;background:rgba(47,128,255,.1);color:#2f80ff;font-size:14px;font-weight:700}
+.tenant-admin-user-menu>.tenant-admin-user-avatar{display:grid;width:36px;height:36px;padding:0;border:1px solid rgba(47,128,255,.3);border-radius:50%;background:rgba(47,128,255,.1);color:#2f80ff;font-size:14px;font-weight:700;transition:background-color .18s}
+.tenant-admin-user-menu>.tenant-admin-user-avatar:hover{border-color:rgba(47,128,255,.3);background:rgba(47,128,255,.2);color:#2f80ff}
+.tenant-admin-user-menu>.tenant-admin-user-avatar:focus-visible{outline:2px solid rgba(47,128,255,.4);outline-offset:2px}
+.tenant-admin-user-dropdown{position:absolute;top:44px;right:0;z-index:50;width:240px;overflow:hidden;border:1px solid rgba(27,34,57,.7);border-radius:20px;background:#101827;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.tenant-admin-user-dropdown-header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid rgba(27,34,57,.6)}
+.tenant-admin-user-dropdown-avatar{width:40px;height:40px}
+.tenant-admin-user-dropdown-header>span:last-child{display:grid;min-width:0;gap:5px}
+.tenant-admin-user-dropdown-header strong{overflow:hidden;color:#eff1f5;font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-user-dropdown-header small{width:max-content;padding:2px 8px;border:1px solid rgba(27,34,57,.8);border-radius:999px;background:rgba(11,17,33,.85);color:#778196;font-size:11px;text-transform:capitalize}
+.tenant-admin-user-dropdown-actions{padding:8px}
+.tenant-admin-user-dropdown-actions button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:#f87171;font-size:14px;text-align:left;transition:background-color .18s}
+.tenant-admin-user-dropdown-actions button:hover{background:rgba(239,68,68,.1)}
+.tenant-admin-user-dropdown-actions button:disabled{opacity:.5}
+.tenant-admin-user-dropdown-actions svg{width:16px;height:16px;flex:none}
+.tenant-admin-main{width:100%;max-width:none;padding:16px 12px}
+.tenant-admin-pagination{position:sticky;bottom:12px;z-index:10;align-self:end;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid rgba(38,50,71,.7);border-radius:16px;background:rgba(23,24,31,.9);color:#74819a;font-size:12px;box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.tenant-admin-pagination>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-pagination-controls select{height:32px;border-color:rgba(27,34,57,.8);background:#0b1121;color:#eff1f5}
+.tenant-admin-pagination-controls>button,.tenant-admin-page-numbers button{height:32px;min-width:32px;border-color:rgba(27,34,57,.8);border-radius:8px;background:transparent;color:#eff1f5}
+.tenant-admin-pagination-controls>button:hover,.tenant-admin-page-numbers button:hover{background:#20283d}
+.tenant-admin-page-numbers button.current{border-color:#2f80ff;background:#2f80ff;color:#fff}
+@media(min-width:640px){.tenant-admin-brand>span:last-child{display:grid}.tenant-admin-main{padding:24px 20px}}
+@media(min-width:768px){.tenant-admin-header-main{height:64px;min-height:64px;padding:0 32px}.tenant-admin-brand-mark{width:36px;height:36px;border-radius:16px}.tenant-admin-desktop-nav{display:flex}.tenant-admin-mobile-nav{display:none}.tenant-admin-main{padding:32px}}
+@media(min-width:901px){.tenant-admin-header-main{position:relative}.tenant-admin-desktop-nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:639px){.tenant-admin-header-main{height:56px;min-height:56px}.tenant-admin-brand>span:last-child{display:none}}
+@media(max-width:380px){.tenant-admin-pagination>span{max-width:100%}}
+.tenant-admin-role-label{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid rgba(27,34,57,.8);border-radius:999px;background:rgba(11,17,33,.85);color:#aeb8cb;font-size:10px;font-weight:700;text-transform:capitalize}
+.tenant-admin-role-label.is-admin{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.08);color:#fbbf24}
+.tenant-admin-role-label.is-superadmin{border-color:rgba(47,128,255,.3);background:rgba(47,128,255,.1);color:#60a5fa}
+.tenant-admin-role-select{min-width:112px;padding:7px 9px;border:1px solid rgba(47,128,255,.25);border-radius:10px;background:#0b1121;color:#dbe4f3;font-size:11px;text-transform:capitalize}
+.tenant-admin-role-select:disabled{cursor:not-allowed;opacity:.55}
+.tenant-admin-review-actions{display:flex;align-items:center;gap:6px}
+.tenant-admin-review-actions button,.tenant-admin-review-modal-actions button{padding:7px 10px;border:1px solid transparent;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap}
+.tenant-admin-review-actions .is-confirm,.tenant-admin-review-modal-actions .is-confirm{border-color:rgba(34,197,94,.22);background:rgba(34,197,94,.12);color:#4ade80}
+.tenant-admin-review-actions .is-reject,.tenant-admin-review-modal-actions .is-reject{border-color:rgba(239,68,68,.22);background:rgba(239,68,68,.12);color:#f87171}
+.tenant-admin-review-actions button:hover,.tenant-admin-review-modal-actions button:hover{filter:brightness(1.2)}
+.tenant-admin-review-modal{width:min(100%,520px)}
+.tenant-admin-review-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid rgba(148,163,184,.12);border-radius:13px;background:rgba(9,13,24,.55)}
+.tenant-admin-review-summary .tenant-admin-identity{min-width:0}
+.tenant-admin-review-summary>strong{color:#eff1f5;font-size:16px;white-space:nowrap}
+.tenant-admin-review-reason{display:grid;gap:8px;color:#cbd5e1;font-size:12px;font-weight:600}
+.tenant-admin-review-reason>span{color:#778196;font-size:10px;font-weight:400}
+.tenant-admin-review-reason textarea{width:100%;resize:vertical;padding:11px 12px;border:1px solid rgba(148,163,184,.18);border-radius:11px;outline:none;background:#0b1121;color:#eff1f5;font:inherit;font-weight:400}
+.tenant-admin-review-reason textarea:focus{border-color:rgba(47,128,255,.6)}
+.tenant-admin-review-modal-actions{display:flex;justify-content:flex-end;gap:8px}
+.tenant-admin-review-modal-actions .tenant-admin-review-cancel{border-color:rgba(148,163,184,.2);background:#171f30;color:#cbd5e1}
+.tenant-admin-review-modal-actions button:disabled{cursor:wait;opacity:.55}
+.tenant-admin-settings-grid input[readonly]{cursor:default;opacity:.76}
+@media(max-width:700px){.tenant-admin-list-toolbar select{width:100%}.tenant-admin-review-actions{flex-wrap:wrap}.tenant-admin-role-select{max-width:100%}}
+.tenant-payment-heading{display:flex;min-height:158px;align-items:flex-end;justify-content:space-between;gap:22px;padding:26px 24px;border:1px solid rgba(59,130,246,.2);border-radius:26px;background:radial-gradient(ellipse at 100% 0,rgba(40,124,255,.13),transparent 45%),linear-gradient(130deg,#0d1425,#0b1121 70%);box-shadow:0 18px 55px rgba(0,0,0,.12)}
+.tenant-payment-heading h1{margin-top:8px;color:#f4f1ff;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.tenant-payment-heading>div:first-child>p:last-child{max-width:680px;margin-top:8px;color:#94a3b8;font-size:13px;line-height:1.6}
+.tenant-payment-heading-actions{display:flex;flex:none;align-items:center;gap:9px}
+.tenant-payment-heading-actions .tenant-admin-refresh{min-height:44px}
+.tenant-payment-add-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 20px;border:0;border-radius:16px;background:#287cff;color:#fff;font-size:12px;font-weight:800;box-shadow:0 8px 22px rgba(40,124,255,.2)}
+.tenant-payment-add-button:hover{background:#3b8bff}
+.tenant-payment-account-list{display:grid;gap:16px}
+.tenant-payment-account-card{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:24px;padding:20px;border:1px solid rgba(148,163,184,.15);border-radius:23px;background:rgba(12,18,34,.9);transition:border-color .18s,opacity .18s}
+.tenant-payment-account-card:hover{border-color:rgba(59,130,246,.25)}
+.tenant-payment-account-card.is-inactive{opacity:.72}
+.tenant-payment-account-copy{min-width:0;flex:1}
+.tenant-payment-badges{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.tenant-payment-gateway,.tenant-payment-priority,.tenant-payment-flow{display:inline-flex;min-height:24px;align-items:center;padding:4px 11px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap}
+.tenant-payment-gateway.jazzcash{background:rgba(239,68,68,.15);color:#f87171}
+.tenant-payment-gateway.easypaisa{background:rgba(34,197,94,.14);color:#4ade80}
+.tenant-payment-gateway.usdt{background:rgba(20,184,166,.15);color:#2dd4bf}
+.tenant-payment-gateway.eth{background:rgba(59,130,246,.15);color:#60a5fa}
+.tenant-payment-gateway.other{background:rgba(148,163,184,.12);color:#cbd5e1}
+.tenant-payment-priority{border-color:rgba(148,163,184,.16);background:#0b1121;color:#b2bdce;font-weight:500}
+.tenant-payment-flow.deposit{background:rgba(40,124,255,.15);color:#60a5fa}
+.tenant-payment-flow.withdrawal{background:rgba(168,85,247,.16);color:#c084fc}
+.tenant-payment-account-copy h2{margin-top:15px;color:#f4f1ff;font-size:16px;font-weight:700}
+.tenant-payment-account-copy>p{margin-top:5px;overflow-wrap:anywhere;color:#8492a8;font-size:12px}
+.tenant-payment-usage{width:min(100%,300px);flex:none;padding:14px 15px;border:1px solid rgba(148,163,184,.12);border-radius:17px;background:rgba(5,10,24,.55)}
+.tenant-payment-usage>div:first-child{display:flex;justify-content:space-between;gap:8px;color:#8b9bb2;font-size:9px}
+.tenant-payment-usage>div:first-child span:last-child{color:#a5bad7;font-variant-numeric:tabular-nums}
+.tenant-payment-progress{height:7px;margin-top:10px;overflow:hidden;border-radius:999px;background:#1b263c}
+.tenant-payment-progress>span{display:block;height:100%;border-radius:inherit;background:#287cff;transition:width .2s}
+.tenant-payment-progress>span.near-limit{background:#ef4444}
+.tenant-payment-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:13px}
+.tenant-payment-actions button{display:inline-flex;min-height:28px;align-items:center;justify-content:center;gap:5px;padding:5px 9px;border:1px solid rgba(148,163,184,.1);border-radius:9px;background:#171f30;color:#cbd5e1;font-size:9px;font-weight:650;white-space:nowrap}
+.tenant-payment-actions button:hover{border-color:rgba(59,130,246,.35);background:#1c2b45}
+.tenant-payment-actions button:disabled{cursor:wait;opacity:.5}
+.tenant-payment-actions button.tenant-payment-toggle.active{border-color:rgba(34,197,94,.08);background:rgba(34,197,94,.13);color:#4ade80}
+.tenant-payment-actions button.tenant-payment-toggle:not(.active){border-color:rgba(239,68,68,.12);background:rgba(239,68,68,.1);color:#f87171}
+.tenant-payment-actions button.tenant-payment-toggle.active:hover{border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.12);color:#f87171}
+.tenant-payment-actions button.tenant-payment-toggle:not(.active):hover{border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.12);color:#4ade80}
+.tenant-payment-actions button.danger{margin-left:auto;border-color:rgba(239,68,68,.12);background:transparent;color:#f87171}
+.tenant-payment-actions button.danger:hover{background:rgba(239,68,68,.12)}
+.tenant-payment-usage>small{display:block;margin-top:9px;color:#75839a;font-size:9px}
+.tenant-payment-empty{padding:42px 20px;border:1px dashed rgba(148,163,184,.2);border-radius:22px;background:rgba(17,24,39,.55);color:#94a3b8;text-align:center;font-size:13px}
+.tenant-payment-empty button{margin-left:7px;border:0;background:transparent;color:#60a5fa;text-decoration:underline}
+.tenant-payment-form-modal{width:min(100%,820px)}
+.tenant-payment-form-intro{margin-top:-5px;color:#94a3b8;font-size:12px}
+.tenant-payment-form{display:grid;gap:22px}
+.tenant-payment-form>section{display:grid;gap:13px;padding-bottom:20px;border-bottom:1px solid rgba(148,163,184,.12)}
+.tenant-payment-form>section h3{color:#e5eaf2;font-size:15px;font-weight:750}
+.tenant-payment-form>section>p{margin-top:-9px;color:#8492a8;font-size:11px;line-height:1.55}
+.tenant-payment-form label{display:grid;gap:6px;color:#dbe4f3;font-size:11px;font-weight:650}
+.tenant-payment-form label>small,.tenant-payment-hint{color:#75839a;font-size:9px;font-weight:400}
+.tenant-payment-form input:not([type=checkbox]),.tenant-payment-form select,.tenant-payment-form textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid rgba(148,163,184,.18);border-radius:10px;outline:none;background:#0b1121;color:#eff1f5;font:inherit;font-size:12px;font-weight:400}
+.tenant-payment-form textarea{resize:vertical}
+.tenant-payment-form input:focus,.tenant-payment-form select:focus,.tenant-payment-form textarea:focus{border-color:rgba(47,128,255,.65)}
+.tenant-payment-gateway-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tenant-payment-gateway-grid button{display:grid;gap:5px;padding:11px;border:1px solid rgba(148,163,184,.16);border-radius:12px;background:#0b1121;color:#cbd5e1;text-align:left}
+.tenant-payment-gateway-grid button.selected{border-color:#287cff;background:rgba(40,124,255,.12);color:#9bc9ff}
+.tenant-payment-gateway-grid button:disabled{cursor:not-allowed;opacity:.72}
+.tenant-payment-gateway-grid strong{font-size:11px}
+.tenant-payment-gateway-grid small{color:#8492a8;font-size:8px;text-transform:uppercase;letter-spacing:.1em}
+.tenant-payment-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tenant-payment-form-grid>label{min-width:0}
+.tenant-payment-qr-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.tenant-payment-qr-preview{display:grid;width:54px;height:54px;flex:none;place-items:center;overflow:hidden;border:1px solid rgba(148,163,184,.17);border-radius:13px;background:#0b1121;color:#75839a;font-size:8px;text-transform:uppercase}
+.tenant-payment-qr-preview img{width:100%;height:100%;object-fit:cover}
+.tenant-payment-qr-row button{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(148,163,184,.15);border-radius:9px;background:#171f30;color:#cbd5e1;font-size:10px}
+.tenant-payment-qr-row button.subtle{border-color:transparent;background:transparent;color:#f87171}
+.tenant-payment-checkbox{display:flex!important;min-height:43px;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(148,163,184,.14);border-radius:11px;background:rgba(9,13,24,.5)}
+.tenant-payment-checkbox input[type=checkbox]{width:15px;height:15px;accent-color:#287cff}
+.tenant-payment-form-error{padding:10px 12px;border:1px solid rgba(248,113,113,.2);border-radius:10px;background:rgba(127,29,29,.16);color:#fca5a5;font-size:11px}
+.tenant-payment-form-actions{display:flex;justify-content:flex-end;gap:8px}
+.tenant-payment-form-actions button{display:inline-flex;min-height:38px;align-items:center;justify-content:center;gap:7px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:#287cff;color:white;font-size:11px;font-weight:700}
+.tenant-payment-form-actions button.cancel{border-color:rgba(148,163,184,.18);background:#171f30;color:#cbd5e1}
+.tenant-payment-form-actions button:disabled{cursor:wait;opacity:.55}
+@media(max-width:700px){.tenant-payment-heading{min-height:0;align-items:stretch;flex-direction:column;padding:20px}.tenant-payment-heading h1{font-size:26px}.tenant-payment-heading-actions{justify-content:flex-start;flex-wrap:wrap}.tenant-payment-account-card{align-items:stretch;flex-direction:column;gap:15px;padding:15px}.tenant-payment-usage{width:100%}.tenant-payment-gateway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tenant-payment-form-grid{grid-template-columns:1fr}.tenant-payment-form-modal{max-height:94vh;padding:14px}}
+.tenant-admin-skeleton-shape{display:block;height:12px;max-width:100%;border-radius:999px;background:linear-gradient(100deg,rgba(148,163,184,.07) 20%,rgba(148,163,184,.16) 38%,rgba(148,163,184,.07) 56%);background-size:220% 100%;animation:tenant-admin-skeleton-shimmer 1.4s ease-in-out infinite}
+.tenant-admin-skeleton-shape.is-eyebrow{width:138px;height:9px}
+.tenant-admin-skeleton-shape.is-title{width:min(280px,70vw);height:34px;margin-top:8px;border-radius:10px}
+.tenant-admin-skeleton-shape.is-description{width:min(390px,78vw);height:12px;margin-top:9px}
+.tenant-admin-skeleton-shape.is-label{width:72px;height:9px}
+.tenant-admin-skeleton-shape.is-value{width:95px;height:24px}
+.tenant-admin-skeleton-shape.is-icon{width:38px;height:38px;flex:none;border-radius:12px}
+.tenant-admin-skeleton-shape.is-arrow{width:15px;height:15px;flex:none}
+.tenant-admin-skeleton-shape.is-button{width:104px;height:42px;flex:none;border-radius:12px}
+.tenant-admin-skeleton-shape.is-pill{width:76px;height:28px;flex:none}
+.tenant-admin-skeleton-shape.is-pill.is-small{width:65px}
+.tenant-admin-skeleton-shape.is-search{height:46px;flex:1;border-radius:12px}
+.tenant-admin-skeleton-shape.is-select{width:165px;height:42px;flex:none;border-radius:12px}
+.tenant-admin-skeleton-shape.is-cell{height:11px;width:78%;border-radius:6px}
+.tenant-admin-skeleton-shape.is-avatar{width:38px;height:38px;flex:none;border-radius:50%}
+.tenant-admin-skeleton-shape.is-user-name{width:160px;height:12px}
+.tenant-admin-skeleton-shape.is-detail{width:85%;height:10px}
+.tenant-admin-skeleton-shape.is-account-name{width:min(240px,70%);height:17px;margin-top:17px;border-radius:7px}
+.tenant-admin-skeleton-shape.is-account-detail{width:min(320px,80%);height:11px;margin-top:8px}
+.tenant-admin-skeleton-shape.is-progress{width:100%;height:7px;margin-top:10px}
+.tenant-admin-skeleton-shape.is-settings-icon{width:48px;height:48px;flex:none;border-radius:14px}
+.tenant-admin-skeleton-shape.is-input{width:100%;height:48px;border-radius:11px}
+.tenant-admin-skeleton-page{gap:22px}
+.tenant-admin-skeleton-hero{display:flex;min-height:190px;align-items:center;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,34px);border:1px solid rgba(59,130,246,.18);border-radius:26px;background:linear-gradient(130deg,#111c30,#111827 60%,#101722)}
+.tenant-admin-skeleton-copy{display:grid;align-content:center;justify-items:start}
+.tenant-admin-skeleton-hero-stats{display:grid;min-width:min(100%,360px);grid-template-columns:repeat(3,minmax(80px,1fr));gap:7px;padding:9px;border:1px solid rgba(148,163,184,.12);border-radius:18px;background:rgba(9,13,24,.55)}
+.tenant-admin-skeleton-hero-stats>div{display:grid;justify-items:center;gap:8px;padding:12px 9px}
+.tenant-admin-skeleton-section{display:grid;gap:12px}
+.tenant-admin-skeleton-section>.tenant-admin-skeleton-shape{width:130px}
+.tenant-admin-skeleton-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tenant-admin-skeleton-stat-grid article{display:grid;min-height:120px;align-content:start;justify-items:start;gap:13px;padding:19px;border:1px solid rgba(148,163,184,.13);border-radius:20px;background:rgba(17,24,39,.84)}
+.tenant-admin-skeleton-stat-grid .is-value{height:27px}
+.tenant-admin-skeleton-stat-grid .is-description{width:80%;margin:0}
+.tenant-admin-skeleton-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tenant-admin-skeleton-shortcuts article{display:flex;align-items:center;gap:13px;padding:17px;border:1px solid rgba(148,163,184,.13);border-radius:18px;background:rgba(17,24,39,.75)}
+.tenant-admin-skeleton-shortcuts article>div{display:grid;flex:1;gap:8px}
+.tenant-admin-skeleton-shortcuts article .is-description{width:75%;margin:0}
+.tenant-admin-skeleton-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.tenant-admin-skeleton-directory{gap:15px}
+.tenant-admin-skeleton-toolbar{display:flex;align-items:center;gap:10px}
+.tenant-admin-skeleton-pills{display:flex;gap:7px}
+.tenant-admin-skeleton-user-table{overflow:hidden;border:1px solid rgba(148,163,184,.12);border-radius:16px}
+.tenant-admin-skeleton-user-row{display:grid;grid-template-columns:minmax(170px,1.6fr) repeat(6,minmax(55px,1fr));align-items:center;gap:14px;min-height:60px;padding:0 14px;border-bottom:1px solid rgba(148,163,184,.08)}
+.tenant-admin-skeleton-user-row:last-child{border-bottom:0}
+.tenant-admin-skeleton-user-row.is-header{min-height:44px;background:rgba(9,13,24,.25)}
+.tenant-admin-skeleton-user-row.is-header .is-cell{height:8px;width:60%}
+.tenant-admin-skeleton-user-row .is-column-0{width:80%}
+.tenant-admin-skeleton-user-row .is-column-1,.tenant-admin-skeleton-user-row .is-column-6{width:62%}
+.tenant-admin-skeleton-user-cards{display:none}
+.tenant-admin-skeleton-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid rgba(27,34,57,.75);border-radius:16px;background:rgba(13,18,34,.72)}
+.tenant-admin-skeleton-pagination .is-description{width:110px;margin:0}
+.tenant-admin-skeleton-pagination .is-button{width:180px;height:38px}
+.tenant-admin-skeleton-finance{width:100%}
+.tenant-admin-skeleton-finance-table{overflow:hidden;border:1px solid rgba(148,163,184,.12);border-radius:16px}
+.tenant-admin-skeleton-finance-row{display:grid;grid-template-columns:1fr 1.7fr 1.2fr .7fr .7fr .7fr .6fr .9fr;align-items:center;gap:12px;min-height:68px;padding:0 14px;border-bottom:1px solid rgba(148,163,184,.08)}
+.tenant-admin-skeleton-finance-row:last-child{border-bottom:0}
+.tenant-admin-skeleton-finance-row.is-header{min-height:44px;background:rgba(9,13,24,.25)}
+.tenant-admin-skeleton-finance-row.is-header .is-cell{height:8px;width:70%}
+.tenant-admin-skeleton-finance-row .is-column-1{width:60%}
+.tenant-admin-skeleton-finance-row .is-column-3,.tenant-admin-skeleton-finance-row .is-column-6{width:55%}
+.tenant-admin-skeleton-finance-cards{display:none}
+.tenant-admin-skeleton-accounts .tenant-payment-account-card{min-height:156px}
+.tenant-admin-skeleton-accounts .tenant-payment-usage>div:first-child{align-items:center}
+.tenant-admin-skeleton-accounts .tenant-payment-usage>div:first-child .is-detail{width:65px}
+.tenant-admin-skeleton-accounts .tenant-payment-usage>div:first-child .is-short{width:100px}
+.tenant-admin-skeleton-account-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.tenant-admin-skeleton-account-actions .is-button{width:56px;height:29px;border-radius:9px}
+.tenant-admin-skeleton-settings{min-height:330px}
+.tenant-admin-skeleton-settings-copy{display:grid;gap:8px}
+.tenant-admin-skeleton-settings-copy .is-description{width:min(360px,65vw);margin:0}
+.tenant-admin-skeleton-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tenant-admin-skeleton-settings-grid>div{display:grid;gap:8px}
+.tenant-admin-skeleton-settings-grid .is-label{width:95px}
+.tenant-admin-skeleton-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid rgba(148,163,184,.12)}
+.tenant-admin-skeleton-settings-footer .is-description{width:min(300px,60%);margin:0}
+.tenant-admin-skeleton-settings-footer .is-button{width:138px;height:42px}
+.tenant-admin-skeleton-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes tenant-admin-skeleton-shimmer{to{background-position-x:-220%}}
+@media(prefers-reduced-motion:reduce){.tenant-admin-skeleton-shape{animation:none}}
+@media(max-width:700px){.tenant-admin-skeleton-hero{min-height:0;align-items:stretch;flex-direction:column;padding:21px;border-radius:20px}.tenant-admin-skeleton-hero-stats{min-width:0}.tenant-admin-skeleton-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tenant-admin-skeleton-stat-grid article{min-height:105px;padding:14px;border-radius:16px}.tenant-admin-skeleton-shortcuts{grid-template-columns:1fr;gap:9px}.tenant-admin-skeleton-page-heading{align-items:flex-start}.tenant-admin-skeleton-toolbar{align-items:stretch;flex-direction:column}.tenant-admin-skeleton-toolbar .is-select{width:100%}.tenant-admin-skeleton-pills{overflow:hidden}.tenant-admin-skeleton-user-table,.tenant-admin-skeleton-finance-table{display:none}.tenant-admin-skeleton-user-cards,.tenant-admin-skeleton-finance-cards{display:grid;gap:9px}.tenant-admin-skeleton-user-cards article,.tenant-admin-skeleton-finance-cards article{display:grid;gap:13px;padding:14px;border:1px solid rgba(148,163,184,.14);border-radius:16px;background:#101722}.tenant-admin-skeleton-user-cards article>div:first-child,.tenant-admin-skeleton-finance-cards article>div:first-child{display:flex;align-items:center;gap:10px}.tenant-admin-skeleton-card-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:11px;border:1px solid rgba(148,163,184,.1);border-radius:12px;background:rgba(9,13,24,.5)}.tenant-admin-skeleton-card-details .is-detail{width:90%}.tenant-admin-skeleton-pagination{padding:8px}.tenant-admin-skeleton-pagination .is-button{width:125px}.tenant-admin-skeleton-settings-grid{grid-template-columns:1fr;gap:13px}.tenant-admin-skeleton-settings-footer{align-items:stretch;flex-direction:column}.tenant-admin-skeleton-settings-footer .is-description{width:75%}.tenant-admin-skeleton-settings-footer .is-button{width:100%}}
+.tenant-admin-discord-card{gap:20px}
+.tenant-admin-discord-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.tenant-admin-discord-heading>div{max-width:620px}
+.tenant-admin-discord-heading h2{margin-top:5px;color:#f4f1ff;font-size:20px;font-weight:750}
+.tenant-admin-discord-heading>div>p:last-child{margin-top:7px;color:#8794a8;font-size:12px;line-height:1.55}
+.tenant-admin-discord-toggle{display:flex;flex:none;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(27,34,57,.8);border-radius:999px;background:#0b1121;color:#aab4c3;font-size:12px;font-weight:650}
+.tenant-admin-discord-toggle>span{position:relative;width:34px;height:20px;border-radius:999px;background:#26334a;transition:background .18s}
+.tenant-admin-discord-toggle>span:after{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#cbd5e1;content:"";transition:transform .18s}
+.tenant-admin-discord-toggle.is-on{color:#eff1f5}
+.tenant-admin-discord-toggle.is-on>span{background:#2f80ff}
+.tenant-admin-discord-toggle.is-on>span:after{transform:translateX(14px);background:white}
+.tenant-admin-discord-toggle:disabled{opacity:.55}
+.tenant-admin-discord-form{display:grid;gap:16px}
+.tenant-admin-discord-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tenant-admin-discord-channel{display:grid;align-content:start;gap:11px;padding:15px;border:1px solid rgba(27,34,57,.75);border-radius:17px;background:rgba(11,17,33,.52)}
+.tenant-admin-discord-channel>label{color:#8b9bb2;font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.tenant-admin-discord-input{position:relative}
+.tenant-admin-discord-input input{width:100%;padding:10px 40px 10px 12px;border:1px solid rgba(27,34,57,.85);border-radius:11px;outline:none;background:#0b1121;color:#eff1f5;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+.tenant-admin-discord-input input:focus{border-color:rgba(47,128,255,.55);box-shadow:0 0 0 3px rgba(47,128,255,.1)}
+.tenant-admin-discord-input input::placeholder{color:#5f6c82}
+.tenant-admin-discord-input input:disabled{opacity:.6}
+.tenant-admin-discord-input>button{position:absolute;top:50%;right:7px;display:grid;width:28px;height:28px;place-items:center;transform:translateY(-50%);border:0;border-radius:7px;background:transparent;color:#7f8da3}
+.tenant-admin-discord-input>button:hover{background:#18233a;color:#cbd5e1}
+.tenant-admin-discord-hint,.tenant-admin-discord-field-error{color:#7f8da3;font-size:10px;line-height:1.45}
+.tenant-admin-discord-field-error{color:#fca5a5}
+.tenant-admin-discord-events{display:grid;gap:8px}
+.tenant-admin-discord-events label{display:flex;align-items:center;gap:8px;color:#dbe4f3;font-size:12px}
+.tenant-admin-discord-events input{width:15px;height:15px;accent-color:#2f80ff}
+.tenant-admin-discord-events input:disabled{opacity:.55}
+.tenant-admin-discord-test-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:2px}
+.tenant-admin-discord-test-row>button{padding:7px 11px;border:1px solid rgba(47,128,255,.12);border-radius:9px;background:rgba(47,128,255,.12);color:#60a5fa;font-size:10px;font-weight:650}
+.tenant-admin-discord-test-row>button:hover:not(:disabled){background:rgba(47,128,255,.2)}
+.tenant-admin-discord-test-row>button:disabled{cursor:not-allowed;opacity:.5}
+.tenant-admin-discord-test-row>span,.tenant-admin-discord-message{font-size:10px;line-height:1.5}
+.tenant-admin-discord-test-row .is-success,.tenant-admin-discord-message.is-success{color:#4ade80}
+.tenant-admin-discord-test-row .is-error,.tenant-admin-discord-message.is-error{color:#f87171}
+.tenant-admin-discord-footer{display:flex;justify-content:flex-end;gap:9px}
+.tenant-admin-discord-footer .tenant-admin-save-button:disabled{cursor:not-allowed;opacity:.45}
+.tenant-admin-discord-discard{padding:9px 13px;border:1px solid rgba(148,163,184,.18);border-radius:10px;background:#171f30;color:#cbd5e1;font-size:11px}
+.tenant-admin-discord-discard:disabled{opacity:.55}
+@media(max-width:700px){.tenant-admin-discord-heading{align-items:stretch;flex-direction:column}.tenant-admin-discord-toggle{align-self:flex-start}.tenant-admin-discord-grid{grid-template-columns:1fr}.tenant-admin-discord-footer{align-items:stretch;flex-direction:column-reverse}.tenant-admin-discord-footer>button{justify-content:center}.tenant-admin-discord-test-row{align-items:flex-start;flex-direction:column}}
+.tenant-admin-skeleton-settings-stack{display:grid;gap:22px}
+.tenant-admin-skeleton-discord{display:grid;gap:20px}
+.tenant-admin-skeleton-discord-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.tenant-admin-skeleton-discord-heading .tenant-admin-skeleton-settings-copy{display:grid;justify-items:start;gap:9px}
+.tenant-admin-skeleton-discord-heading .is-label{width:90px;height:20px}
+.tenant-admin-skeleton-discord-heading .is-description{width:min(460px,70vw);margin:0}
+.tenant-admin-skeleton-discord-heading .is-button{width:80px;height:38px;border-radius:999px}
+.tenant-admin-skeleton-discord-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tenant-admin-skeleton-discord-channel{display:grid;align-content:start;justify-items:start;gap:13px;padding:15px;border:1px solid rgba(27,34,57,.75);border-radius:17px;background:rgba(11,17,33,.52)}
+.tenant-admin-skeleton-discord-channel .is-input{height:38px}
+.tenant-admin-skeleton-discord-channel .is-description{width:82%;margin:0}
+.tenant-admin-finance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tenant-admin-finance-summary article{display:grid;gap:4px;padding:12px 16px;border:1px solid rgba(38,50,71,.7);border-radius:16px;background:rgba(12,20,39,.8)}
+.tenant-admin-finance-summary article>span{color:#74819a;font-size:12px}
+.tenant-admin-finance-summary article>strong{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.tenant-admin-finance-summary .tone-sky{color:#38bdf8}
+.tenant-admin-finance-summary .tone-green{color:#4ade80}
+.tenant-admin-finance-summary .tone-indigo{color:#818cf8}
+.tenant-admin-finance-tabs{margin-top:0}
+.tenant-admin-finance-tabs>button{padding:9px 16px}
+.tenant-admin-finance-note{color:#74819a;font-size:11px;line-height:1.55}
+.tenant-admin-finance-table{min-width:900px}
+.tenant-admin-finance-table th.is-right,.tenant-admin-finance-table td.is-right{text-align:right}
+.tenant-admin-finance-table .tenant-admin-identity{min-width:175px;gap:9px}
+.tenant-admin-finance-table .tenant-admin-avatar{width:32px;height:32px}
+.tenant-admin-finance-table .tenant-admin-identity-copy{gap:1px}
+.tenant-admin-finance-table .tenant-admin-identity-copy strong{max-width:180px;font-size:13px}
+.tenant-admin-finance-table .tenant-admin-identity-copy small{max-width:180px;font-size:11px}
+.tenant-admin-finance-payment{display:flex;min-width:135px;align-items:center;gap:8px}
+.tenant-admin-finance-payment>img,.tenant-admin-finance-payment-fallback{width:24px;height:24px;flex:none;border-radius:6px;object-fit:cover}
+.tenant-admin-finance-payment-fallback{display:grid;place-items:center;background:rgba(148,163,184,.16);color:#cbd5e1;font-size:9px;font-weight:800}
+.tenant-admin-finance-payment>span:last-child{display:grid;min-width:0;gap:2px;line-height:1.15}
+.tenant-admin-finance-payment strong{max-width:160px;overflow:hidden;color:#e5eaf2;font-size:11px;font-weight:600;text-overflow:ellipsis}
+.tenant-admin-finance-payment small{max-width:160px;overflow:hidden;color:#7f8da3;font-size:9px;text-overflow:ellipsis}
+.tenant-admin-finance-date{display:grid;gap:3px;color:#8fa0b8!important;font-size:10px}
+.tenant-admin-finance-date small{color:#64748b;font-size:9px}
+.tenant-admin-finance-status{text-transform:capitalize;letter-spacing:0}
+.tenant-admin-finance-status.pending{border-color:rgba(14,165,233,.16);background:rgba(14,165,233,.16);color:#38bdf8}
+.tenant-admin-finance-status.failed{border-color:rgba(248,113,113,.16);background:rgba(248,113,113,.1);color:#f87171}
+.tenant-admin-proof-thumbnail{display:block;width:55px;height:42px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.04);transition:border-color .15s,box-shadow .15s}
+.tenant-admin-proof-thumbnail:hover{border-color:rgba(167,139,250,.55);box-shadow:0 0 0 2px rgba(139,92,246,.18)}
+.tenant-admin-proof-thumbnail img{width:100%;height:100%;object-fit:cover}
+.tenant-admin-finance-pagination{position:sticky;bottom:0;z-index:10;margin:0 -1px -1px;padding:8px 12px;border:1px solid rgba(38,50,71,.7);border-radius:16px;background:rgba(23,24,31,.9);box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.tenant-admin-finance-pagination .tenant-admin-pagination{position:static;min-height:32px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;font-size:12px}
+.tenant-admin-modal-backdrop.tenant-admin-proof-backdrop{background:rgba(5,3,11,.9);backdrop-filter:blur(16px)}
+.tenant-admin-proof-viewer{display:flex;width:min(100%,820px);max-height:calc(100dvh - 48px);flex-direction:column;gap:0;overflow:hidden;padding:0;border-color:rgba(196,181,253,.15);border-radius:27px;background:linear-gradient(155deg,rgba(22,16,40,.99),rgba(8,7,15,.99) 64%)}
+.tenant-admin-proof-viewer>header{flex:none;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tenant-admin-proof-heading{min-width:0}
+.tenant-admin-proof-title{display:flex;align-items:center;gap:8px}
+.tenant-admin-proof-viewer h2{overflow:hidden;margin:0;color:#f1f5f9;font-size:15px;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-proof-heading>p{margin-top:4px;overflow:hidden;color:#8994a8;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-proof-actions{display:flex;flex:none;align-items:center;gap:7px}
+.tenant-admin-proof-actions>button:not(.tenant-admin-proof-close){height:34px;padding:0 12px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:750}
+.tenant-admin-proof-actions .is-confirm{background:rgba(16,185,129,.2);color:#6ee7b7}
+.tenant-admin-proof-actions .is-reject{background:rgba(244,63,94,.2);color:#fda4af}
+.tenant-admin-proof-viewer .tenant-admin-proof-close{width:34px;height:34px}
+.tenant-admin-proof-image-area{display:grid;min-height:180px;min-width:0;flex:1;place-items:center;overflow:auto;padding:14px 18px}
+.tenant-admin-proof-image-area>img{display:block;max-width:100%;max-height:calc(100dvh - 190px);border:1px solid rgba(255,255,255,.08);border-radius:15px;object-fit:contain}
+.tenant-admin-proof-empty{display:grid;width:100%;min-height:250px;place-items:center;border:1px dashed rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.025);color:#8f98aa;font-size:12px}
+.tenant-admin-proof-viewer-footer{display:flex;flex:none;align-items:center;justify-content:space-between;padding:9px 18px;border-top:1px solid rgba(255,255,255,.07)}
+.tenant-admin-proof-viewer-footer button{display:flex;height:34px;align-items:center;gap:4px;padding:0 10px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:transparent;color:#c3c6d0;font-size:10px}
+.tenant-admin-proof-viewer-footer button:disabled{opacity:.35}
+.tenant-admin-proof-viewer-footer>span{color:#8994a8;font-size:10px;font-variant-numeric:tabular-nums}
+.tenant-admin-modal-backdrop.tenant-admin-review-backdrop{z-index:80;background:rgba(5,3,11,.8);backdrop-filter:blur(13px)}
+.tenant-admin-review-confirm{width:min(100%,400px);padding:24px;border:1px solid rgba(196,181,253,.15);border-radius:26px;background:linear-gradient(155deg,#181127,#090810);box-shadow:0 30px 90px rgba(0,0,0,.85)}
+.tenant-admin-review-icon{display:grid;width:44px;height:44px;place-items:center;margin-bottom:16px;border-radius:16px}
+.tenant-admin-review-icon.is-confirm{background:rgba(16,185,129,.15);color:#6ee7b7}
+.tenant-admin-review-icon.is-reject{background:rgba(244,63,94,.15);color:#fda4af}
+.tenant-admin-review-confirm h2{color:#f4f1ff;font-size:17px;font-weight:750}
+.tenant-admin-review-description{margin-top:8px;color:rgba(255,255,255,.6);font-size:11px;line-height:1.7}
+.tenant-admin-review-confirm>.tenant-admin-error{margin:14px 0 0;padding:9px 11px;font-size:11px}
+.tenant-admin-review-confirm .tenant-admin-review-modal-actions{margin-top:20px;gap:8px}
+.tenant-admin-review-confirm .tenant-admin-review-modal-actions button{height:38px;padding:0 12px;border-radius:11px;font-size:10px}
+.tenant-admin-review-confirm .tenant-admin-review-modal-actions .tenant-admin-review-cancel{border-color:rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.65)}
+.tenant-admin-review-confirm .tenant-admin-review-modal-actions .is-confirm{border:0;background:#059669;color:white}
+.tenant-admin-review-confirm .tenant-admin-review-modal-actions .is-reject{border:0;background:#e11d48;color:white}
+.tenant-admin-review-confirm .is-spinning{animation:tenant-admin-spin 1s linear infinite}
+@keyframes tenant-admin-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.tenant-admin-finance-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tenant-admin-finance-summary article{padding:12px 16px}.tenant-admin-finance-summary article>strong{font-size:24px}.tenant-admin-proof-viewer{max-height:calc(100dvh - 24px);border-radius:21px}.tenant-admin-proof-viewer>header{align-items:flex-start;padding:11px 12px}.tenant-admin-proof-actions{gap:4px}.tenant-admin-proof-actions>button:not(.tenant-admin-proof-close){height:31px;padding:0 8px;font-size:9px}.tenant-admin-proof-viewer .tenant-admin-proof-close{width:31px;height:31px}.tenant-admin-proof-image-area{padding:10px}.tenant-admin-proof-image-area>img{max-height:calc(100dvh - 170px)}.tenant-admin-proof-viewer-footer{padding:8px 10px}.tenant-admin-review-confirm{padding:21px}}
+.tenant-admin-skeleton-discord-channel .is-event{width:55%;height:11px}
+.tenant-admin-skeleton-discord-channel .is-button{width:76px;height:29px;border-radius:9px}
+.tenant-admin-skeleton-discord .tenant-admin-skeleton-settings-footer{justify-content:flex-end}
+@media(max-width:700px){.tenant-admin-skeleton-discord-heading{align-items:stretch;flex-direction:column}.tenant-admin-skeleton-discord-heading .is-description{width:80vw}.tenant-admin-skeleton-discord-grid{grid-template-columns:1fr}}
+.tenant-admin-user-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.tenant-admin-user-action-button{padding:7px 12px;border:1px solid transparent;border-radius:10px;font-size:11px;font-weight:650;white-space:nowrap;transition:background .15s,color .15s}
+.tenant-admin-user-action-button.is-adjust{background:rgba(40,124,255,.15);color:#3287ff}
+
+@media(max-width:700px){
+  .tenant-admin-pagination-showing{
+    display:none;
+  }
+
+  .tenant-admin-shell,
+  .tenant-admin-main,
+  .tenant-admin-page,
+  .tenant-admin-directory,
+  .tenant-admin-finance-cards,
+  .tenant-admin-finance-card{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+
+  .tenant-admin-shell,
+  .tenant-admin-main,
+  .tenant-admin-page,
+  .tenant-admin-directory,
+  .tenant-admin-finance-cards{
+    overflow-x:clip;
+  }
+
+  .tenant-admin-finance-tabs{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100% !important;
+    max-width:100%;
+    overflow:hidden;
+  }
+
+  .tenant-admin-finance-tabs>button{
+    flex:none !important;
+    width:100%;
+    min-width:0 !important;
+    overflow:hidden;
+    justify-content:center;
+    padding:8px 10px;
+    white-space:nowrap;
+  }
+
+  .tenant-admin-finance-tabs>button span{
+    flex:none;
+    min-width:0;
+    margin-left:0;
+    padding:1px 6px;
+  }
+
+  .tenant-admin-page{
+    gap:24px;
+  }
+
+  .tenant-admin-users-page{
+    gap:22px;
+  }
+
+  .tenant-admin-page-heading h1{
+    font-size:24px;
+  }
+
+  .tenant-admin-page-heading .tenant-admin-eyebrow{
+    font-size:12px;
+  }
+
+  .tenant-admin-finance-summary{
+    gap:12px;
+  }
+
+  .tenant-admin-main,
+  .tenant-admin-page,
+  .tenant-admin-page-heading,
+  .tenant-admin-directory,
+  .tenant-payment-accounts{
+    min-width:0;
+  }
+
+  .tenant-admin-main{
+    padding:16px 12px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .tenant-admin-mobile-nav{
+    gap:8px;
+    padding:0 12px 10px;
+    scroll-padding-inline:12px;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .tenant-admin-mobile-nav button{
+    min-height:40px;
+    scroll-snap-align:start;
+  }
+
+  .tenant-admin-page-heading{
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .tenant-admin-page-heading>div{
+    min-width:0;
+  }
+
+  .tenant-admin-page-heading h1{
+    overflow-wrap:anywhere;
+    font-size:24px;
+  }
+
+  .tenant-admin-page-heading>div>p:last-child{
+    font-size:13px;
+    line-height:1.55;
+  }
+
+  .tenant-admin-refresh{
+    min-height:40px;
+    flex:none;
+  }
+
+  .tenant-admin-users-toolbar,
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar{
+    min-width:0;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills{
+    display:flex;
+    max-width:100%;
+    overflow-x:auto;
+    padding-bottom:3px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills::-webkit-scrollbar,
+  .tenant-admin-finance-filters::-webkit-scrollbar{
+    display:none;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills>*{
+    flex:none;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar select{
+    min-height:44px;
+  }
+
+  .tenant-admin-search{
+    min-width:0;
+    min-height:44px;
+  }
+
+  .tenant-admin-cards,
+  .tenant-admin-user-card,
+  .tenant-admin-finance-card{
+    min-width:0;
+  }
+
+  .tenant-admin-user-actions{
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+
+  .tenant-admin-user-action-button{
+    min-height:40px;
+  }
+
+  .tenant-admin-finance-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    min-width:0;
+  }
+
+  .tenant-admin-finance-tabs>button{
+    width:100%;
+    min-height:32px;
+    min-width:0;
+    padding:8px 10px;
+  }
+
+  .tenant-admin-finance-filters{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    gap:0;
+    padding:4px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .tenant-admin-finance-filters.is-deposits{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    overflow:hidden;
+  }
+
+  .tenant-admin-finance-filters button{
+    flex:none;
+    min-width:0;
+    min-height:28px;
+    padding:6px 12px;
+  }
+
+  .tenant-admin-finance-filters.is-deposits button{
+    width:100%;
+    min-width:0;
+    justify-content:center;
+    gap:3px;
+    padding:6px 4px;
+    font-size:11px;
+  }
+
+  .tenant-admin-finance-filters.is-deposits button span{
+    padding:1px 4px;
+  }
+
+  .tenant-admin-finance-card-head,
+  .tenant-admin-finance-card-grid{
+    min-width:0;
+  }
+
+  .tenant-admin-finance-card-grid b{
+    min-width:0;
+    overflow-wrap:anywhere;
+    line-height:1.4;
+    font-size:12px;
+  }
+
+  .tenant-admin-finance-card{
+    overflow:hidden;
+    border-color:rgba(38,50,71,.7);
+    padding:14px;
+    background:rgba(12,20,39,.8);
+  }
+
+  .tenant-admin-finance-card-head{
+    min-width:0;
+    align-items:flex-start;
+  }
+
+  .tenant-admin-finance-card-head>.tenant-admin-identity{
+    min-width:0;
+    flex:1;
+  }
+
+  .tenant-admin-finance-card-amount{
+    display:grid;
+    flex:none;
+    max-width:42%;
+    gap:2px;
+    text-align:right;
+  }
+
+  .tenant-admin-finance-card-amount strong{
+    color:#f1f5f9;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .tenant-admin-finance-card-amount small{
+    color:#74819a;
+    font-size:10px;
+  }
+
+  .tenant-admin-finance-card-payto{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 12px;
+    border:1px solid rgba(38,50,71,.5);
+    border-radius:12px;
+    background:rgba(3,7,18,.4);
+    overflow:hidden;
+  }
+
+  .tenant-admin-finance-card-payto>*{
+    min-width:0;
+  }
+
+  .tenant-admin-finance-card-payto .tenant-admin-finance-payment{
+    min-width:0;
+  }
+
+  .tenant-admin-finance-card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+    flex-wrap:wrap;
+  }
+
+  .tenant-admin-finance-card-footer>span{
+    min-width:0;
+    color:#74819a;
+    font-size:11px;
+    overflow-wrap:anywhere;
+  }
+
+  .tenant-admin-finance-card-footer>div{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:6px;
+    min-width:0;
+    flex-wrap:wrap;
+  }
+
+  .tenant-admin-finance-card .tenant-admin-avatar{
+    width:32px;
+    height:32px;
+  }
+
+  .tenant-admin-finance-card .tenant-admin-identity-copy strong{
+    font-size:13px;
+  }
+
+  .tenant-admin-finance-card .tenant-admin-identity-copy small{
+    font-size:11px;
+  }
+
+  .tenant-admin-finance-card-grid{
+    gap:8px;
+    padding:12px;
+    border-color:rgba(38,50,71,.5);
+    background:rgba(3,7,18,.4);
+  }
+
+  .tenant-admin-finance-card-grid small{
+    font-size:10px;
+  }
+
+  .tenant-admin-finance-card .tenant-admin-review-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .tenant-admin-finance-card .tenant-admin-review-actions button{
+    min-height:40px;
+  }
+
+  .tenant-admin-finance-pagination{
+    bottom:max(6px, env(safe-area-inset-bottom));
+    padding:8px;
+    min-height:48px;
+  }
+
+  .tenant-admin-settings-card,
+  .tenant-admin-discord-card{
+    gap:17px;
+    padding:16px;
+    border-radius:18px;
+  }
+
+  .tenant-admin-settings-intro{
+    align-items:flex-start;
+  }
+
+  .tenant-admin-settings-intro>div,
+  .tenant-admin-discord-heading>div{
+    min-width:0;
+  }
+
+  .tenant-admin-settings-grid input,
+  .tenant-admin-discord-input input,
+  .tenant-payment-form input:not([type=checkbox]),
+  .tenant-payment-form select,
+  .tenant-payment-form textarea{
+    min-height:44px;
+    font-size:16px;
+  }
+
+  .tenant-admin-discord-channel{
+    min-width:0;
+    padding:13px;
+  }
+
+  .tenant-admin-discord-input{
+    min-width:0;
+  }
+
+  .tenant-admin-discord-input input{
+    width:100%;
+  }
+
+  .tenant-admin-discord-test-row>span{
+    overflow-wrap:anywhere;
+  }
+
+  .tenant-admin-settings-footer,
+  .tenant-admin-discord-footer{
+    gap:10px;
+  }
+
+  .tenant-admin-settings-footer>button,
+  .tenant-admin-discord-footer>button{
+    min-height:44px;
+  }
+
+  .tenant-admin-modal-backdrop{
+    place-items:center;
+    padding:8px;
+    padding-bottom:max(8px, env(safe-area-inset-bottom));
+  }
+
+  .tenant-admin-proof-modal{
+    width:100%;
+    max-height:calc(100dvh - 16px - env(safe-area-inset-bottom));
+    border-radius:18px;
+  }
+
+  .tenant-admin-proof-modal header>button{
+    width:42px;
+    height:42px;
+    flex:none;
+  }
+
+  .tenant-payment-heading{
+    gap:16px;
+    padding:17px;
+    border-radius:19px;
+  }
+
+  .tenant-payment-heading h1{
+    font-size:clamp(23px,6vw,26px);
+  }
+
+  .tenant-payment-heading-actions{
+    width:100%;
+  }
+
+  .tenant-payment-heading-actions>*{
+    min-height:44px;
+    flex:1;
+  }
+
+  .tenant-payment-account-card{
+    gap:13px;
+    padding:14px;
+    border-radius:18px;
+  }
+
+  .tenant-payment-account-copy,
+  .tenant-payment-usage{
+    min-width:0;
+  }
+
+  .tenant-payment-account-copy>p{
+    overflow-wrap:anywhere;
+  }
+
+  .tenant-payment-actions{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .tenant-payment-actions button{
+    min-height:40px;
+    white-space:normal;
+  }
+
+  .tenant-payment-actions button.danger{
+    margin-left:0;
+  }
+
+  .tenant-payment-form-modal{
+    max-height:calc(100dvh - 16px - env(safe-area-inset-bottom));
+    gap:12px;
+    padding:14px;
+  }
+
+  .tenant-payment-form{
+    gap:17px;
+  }
+
+  .tenant-payment-form>section{
+    gap:12px;
+    padding-bottom:16px;
+  }
+
+  .tenant-payment-gateway-grid button{
+    min-height:60px;
+  }
+
+  .tenant-payment-qr-row button,
+  .tenant-payment-form-actions button{
+    min-height:42px;
+  }
+
+  .tenant-payment-form-actions{
+    position:sticky;
+    bottom:-14px;
+    z-index:1;
+    margin:0 -14px -14px;
+    padding:10px 14px max(10px, env(safe-area-inset-bottom));
+    border-top:1px solid rgba(148,163,184,.12);
+    background:rgba(16,23,34,.97);
+  }
+}
+
+@media(max-width:380px){
+  .tenant-admin-main{
+    padding-right:10px;
+    padding-left:10px;
+  }
+
+  .tenant-admin-stats-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .tenant-admin-stat{
+    min-width:0;
+    padding:12px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar{
+    gap:7px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar select{
+    min-width:100px;
+  }
+
+  .tenant-admin-finance-card-grid{
+    gap:9px;
+    padding:9px;
+  }
+
+  .tenant-admin-settings-card,
+  .tenant-admin-discord-card{
+    padding:13px;
+  }
+
+  .tenant-payment-heading{
+    padding:14px;
+  }
+
+  .tenant-payment-actions{
+    grid-template-columns:1fr;
+  }
+
+  .tenant-payment-actions button.danger{
+    grid-column:auto;
+  }
+}
+
+@media(max-width:700px){
+  .tenant-admin-skeleton-page-heading{
+    width:100%;
+    min-width:0;
+    gap:12px;
+  }
+
+  .tenant-admin-skeleton-page-heading>.tenant-admin-skeleton-copy{
+    min-width:0;
+    flex:1 1 0;
+  }
+
+  .tenant-admin-skeleton-page-heading .is-title{
+    width:min(280px,100%);
+  }
+
+  .tenant-admin-skeleton-page-heading .is-description{
+    width:min(390px,100%);
+  }
+
+  .tenant-admin-skeleton-toolbar{
+    width:100%;
+    min-width:0;
+  }
+
+  .tenant-admin-skeleton-toolbar .is-search,
+  .tenant-admin-skeleton-toolbar .is-select{
+    width:100%;
+    min-width:0;
+    flex:none;
+    box-sizing:border-box;
+  }
+
+  .tenant-admin-skeleton-pills{
+    width:100%;
+    min-width:0;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .tenant-admin-skeleton-pills::-webkit-scrollbar{
+    display:none;
+  }
+
+  .tenant-admin-skeleton-pills .is-pill{
+    flex:none;
+  }
+
+  .tenant-admin-skeleton-user-cards,
+  .tenant-admin-skeleton-user-cards article,
+  .tenant-admin-skeleton-user-cards article>div:first-child,
+  .tenant-admin-skeleton-card-details{
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+
+  .tenant-admin-skeleton-user-cards .is-user-name{
+    width:min(160px,calc(100% - 48px));
+    min-width:0;
+  }
+}
+
+.tenant-admin-games-section{
+  display:grid;
+  min-width:0;
+  gap:15px;
+}
+
+.tenant-admin-games-section>div:first-child h2{
+  color:#e5eaf2;
+  font-size:15px;
+  font-weight:750;
+}
+
+.tenant-admin-games-section>div:first-child p,
+.tenant-admin-game-status-note{
+  margin-top:4px;
+  color:#8190a6;
+  font-size:11px;
+  line-height:1.55;
+}
+
+.tenant-admin-games-table{
+  min-width:760px;
+}
+
+.tenant-admin-games-table tr.is-hidden{
+  opacity:.5;
+}
+
+.tenant-admin-games-table td select{
+  min-width:122px;
+  padding:7px 9px;
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:10px;
+  background:#0b1121;
+  color:#dbe4f3;
+  font-size:11px;
+}
+
+.tenant-admin-games-table td select:disabled,
+.tenant-admin-game-card select:disabled{
+  cursor:wait;
+  opacity:.55;
+}
+
+.tenant-admin-game-identity{
+  display:flex;
+  min-width:0;
+  align-items:center;
+  gap:10px;
+}
+
+.tenant-admin-game-identity>span{
+  display:grid;
+  width:34px;
+  height:34px;
+  flex:none;
+  place-items:center;
+  border-radius:10px;
+  background:rgba(148,163,184,.08);
+  font-size:20px;
+}
+
+.tenant-admin-game-identity>div{
+  display:grid;
+  min-width:0;
+  gap:3px;
+}
+
+.tenant-admin-game-identity strong{
+  overflow:hidden;
+  color:#e5eaf2;
+  font-size:12px;
+  text-overflow:ellipsis;
+}
+
+.tenant-admin-game-identity small{
+  overflow:hidden;
+  color:#77869d;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:10px;
+  text-overflow:ellipsis;
+}
+
+.tenant-admin-game-feature-toggle,
+.tenant-admin-game-edit-button{
+  display:inline-flex;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:6px 11px;
+  border:1px solid rgba(148,163,184,.12);
+  border-radius:10px;
+  background:#111827;
+  color:#8b9bb2;
+  font-size:10px;
+  font-weight:650;
+  white-space:nowrap;
+}
+
+.tenant-admin-game-feature-toggle.is-featured{
+  border-color:rgba(47,128,255,.2);
+  background:rgba(47,128,255,.12);
+  color:#60a5fa;
+}
+
+.tenant-admin-game-feature-toggle:disabled{
+  cursor:wait;
+  opacity:.5;
+}
+
+.tenant-admin-game-edit-button{
+  border-color:transparent;
+  background:rgba(47,128,255,.14);
+  color:#60a5fa;
+}
+
+.tenant-admin-games-cards{
+  display:none;
+}
+
+.tenant-admin-game-order{
+  flex:none;
+  color:#77869d;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+}
+
+.tenant-admin-game-card{
+  display:grid;
+  min-width:0;
+  gap:13px;
+  padding:14px;
+  border:1px solid rgba(148,163,184,.14);
+  border-radius:17px;
+  background:#101722;
+}
+
+.tenant-admin-game-card.is-hidden{
+  opacity:.6;
+}
+
+.tenant-admin-game-card>header{
+  display:flex;
+  min-width:0;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+}
+
+.tenant-admin-game-card-meta{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  padding:11px;
+  border:1px solid rgba(148,163,184,.1);
+  border-radius:12px;
+  background:rgba(9,13,24,.5);
+}
+
+.tenant-admin-game-card-meta>span{
+  display:grid;
+  min-width:0;
+  gap:4px;
+}
+
+.tenant-admin-game-card-meta small,
+.tenant-admin-game-card-actions label>span{
+  color:#8492a8;
+  font-size:9px;
+}
+
+.tenant-admin-game-card-meta strong{
+  overflow-wrap:anywhere;
+  color:#dbe4f3;
+  font-size:11px;
+}
+
+.tenant-admin-game-card-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+
+.tenant-admin-game-card-actions label{
+  display:grid;
+  grid-column:1/-1;
+  gap:5px;
+}
+
+.tenant-admin-game-card-actions select{
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  padding:8px 10px;
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:10px;
+  background:#0b1121;
+  color:#dbe4f3;
+  font-size:12px;
+}
+
+.tenant-admin-game-card-actions button{
+  min-height:40px;
+}
+
+.tenant-admin-game-backdrop{
+  z-index:90;
+}
+
+.tenant-admin-game-modal{
+  width:min(100%,760px);
+  max-height:min(90vh,900px);
+  gap:16px;
+}
+
+.tenant-admin-game-modal header h2{
+  overflow-wrap:anywhere;
+  font-size:18px;
+}
+
+.tenant-admin-game-edit-form{
+  display:grid;
+  min-width:0;
+  gap:16px;
+}
+
+.tenant-admin-game-edit-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.tenant-admin-game-edit-grid label,
+.tenant-admin-game-image-fields label{
+  display:grid;
+  min-width:0;
+  gap:6px;
+  color:#cbd5e1;
+  font-size:11px;
+  font-weight:650;
+}
+
+.tenant-admin-game-edit-form input:not([type=checkbox]),
+.tenant-admin-game-edit-form select{
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  padding:9px 11px;
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:10px;
+  outline:none;
+  background:#0b1121;
+  color:#eff1f5;
+  font:inherit;
+  font-size:12px;
+  font-weight:400;
+}
+
+.tenant-admin-game-edit-form input:focus,
+.tenant-admin-game-edit-form select:focus{
+  border-color:rgba(47,128,255,.65);
+}
+
+.tenant-admin-game-edit-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+
+.tenant-admin-game-edit-actions button{
+  min-width:120px;
+  min-height:40px;
+  padding:8px 13px;
+  border:1px solid rgba(148,163,184,.16);
+  border-radius:10px;
+  background:#171f30;
+  color:#cbd5e1;
+  font-size:11px;
+  font-weight:700;
+}
+
+.tenant-admin-game-edit-actions button[type=submit]{
+  border-color:transparent;
+  background:#287cff;
+  color:white;
+}
+
+.tenant-admin-game-edit-actions button:disabled{
+  cursor:wait;
+  opacity:.55;
+}
+
+.tenant-admin-skeleton-games-heading{
+  display:grid;
+  gap:8px;
+}
+
+.tenant-admin-skeleton-games-heading .is-label{
+  width:110px;
+  height:14px;
+}
+
+.tenant-admin-skeleton-games-heading .is-description{
+  width:min(520px,90%);
+  margin:0;
+}
+
+.tenant-admin-skeleton-games-table{
+  overflow:hidden;
+  border:1px solid rgba(148,163,184,.12);
+  border-radius:16px;
+}
+
+.tenant-admin-skeleton-games-table>div{
+  display:grid;
+  grid-template-columns:45px minmax(180px,1.8fr) repeat(3,minmax(100px,1fr)) 80px;
+  align-items:center;
+  gap:12px;
+  min-height:59px;
+  padding:0 14px;
+  border-bottom:1px solid rgba(148,163,184,.08);
+}
+
+.tenant-admin-skeleton-games-table>div.is-header{
+  min-height:42px;
+  background:rgba(9,13,24,.25);
+}
+
+.tenant-admin-skeleton-games-table>div:last-child{
+  border-bottom:0;
+}
+
+.tenant-admin-skeleton-games-table .is-cell{
+  width:75%;
+}
+
+.tenant-admin-skeleton-games-table .is-column-1{
+  width:55%;
+}
+
+.tenant-admin-skeleton-games-table .is-column-5{
+  width:60%;
+}
+
+.tenant-admin-skeleton-games-cards{
+  display:none;
+}
+
+.tenant-admin-skeleton-games-cards article{
+  display:grid;
+  gap:13px;
+  padding:14px;
+  border:1px solid rgba(148,163,184,.14);
+  border-radius:16px;
+  background:#101722;
+}
+
+.tenant-admin-skeleton-games-cards article>div:first-child{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.tenant-admin-skeleton-games-cards article>.is-button{
+  width:100%;
+}
+
+@media(max-width:700px){
+  .tenant-admin-games-table-wrap,
+  .tenant-admin-skeleton-games-table{
+    display:none;
+  }
+
+  .tenant-admin-games-cards,
+  .tenant-admin-skeleton-games-cards{
+    display:grid;
+    gap:9px;
+  }
+
+  .tenant-admin-game-card{
+    padding:13px;
+  }
+
+  .tenant-admin-game-edit-grid{
+    grid-template-columns:1fr;
+  }
+
+  .tenant-admin-game-modal{
+    max-height:calc(100dvh - 16px - env(safe-area-inset-bottom));
+    gap:13px;
+    padding:14px;
+  }
+
+  .tenant-admin-game-edit-form{
+    gap:13px;
+  }
+
+  .tenant-admin-game-edit-form input:not([type=checkbox]),
+  .tenant-admin-game-edit-form select{
+    min-height:44px;
+    font-size:16px;
+  }
+
+  .tenant-admin-game-edit-actions{
+    position:sticky;
+    bottom:-14px;
+    z-index:1;
+    margin:0 -14px -14px;
+    padding:10px 14px max(10px,env(safe-area-inset-bottom));
+    border-top:1px solid rgba(148,163,184,.12);
+    background:rgba(16,23,34,.97);
+  }
+
+  .tenant-admin-game-edit-actions button{
+    min-width:0;
+    flex:1;
+    min-height:44px;
+  }
+}
+
+@media(max-width:380px){
+  .tenant-admin-game-card{
+    padding:11px;
+  }
+
+  .tenant-admin-game-card-actions{
+    gap:7px;
+  }
+}
+.tenant-admin-user-action-button.is-adjust:hover{background:rgba(40,124,255,.25)}
+.tenant-admin-user-action-button.is-ban{background:rgba(225,29,72,.14);color:#f04d69}
+.tenant-admin-user-action-button.is-ban:hover{background:rgba(225,29,72,.25)}
+.tenant-admin-user-action-button.is-unban{background:rgba(16,185,129,.14);color:#34d399}
+.tenant-admin-user-action-button.is-unban:hover{background:rgba(16,185,129,.23)}
+.tenant-admin-health-control{display:inline-flex;align-items:center;gap:5px;padding:3px 4px;border:0;border-radius:8px;background:transparent;color:#738096}
+.tenant-admin-health-control:hover{background:rgba(148,163,184,.08);color:#cbd5e1}
+.tenant-admin-health-meter{display:inline-flex;align-items:center;gap:9px}
+.tenant-admin-health-meter>i{display:block;width:40px;height:6px;overflow:hidden;border-radius:999px;background:#1a2232}
+.tenant-admin-health-meter>i>b{display:block;height:100%;border-radius:999px;background:#38bdf8}
+.tenant-admin-health-meter>strong{width:31px;color:#38bdf8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;text-align:right}
+.tenant-admin-health-meter.is-green>i>b{background:#4ade80}
+.tenant-admin-health-meter.is-green>strong{color:#4ade80}
+.tenant-admin-health-meter.is-red>i>b{background:#f87171}
+.tenant-admin-health-meter.is-red>strong{color:#f87171}
+.tenant-admin-user-action-backdrop{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,3,11,.86);backdrop-filter:blur(16px)}
+.tenant-admin-user-action-modal{position:relative;display:flex;width:min(100%,448px);max-height:calc(100dvh - 32px);flex-direction:column;overflow:hidden;border:1px solid rgba(196,181,253,.14);border-radius:28px;background:linear-gradient(155deg,rgba(22,16,40,.98),rgba(8,7,15,.99) 64%);box-shadow:0 32px 100px rgba(0,0,0,.82),0 0 48px rgba(124,58,237,.15),inset 0 1px 0 rgba(255,255,255,.07)}
+.tenant-admin-user-action-modal:before{position:absolute;top:0;right:10%;left:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,121,249,.65),transparent);content:""}
+.tenant-admin-user-action-modal>header{display:flex;min-height:72px;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.055)}
+.tenant-admin-user-action-modal>header h2{color:#f4f1ff;font-size:17px;font-weight:750}
+.tenant-admin-user-action-modal>header button{display:grid;width:40px;height:40px;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.025);color:#d7d2df}
+.tenant-admin-user-action-modal>header button:hover{background:rgba(255,255,255,.07)}
+.tenant-admin-user-action-body{overflow-y:auto;padding:20px 24px 22px}
+.tenant-admin-user-action-form{display:grid;gap:16px}
+.tenant-admin-action-target{display:flex;min-width:0;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgba(148,163,184,.12);border-radius:17px;background:rgba(12,17,29,.72)}
+.tenant-admin-action-target>span:last-child{display:grid;min-width:0;gap:4px}
+.tenant-admin-action-target strong{overflow:hidden;color:#e5eaf2;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-action-target small{overflow:hidden;color:#8792a6;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.tenant-admin-user-action-field{display:grid;gap:8px}
+.tenant-admin-user-action-field>label{color:#8792a6;font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.tenant-admin-user-action-field>label span{color:#f87171}
+.tenant-admin-user-action-field>input,.tenant-admin-user-action-field>div>input:not([type=range]){width:100%;height:40px;padding:0 12px;border:1px solid rgba(148,163,184,.13);border-radius:13px;outline:0;background:#0d1425;color:#e5eaf2;font-size:12px}
+.tenant-admin-user-action-field input::placeholder{color:rgba(148,163,184,.38)}
+.tenant-admin-user-action-field input:focus{border-color:rgba(59,130,246,.55);box-shadow:0 0 0 2px rgba(40,124,255,.16)}
+.tenant-admin-user-action-field input:disabled{opacity:.55}
+.tenant-admin-user-action-field>small{color:#758197;font-size:10px;line-height:1.45}
+.tenant-admin-user-action-field>small.is-error{color:#f87171}
+.tenant-admin-user-action-field>input.is-monospace,.tenant-admin-user-action-field>div>input.is-numeric{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.tenant-admin-user-action-field>div>input.is-numeric{width:80px;text-align:center}
+.tenant-admin-health-input-row{display:flex;align-items:center;gap:13px}
+.tenant-admin-health-input-row>input[type=range]{height:8px;flex:1;accent-color:#38bdf8}
+.tenant-admin-health-input-row>input[type=range].is-green{accent-color:#4ade80}
+.tenant-admin-health-input-row>input[type=range].is-red{accent-color:#f87171}
+.tenant-admin-user-action-summary{display:grid;gap:10px;padding:13px 15px;border:1px solid rgba(148,163,184,.12);border-radius:17px;background:rgba(12,17,29,.72);color:#8490a4;font-size:12px}
+.tenant-admin-action-summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tenant-admin-action-summary-row>b{color:#e5eaf2;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:550;text-align:right}
+.tenant-admin-action-summary-row.is-strong>span,.tenant-admin-action-summary-row.is-strong>b{color:#e5eaf2;font-weight:750}
+.tenant-admin-action-summary-row>span.is-green,.tenant-admin-action-summary-row>b .is-green{color:#34d399}
+.tenant-admin-action-summary-row>span.is-sky,.tenant-admin-action-summary-row>b .is-sky{color:#38bdf8}
+.tenant-admin-action-summary-row>span.is-red,.tenant-admin-action-summary-row>b .is-red{color:#f87171}
+.tenant-admin-action-summary-row>span.is-indigo,.tenant-admin-action-summary-row>b .is-indigo{color:#818cf8}
+.tenant-admin-user-action-summary hr{height:1px;margin:0;border:0;background:rgba(148,163,184,.12)}
+.tenant-admin-adjustment-direction{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid rgba(148,163,184,.13);border-radius:13px;background:#0d1425}
+.tenant-admin-adjustment-direction button{height:36px;border:0;border-radius:10px;background:transparent;color:#8792a6;font-size:12px;font-weight:650}
+.tenant-admin-adjustment-direction button.is-credit{background:rgba(16,185,129,.16);color:#34d399}
+.tenant-admin-adjustment-direction button.is-debit{background:rgba(99,102,241,.17);color:#818cf8}
+.tenant-admin-adjustment-direction button:disabled{opacity:.55}
+.tenant-admin-user-action-description{color:#8792a6;font-size:12px;line-height:1.55}
+.tenant-admin-user-action-ban-reason{padding:10px 12px;border:1px solid rgba(239,68,68,.15);border-radius:12px;background:rgba(239,68,68,.045)}
+.tenant-admin-user-action-ban-reason small{color:rgba(248,113,113,.8);font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.tenant-admin-user-action-ban-reason p{margin-top:4px;color:rgba(226,232,240,.85);font-size:12px;overflow-wrap:anywhere}
+.tenant-admin-user-action-error{padding:9px 11px;border-radius:11px;background:rgba(239,68,68,.1);color:#f87171;font-size:11px}
+.tenant-admin-user-action-footer{display:flex;gap:8px;padding-top:1px}
+.tenant-admin-user-action-footer button{height:39px;flex:1;border:1px solid rgba(148,163,184,.13);border-radius:12px;background:#0d1425;color:#8994a8;font-size:11px;font-weight:600}
+.tenant-admin-user-action-footer button:hover{background:rgba(148,163,184,.08);color:#dbe4f3}
+.tenant-admin-user-action-footer button[type=submit]{border:0;background:#2461ae;color:#b9d1f6}
+.tenant-admin-user-action-footer button[type=submit]:disabled{cursor:not-allowed;opacity:.5}
+.tenant-admin-user-action-footer button[type=submit].is-danger{background:rgba(225,29,72,.13);color:#f04d69}
+.tenant-admin-user-action-footer button[type=submit].is-success{background:rgba(16,185,129,.14);color:#34d399}
+@media(max-width:700px){.tenant-admin-user-action-backdrop{padding:12px}.tenant-admin-user-action-modal{max-height:calc(100dvh - 24px);border-radius:23px}.tenant-admin-user-action-modal>header{min-height:64px;padding:10px 16px}.tenant-admin-user-action-body{padding:16px}.tenant-admin-user-actions{justify-content:flex-start}.tenant-admin-user-action-button{padding:7px 10px}}
+.tenant-admin-users-page .tenant-admin-page-heading h1{font-size:26px;letter-spacing:-.04em}
+.tenant-admin-users-page .tenant-admin-directory{gap:14px;padding:0;border:0;background:transparent}
+.tenant-admin-users-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tenant-admin-users-toolbar .tenant-admin-filter-pills{flex:none}
+.tenant-admin-users-toolbar .tenant-admin-list-toolbar{min-width:0;flex:1;justify-content:flex-end}
+.tenant-admin-users-toolbar .tenant-admin-search{max-width:290px}
+.tenant-admin-users-toolbar .tenant-admin-list-toolbar select{min-width:134px}
+.tenant-admin-users-table{min-width:1010px}
+.tenant-admin-users-table th:last-child,.tenant-admin-users-table td:last-child{text-align:right}
+.tenant-admin-users-table .tenant-admin-identity-copy small{max-width:300px}
+.tenant-admin-users-table .tenant-admin-cashflow span:first-child{color:#4ade80}
+.tenant-admin-users-table .tenant-admin-cashflow span:last-child{color:#818cf8}
+.tenant-admin-users-pagination{position:sticky;bottom:0;z-index:20;margin:0 -1px;padding:9px 12px;border:1px solid rgba(148,163,184,.12);border-radius:15px;background:rgba(18,20,30,.96);box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(14px)}
+.tenant-admin-users-pagination .tenant-admin-pagination{font-size:11px}
+.tenant-admin-users-page .tenant-admin-table-wrap{border-radius:18px}
+.tenant-admin-users-page .tenant-admin-table th{padding-top:13px;padding-bottom:13px}
+.tenant-admin-users-page .tenant-admin-table td{height:62px}
+@media(max-width:900px){.tenant-admin-users-toolbar{align-items:flex-start;flex-direction:column}.tenant-admin-users-toolbar .tenant-admin-list-toolbar{width:100%}.tenant-admin-users-toolbar .tenant-admin-search{max-width:none}}
+@media(max-width:700px){.tenant-admin-users-toolbar{gap:10px}.tenant-admin-users-toolbar .tenant-admin-filter-pills{width:100%}.tenant-admin-users-toolbar .tenant-admin-list-toolbar{display:flex;flex-direction:row;align-items:center}.tenant-admin-users-toolbar .tenant-admin-search{flex:1}.tenant-admin-users-toolbar .tenant-admin-list-toolbar select{width:auto;min-width:112px}.tenant-admin-users-page .tenant-admin-directory{gap:12px}.tenant-admin-users-pagination{margin:0 -1px;padding:8px 10px}}
+.tenant-admin-identity-copy strong{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tenant-admin-identity-handle{overflow:hidden;color:#8190a6;font-size:10px;font-weight:500;text-overflow:ellipsis}
+.tenant-admin-banned-chip{flex:none;padding:2px 5px;border-radius:999px;background:rgba(239,68,68,.15);color:#f87171;font-size:8px;font-style:normal;font-weight:800;letter-spacing:.04em}
+.tenant-admin-identity-copy small.tenant-admin-ban-reason{color:rgba(248,113,113,.75)}
+
+/* Reference users page and mobile header sizing */
+@media(max-width:700px){
+  .tenant-admin-header-main{
+    min-height:56px;
+  }
+
+  .tenant-admin-mobile-nav{
+    gap:6px;
+    padding:0 16px 12px;
+  }
+
+  .tenant-admin-mobile-nav button{
+    min-height:30px;
+    padding:6px 12px;
+    border:1px solid rgba(38,50,71,.7);
+    background:rgba(12,20,39,.8);
+    font-size:12px;
+    font-weight:500;
+  }
+
+  .tenant-admin-mobile-nav button.active{
+    border-color:rgba(43,140,255,.35);
+    background:rgba(40,124,255,.15);
+    color:#a7d0ff;
+  }
+
+  .tenant-admin-users-page .tenant-admin-page-heading h1{
+    font-size:24px;
+  }
+
+  .tenant-admin-users-page .tenant-admin-page-heading .tenant-admin-eyebrow{
+    font-size:12px;
+  }
+
+  .tenant-admin-users-page .tenant-admin-page-heading>div>p:last-child{
+    font-size:14px;
+  }
+
+  .tenant-admin-users-page .tenant-admin-directory{
+    padding:0;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills{
+    gap:0;
+    padding:4px;
+    border:1px solid rgba(38,50,71,.7);
+    border-radius:999px;
+    background:rgba(12,20,39,.7);
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills button{
+    min-height:28px;
+    padding:6px 10px;
+    border:0;
+    background:transparent;
+    color:#74819a;
+    font-size:11px;
+    font-weight:500;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills button.selected{
+    background:#287cff;
+    color:#fff;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills button span{
+    padding:1px 6px;
+    border-radius:999px;
+    background:rgba(148,163,184,.12);
+    color:#74819a;
+    font-size:10px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-filter-pills button.selected span{
+    background:rgba(0,0,0,.15);
+    color:#fff;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-search,
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar select{
+    min-height:32px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-search{
+    flex:1;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar select{
+    width:80px;
+    min-width:80px;
+    max-width:80px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-search input{
+    padding-top:6px;
+    padding-bottom:6px;
+    font-size:13px;
+  }
+
+  .tenant-admin-users-toolbar .tenant-admin-list-toolbar select{
+    padding-top:6px;
+    padding-bottom:6px;
+    font-size:13px;
+  }
+
+  .tenant-admin-user-card{
+    align-self:start;
+    height:fit-content;
+    gap:12px;
+    padding:16px;
+    border:1px solid rgba(38,50,71,.7);
+    border-radius:20px;
+    background:rgba(12,20,39,.8);
+  }
+
+  .tenant-admin-user-card .tenant-admin-card-stats{
+    margin-top:2px;
+  }
+
+  .tenant-admin-user-card-head{
+    display:flex;
+    min-width:0;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .tenant-admin-user-card-head>.tenant-admin-identity{
+    min-width:0;
+    flex:1;
+  }
+
+  .tenant-admin-user-card-head>.tenant-admin-role-select{
+    width:78px;
+    min-width:78px;
+    max-width:78px;
+  }
+
+  .tenant-admin-user-card-head>.tenant-admin-identity .tenant-admin-avatar{
+    width:40px;
+    height:40px;
+  }
+
+  .tenant-admin-card-stats{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+    padding:10px 12px;
+    border:1px solid rgba(38,50,71,.5);
+    border-radius:16px;
+    background:rgba(3,7,18,.4);
+  }
+
+  .tenant-admin-card-stats small{
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+
+  .tenant-admin-card-stats b{
+    font-size:12px;
+  }
+
+  .tenant-admin-card-stats.is-user-card>span:nth-child(2) b{
+    color:#4ade80;
+  }
+
+  .tenant-admin-card-stats.is-user-card>span:nth-child(3) b{
+    color:#818cf8;
+  }
+
+  .tenant-admin-card-footer{
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .tenant-admin-card-health{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .tenant-admin-card-health>small{
+    color:#74819a;
+    font-size:10px;
+  }
+
+  .tenant-admin-user-card .tenant-admin-user-actions{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .tenant-admin-user-card .tenant-admin-user-action-button{
+    min-height:40px;
+    padding:8px 10px;
+    font-size:12px;
+  }
+}
+
+/* Reference dashboard layout */
+.tenant-admin-dashboard{display:grid;gap:16px}
+.tenant-admin-dashboard-hero{display:flex;flex-direction:column;gap:16px;padding:16px;border:1px solid rgba(38,50,71,.7);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(40,124,255,.19),transparent 45%),linear-gradient(130deg,#0c1427,#0c1427 60%,#0c1427);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.tenant-admin-dashboard-hero>div:first-child{display:grid;gap:6px}
+.tenant-admin-dashboard-eyebrow,.tenant-admin-dashboard-section-title{color:rgba(43,140,255,.8);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.tenant-admin-dashboard-hero h1{color:#f1f5f9;font-size:24px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.tenant-admin-dashboard-hero>div:first-child>p:last-child{color:#74819a;font-size:12px;line-height:1.55}
+.tenant-admin-dashboard-top-stats{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.tenant-admin-dashboard-top-stats>div{display:grid;min-width:92px;flex:none;gap:4px;padding:12px 16px;border:1px solid rgba(38,50,71,.6);border-radius:12px;background:rgba(12,20,39,.8);text-align:center}
+.tenant-admin-dashboard-top-stats strong{font-size:20px;font-variant-numeric:tabular-nums}
+.tenant-admin-dashboard-top-stats .tone-blue{color:#60a5fa}
+.tenant-admin-dashboard-top-stats .tone-sky{color:#38bdf8}
+.tenant-admin-dashboard-top-stats .tone-red{color:#f87171}
+.tenant-admin-dashboard-top-stats small{color:#74819a;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.tenant-admin-dashboard-section{display:grid;gap:12px}
+.tenant-admin-dashboard-section-title{color:#74819a}
+.tenant-admin-dashboard-money-grid,.tenant-admin-dashboard-operations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tenant-admin-dashboard-tile{display:grid;min-width:0;min-height:108px;align-content:start;gap:6px;padding:16px;border:1px solid rgba(38,50,71,.7);border-radius:20px;background:rgba(12,20,39,.8);color:#f1f5f9;text-align:left;transition:.18s}
+button.tenant-admin-dashboard-tile{width:100%;cursor:pointer}
+button.tenant-admin-dashboard-tile:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.5);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.tenant-admin-dashboard-tile>span{color:#74819a;font-size:11px}
+.tenant-admin-dashboard-tile strong{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.tenant-admin-dashboard-tile strong.is-emphasis{font-size:18px}
+.tenant-admin-dashboard-tile small{margin-top:8px;color:#74819a;font-size:9px}
+.tenant-admin-dashboard-tile .tone-blue{color:#60a5fa}
+.tenant-admin-dashboard-tile .tone-primary{color:#2b8cff}
+.tenant-admin-dashboard-tile .tone-sky{color:#38bdf8}
+.tenant-admin-dashboard-tile .tone-red{color:#f87171}
+.tenant-admin-dashboard-tile .tone-green{color:#4ade80}
+.tenant-admin-dashboard-tile .tone-indigo{color:#818cf8}
+.tenant-admin-dashboard-tile .tone-purple{color:#c084fc}
+
+@media(min-width:640px){
+  .tenant-admin-dashboard{gap:24px}
+  .tenant-admin-dashboard-hero{padding:24px;border-radius:28px}
+  .tenant-admin-dashboard-hero h1{font-size:30px}
+  .tenant-admin-dashboard-hero>div:first-child>p:last-child{font-size:14px}
+  .tenant-admin-dashboard-top-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;border:1px solid rgba(38,50,71,.7);border-radius:16px;background:rgba(3,7,18,.7)}
+  .tenant-admin-dashboard-top-stats>div{min-width:0;padding:16px 12px;border:0;background:transparent}
+  .tenant-admin-dashboard-top-stats strong{font-size:24px}
+  .tenant-admin-dashboard-tile{padding:20px;border-radius:24px}
+  .tenant-admin-dashboard-tile>span{font-size:12px}
+  .tenant-admin-dashboard-tile strong.is-emphasis{font-size:24px}
+  .tenant-admin-dashboard-tile small{font-size:11px}
+}
+@media(min-width:1024px){
+  .tenant-admin-dashboard-hero{flex-direction:row;align-items:flex-end;justify-content:space-between}
+  .tenant-admin-dashboard-hero>div:first-child{max-width:620px}
+  .tenant-admin-dashboard-top-stats{min-width:360px}
+  .tenant-admin-dashboard-money-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tenant-admin-dashboard-operations-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+  .tenant-admin-dashboard-money-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tenant-admin-dashboard-operations-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

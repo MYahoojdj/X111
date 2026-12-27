@@ -1,0 +1,28 @@
+.bj-room { background: #0b1118; }
+.bj-content { flex: 1; min-height: 0; overflow: auto; padding: 12px; }
+.bj-content > div, .bj-license { width: min(100%, 520px); margin-inline: auto; }
+.bj-wallet { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: linear-gradient(#242924,#151b1b); color: #f2ddb0; }
+.bj-wallet span { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.bj-wallet strong { font-variant-numeric: tabular-nums; }
+.bj-title { display: grid; justify-items: center; gap: 4px; margin-bottom: 16px; color: #edc884; }
+.bj-title h1 { font-family: Georgia, serif; font-size: clamp(30px,8vw,50px); line-height: 1; color: #fff0cb; text-shadow: 0 3px 5px #000; }
+.bj-title p { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .15em; color: #f3d796; }
+.bj-hands, .bj-hand { display: grid; justify-items: center; gap: 10px; }
+.bj-hands { gap: 16px; }
+.bj-total { padding: 2px 6px; border-radius: 20px; background: #ffe5ab26; font-size: 12px; color: #ffe9bb; }
+.bj-cards { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; min-height: 74px; list-style: none; padding: 0; margin: 0; }
+.bj-pip { place-self: center; font-size: 28px; }
+.bj-inverted { justify-self: end; transform: rotate(180deg); font-size: 11px; }
+.bj-cards li > span:first-child { font-size: 13px; }
+.bj-controls { display: grid; gap: 12px; padding: 12px; }
+.bj-controls p { text-align: center; }
+.bj-controls [role="status"] { padding: 8px; font-size: 14px; }
+.bj-stake { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #e6d3aa; font-size: 14px; }
+.bj-stake input { width: 120px; padding: 8px; text-align: right; background: #10191b; border: 1px solid #a0845955; border-radius: 8px; }
+.bj-chips, .bj-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bj-actions > button { flex: 1; }
+.bj-caption { font-size: 12px; color: #d8c79f; }
+.bj-error { display: grid; gap: 6px; color: #fecaca; font-size: 13px; }
+.bj-license { padding: 10px; margin-top: 10px; color: #b7b9bc; font-size: 11px; }
+.bj-license summary { cursor: pointer; }
+.bj-license pre { white-space: pre-wrap; overflow-wrap: anywhere; }
